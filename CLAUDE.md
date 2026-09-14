@@ -2,6 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## General Rules
+
+- Do not delete existing assets without asking.
+- Do not modify unrelated systems.
+- Inspect existing code before creating a new system.
+- Prefer modifying/reusing existing systems instead of creating duplicates.
+- Keep code modular and beginner-friendly.
+- Explain significant changes before implementing them.
+- Test changes in Unity before considering a feature complete.
+
 ## Project overview
 
 A top-down 2D twin-stick-style shooter built in Unity (URP 2D render pipeline), themed around Filipino folklore. The project is in an early prototype stage: gameplay is a single scene with a player, chasing enemies, projectiles, and a periodic item spawner.
