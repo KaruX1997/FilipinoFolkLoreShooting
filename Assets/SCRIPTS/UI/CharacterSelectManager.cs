@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CharacterSelectManager : MonoBehaviour
 {
@@ -72,6 +73,9 @@ public class CharacterSelectManager : MonoBehaviour
     // Pintados' own starting weapon (arrows from the Archer sprite pack).
     public BulletPool pintadosWeapon;
 
+    // The left-side panel, the "?" pop-ups and the skill splash cards.
+    public HeroHUD heroHUD;
+
     private bool selected;
 
     void Start()
@@ -79,11 +83,40 @@ public class CharacterSelectManager : MonoBehaviour
         if (baganiSprite != null) baganiSprite.SetActive(false);
         if (pintadosSprite != null) pintadosSprite.SetActive(false);
         if (babaylanSprite != null) babaylanSprite.SetActive(false);
+
+        if (heroHUD != null)
+        {
+            heroHUD.HideOldHud(playerHUD, energy != null ? energy.GetComponent<PlayerHealth>() : null);
+            AddQuestionMark("HeroCard_Bagani", 1);
+            AddQuestionMark("HeroCard_Pintados", 2);
+            AddQuestionMark("HeroCard_Babaylan", 3);
+        }
+    }
+
+    // Puts a "?" button on the top-right corner of a hero card.
+    private void AddQuestionMark(string cardName, int heroNumber)
+    {
+        Transform cardTransform = selectPanel != null ? selectPanel.transform.Find(cardName) : null;
+        if (cardTransform == null) return;
+
+        Image badge = RoomIntro.NewImage("InfoButton", cardTransform, heroHUD.questionSprite);
+        badge.preserveAspect = true;
+        badge.raycastTarget = true;
+        RectTransform rt = badge.rectTransform;
+        rt.anchorMin = new Vector2(0.82f, 0.86f);
+        rt.anchorMax = new Vector2(1.08f, 1.06f);
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+
+        TMPro.TextMeshProUGUI mark = RoomIntro.NewText("Mark", badge.transform, Color.white, 40f);
+        mark.text = "?";
+        RoomIntro.Stretch(mark.rectTransform);
+
+        badge.gameObject.AddComponent<Button>().onClick.AddListener(() => HeroInfoPopup.Open(this, heroHUD, heroNumber));
     }
 
     void Update()
     {
-        if (selected) return;
+        if (selected || HeroInfoPopup.IsOpen) return;
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
@@ -140,7 +173,7 @@ public class CharacterSelectManager : MonoBehaviour
             shooter.weapons = new BulletPool[] { baganiWeapon };
         }
 
-        ConfirmSelection();
+        ConfirmSelection(1);
     }
 
     private void SelectPintados()
@@ -162,7 +195,7 @@ public class CharacterSelectManager : MonoBehaviour
             shooter.weapons = new BulletPool[] { pintadosWeapon };
         }
 
-        ConfirmSelection();
+        ConfirmSelection(2);
     }
 
     private void SelectBabaylan()
@@ -184,7 +217,7 @@ public class CharacterSelectManager : MonoBehaviour
             shooter.weapons = new BulletPool[] { babaylanWeapon };
         }
 
-        ConfirmSelection();
+        ConfirmSelection(3);
     }
 
     private void SetEnabled(Behaviour skill, bool isEnabled)
@@ -284,9 +317,10 @@ public class CharacterSelectManager : MonoBehaviour
         }
     }
 
-    private void ConfirmSelection()
+    private void ConfirmSelection(int heroNumber)
     {
         selected = true;
+        if (heroHUD != null) heroHUD.Show(this, heroNumber);
 
         if (selectPanel != null)
         {

@@ -45,7 +45,7 @@ public class PlayerHUD : MonoBehaviour
             }
             else if (pintadosSkill != null && pintadosSkill.enabled)
             {
-                skillStatusText.text = pintadosSkill.IsDualWielding ? "Dual Wield: ACTIVE" : "Dual Wield: Ready";
+                skillStatusText.text = pintadosSkill.IsDualWielding ? "Power Shot: ACTIVE" : "Power Shot: Ready";
             }
             else if (babaylanSkill != null && babaylanSkill.enabled)
             {
@@ -91,12 +91,13 @@ public class PlayerHUD : MonoBehaviour
             RoomType type = roomManager.CurrentRoomType;
             if (type == RoomType.Start) roomText.text = "Start room";
             else if (type == RoomType.Boss) roomText.text = "BOSS";
+            else if (type == RoomType.Shop) roomText.text = "Shrine";
             else roomText.text = "Room " + roomManager.CurrentRoomNumber + "/" + roomManager.RoomsBeforeBoss + " - " + type;
         }
 
         if (currency != null && relicsText != null)
         {
-            relicsText.text = "Relics: " + currency.relics;
+            relicsText.text = "Gold: " + currency.relics;
         }
 
         if (roomManager != null && dungeonText != null)

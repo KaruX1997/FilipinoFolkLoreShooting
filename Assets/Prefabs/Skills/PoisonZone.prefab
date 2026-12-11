@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a500dffc93c44dbb8bc693e60cbabfd4, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PoisonZone
-  damagePerTick: 1
-  tickInterval: 0.5
-  slowMultiplier: 0.5
+  damagePerTick: 0
+  tickInterval: 1
+  slowMultiplier: 0.7
   zoneDuration: 3

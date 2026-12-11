@@ -15,6 +15,8 @@ public class PlayerShield : MonoBehaviour
 
     public bool IsShielded { get; private set; }
 
+    public float TimeLeft => IsShielded ? shieldTimer : 0f;
+
     private float shieldTimer;
     private PlayerWalkAnimator walkAnimator;
 
@@ -30,6 +32,8 @@ public class PlayerShield : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
         if (IsShielded)
         {
             shieldTimer -= Time.deltaTime;
@@ -50,6 +54,7 @@ public class PlayerShield : MonoBehaviour
     {
         IsShielded = true;
         shieldTimer = shieldDuration;
+        HeroHUD.SkillUsed(KeyCode.E);
         PushEnemiesAway();
         energy.SetRegenPaused(true);
 

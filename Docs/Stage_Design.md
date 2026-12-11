@@ -15,6 +15,10 @@ Based on the design another AI drafted (Dec 2026), adjusted to fit this project.
 | 2 | Hazards: spikes, arrow traps, poison swamp, thorn bushes (crumbling floor later) + secret-unlocked **Treasure room** | 🔨 **Built — waiting for your test** |
 | 2b | **Unique maps** (every stage its own sprite set, varied room layouts) + **loot without HP** (gold, weapon up, buffs) | ✅ **Done — tested by you (Dec 2026)** |
 | 2c | **Combat foundation balance** (hero HP/armor, hit invincibility, fire cooldown + range, enemy sight/wake) | 🔨 **Built — waiting for your test** |
+| 2d | **Loading screen** + **YOU DIED screen** with pack sprites (stage + room name, hero runs along the stage path) | 🔨 **Built — waiting for your test** |
+| 2e | **Gold + energy drops**, no automatic energy | ✅ **Done — tested by you (Dec 2026)** |
+| 2f | **SHRINE portal**: Rest (full HP + energy) or pop-up Shop + **potion slots** (keys 1 / 2 / 3, incl. Speed Potion) | 🔨 **Built — waiting for your test** |
+| 2g | **Hero info "?"**, new left HUD, skill timers + splash card, Pintados Slow Flask (slow only) | 🔨 **Built — waiting for your test** |
 | — | **Babaylan as a girl**: waiting for you to find a female healer/priestess sprite (idle, run, cast) | ⏸ Waiting on your sprite |
 | 3 | Event rooms: disasters (earthquake, fog, darkness), puzzles, escape room | ⏳ Not started |
 | 4 | Loot & Ginto: coins, pickups, chests, weapon rarity, weapon swap | ⏳ Not started |
@@ -24,6 +28,9 @@ Based on the design another AI drafted (Dec 2026), adjusted to fit this project.
 | 8 | Chapter 2 "Kasanaan" (stages 6–10) + final boss Sitan | ⏳ Not started |
 | 9 | **Stage retry:** if you die, you can re-run the current stage instead of the whole run (your idea, Dec 2026) | 💡 Idea — details to decide |
 | 10 | **Gear vs hazards:** equip/unequip items to fit a stage's hazards (e.g. boots vs spikes, a charm vs poison) | 💡 Idea — needs Step 2 hazards first |
+| 11 | **Bag upgrade:** sold in the shop, lets you carry more potions (now 3 of each; `PotionBar.maxPerSlot`). Gets its own shop card | 💡 Idea — price and size to decide |
+| 12 | **Explosive arrow buff** for Pintados: arrows do area damage (same system as Babaylan's fire bolt) | 💡 Idea — your plan for later |
+| 13 | **Slow Flask upgrade** for Pintados: add damage or a stronger slow | 💡 Idea — your plan for later |
 | — | Monster art (aswang theme), hero skill redesign, unlock quests, audio | Later, when you're ready |
 
 Each step ends with a test checklist. Update this table when a step is tested and approved.
@@ -328,3 +335,19 @@ All soldier art is temporary until the monster sprites arrive.
 ### Rough targets
 - A normal room takes about 30–45 s; an elite room about 60 s; a boss 60–90 s.
 - Without buffs, a careless player should die around stage 3; a good player with buffs should finish stage 5.
+
+---
+
+## Potion plan for 10 stages (proposal, Dec 2026 — numbers not final, not built)
+
+Rules: potions restore a **percent of the bar**, so they stay fair when max energy grows. Estimated income is about 45 gold per stage (about 450 over 10 stages).
+
+| Potion level | Stages | HP | Spirit | Speed | HP and Spirit price | Speed price | Upgrade cost (once, all potions) |
+|---|---|---|---|---|---|---|---|
+| Small | 1-3 | 30% | 40% | 5 s | 8 | 10 | - |
+| Medium | 4-6 | 50% | 65% | 7 s | 11 | 13 | 30 |
+| Large | 7-10 | 75% | 100% | 9 s | 14 | 16 | 60 |
+
+Bag: 3 of each, then 4 (20 gold, from stage 2), then 5 (40 gold, from stage 5). This replaces the earlier 5/7 idea, because large potions are much stronger.
+
+Build order: percent potions first; upgrades and bag with Step 5 (buffs and shop); final numbers after Chapter 2 (Step 8) is playable.

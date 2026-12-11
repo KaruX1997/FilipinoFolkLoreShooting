@@ -12,6 +12,7 @@ public class EnemyHealth : MonoBehaviour
     private RoomManager roomManager;
     private PlayerEnergy playerEnergy;
     private bool isDead;
+    private int damageSinceEnergyDrop;
 
     void Start()
     {
@@ -49,11 +50,24 @@ public class EnemyHealth : MonoBehaviour
             popup.GetComponent<DamagePopup>().Show(damage, damagePopupColor);
         }
 
+        // Bosses have no minions to kill for energy, so hurting them drops some.
+        if (IsBoss && roomManager != null && currentHealth > 0)
+        {
+            damageSinceEnergyDrop += damage;
+            if (damageSinceEnergyDrop >= maxHealth * roomManager.drops.bossEnergyEvery)
+            {
+                damageSinceEnergyDrop = 0;
+                roomManager.SpawnEnergy(transform.position + (Vector3)(Random.insideUnitCircle.normalized * 1.2f));
+            }
+        }
+
         if (currentHealth <= 0)
         {
             Die();
         }
     }
+
+    private bool IsBoss => GetComponent<BossRangedAttack>() != null;
 
     private void Die()
     {
@@ -67,12 +81,17 @@ public class EnemyHealth : MonoBehaviour
             roomManager.EnemyDefeated();
         }
 
-        if (playerEnergy != null)
+        if (playerEnergy != null && playerEnergy.killEnergyReward > 0f)
         {
             playerEnergy.GainEnergy(playerEnergy.killEnergyReward);
         }
 
-        if (relicDropPrefab != null)
+        // Each kill drops energy OR gold at random. Bosses always drop their gold.
+        if (roomManager != null && !IsBoss && roomManager.RollEnergyDrop(playerEnergy))
+        {
+            roomManager.SpawnEnergy(transform.position);
+        }
+        else if (relicDropPrefab != null)
         {
             Instantiate(relicDropPrefab, transform.position, Quaternion.identity);
         }

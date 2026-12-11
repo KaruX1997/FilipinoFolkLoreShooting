@@ -183,6 +183,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 10
   lifetime: 3
+  explosionRadius: 1.4
+  explosionMaxTargets: 3
 --- !u!114 &4518377102284651931
 MonoBehaviour:
   m_ObjectHideFlags: 0

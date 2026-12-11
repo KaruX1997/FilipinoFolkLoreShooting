@@ -36,6 +36,15 @@ public class DamagePopup : MonoBehaviour
         }
     }
 
+    // Floating text above the player (picking up energy, drinking a potion...).
+    public static void ShowAbove(PlayerHealth player, string text, Color color)
+    {
+        if (player == null || player.damagePopupPrefab == null) return;
+
+        GameObject popup = Instantiate(player.damagePopupPrefab, player.transform.position, Quaternion.identity);
+        popup.GetComponent<DamagePopup>().ShowText(text, color);
+    }
+
     void Update()
     {
         transform.position += Vector3.up * riseSpeed * Time.deltaTime;

@@ -4,11 +4,11 @@ public class PlayerEnergy : MonoBehaviour
 {
     public float maxEnergy = 100f;
     public float currentEnergy;
-    public float energyRegenRate = 10f;
+    // 0 = energy never refills by itself; it comes from enemy drops and potions.
+    public float energyRegenRate = 0f;
 
-    // Granted on top of passive regen whenever the player kills an enemy (any weapon),
-    // so fighting actively refills energy faster than just waiting.
-    public float killEnergyReward = 5f;
+    // Given automatically on every kill. 0 = only the energy bolts enemies drop.
+    public float killEnergyReward = 0f;
 
     private bool regenPaused;
 

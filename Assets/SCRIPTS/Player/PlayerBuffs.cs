@@ -7,18 +7,19 @@ public class PlayerBuffs : MonoBehaviour
     public PlayerShooter shooter;
     public PlayerEnergy energy;
 
-    public float speedBoost = 1f;
+    public float speedBoost = 0.4f;
+    public float maxSpeed = 5.5f;   // speed buffs stop here (the Speed Potion can go past it)
     public int healthBoost = 1;
     public int damageBoost = 1;
-    public float energyRegenBoost = 5f;
+    public float maxEnergyBoost = 20f;   // energy doesn't refill by itself, so the buff is a bigger bar
 
     // Each attack-speed buff multiplies the time between attacks by this (0.85 = 15% faster),
     // down to minCooldownMultiplier so attacks never become unlimited again.
     public float attackSpeedStep = 0.85f;
     public float minCooldownMultiplier = 0.4f;
 
-    // 0 = speed, 1 = max HP, 2 = damage, 3 = energy regen, 4 = attack speed.
-    public static readonly string[] BuffNames = { "+Speed", "+Max HP", "+Damage", "+Energy Regen", "+Attack Speed" };
+    // 0 = speed, 1 = max HP, 2 = damage, 3 = max energy, 4 = attack speed.
+    public static readonly string[] BuffNames = { "+Speed", "+Max HP", "+Damage", "+Max Energy", "+Attack Speed" };
 
     public void ApplyRandomBuff()
     {
@@ -34,7 +35,7 @@ public class PlayerBuffs : MonoBehaviour
             case 0:
                 if (controller != null)
                 {
-                    controller.speed += speedBoost;
+                    controller.speed = Mathf.Max(controller.speed, Mathf.Min(maxSpeed, controller.speed + speedBoost));
                 }
                 break;
             case 1:
@@ -53,7 +54,8 @@ public class PlayerBuffs : MonoBehaviour
             case 3:
                 if (energy != null)
                 {
-                    energy.energyRegenRate += energyRegenBoost;
+                    energy.maxEnergy += maxEnergyBoost;
+                    energy.GainEnergy(maxEnergyBoost);
                 }
                 break;
             case 4:

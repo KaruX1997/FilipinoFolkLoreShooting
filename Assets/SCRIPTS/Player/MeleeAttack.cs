@@ -42,6 +42,8 @@ public class MeleeAttack : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
         Vector2 movementInput = new Vector2(
             Input.GetAxisRaw("Horizontal"),
             Input.GetAxisRaw("Vertical")
@@ -110,6 +112,7 @@ public class MeleeAttack : MonoBehaviour
     private void SpecialSlash()
     {
         specialCooldownTimer = specialCooldown;
+        HeroHUD.SkillUsed(KeyCode.Q);
         if (heroSprite != null) heroSprite.PlayCustom(specialAnimation, 0.4f);
 
         if (walkAnimator != null)

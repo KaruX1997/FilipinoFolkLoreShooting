@@ -5,14 +5,19 @@ public class PintadosSkill : MonoBehaviour
     public PlayerEnergy energy;
     public float skillEnergyCost = 30f;
     public float skillDuration = 4f;
-    public float dualWieldOffset = 0.3f;
+    // While active, each arrow does this many times its damage (to one enemy).
+    public int damageMultiplier = 2;
 
     public bool IsDualWielding { get; private set; }
+
+    public float TimeLeft => IsDualWielding ? skillTimer : 0f;
 
     private float skillTimer;
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
         if (IsDualWielding)
         {
             skillTimer -= Time.deltaTime;
@@ -33,6 +38,7 @@ public class PintadosSkill : MonoBehaviour
     {
         IsDualWielding = true;
         skillTimer = skillDuration;
+        HeroHUD.SkillUsed(KeyCode.Q);
         energy.SetRegenPaused(true);
 
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();

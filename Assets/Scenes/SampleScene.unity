@@ -1995,6 +1995,8 @@ GameObject:
   - component: {fileID: 999900041}
   - component: {fileID: 999900042}
   - component: {fileID: 999903001}
+  - component: {fileID: 999905001}
+  - component: {fileID: 999905010}
   m_Layer: 0
   m_Name: RoomManager
   m_TagString: Untagged
@@ -2264,8 +2266,34 @@ MonoBehaviour:
   - {fileID: 5836401208324090153, guid: c395a7082ad446299d789495ab4adb38, type: 3}
   treasureRoomDecorationCount: 4
   entrySafeDistance: 3.5
-  combatLootBoxChance: 0.3
-  shopLootBoxCount: 3
+  combatLootBoxChance: 0
+  weaponBuffRewards: 0
+  drops:
+    energySprite: {fileID: 21300000, guid: 7209758bd25a44db9b4eec9f53e3359e, type: 3}
+    energyPerDrop: 12
+    energyChance: 0.35
+    lowEnergyChance: 0.6
+    lowEnergyBelow: 0.3
+    bossEnergyEvery: 0.34
+    healthPotionSprite: {fileID: 21300000, guid: 87470999bfd5473383cbde7b1f5e65d1, type: 3}
+    healthPotionPrice: 8
+    healthPotionAmount: 3
+    energyPotionSprite: {fileID: 21300000, guid: 6932880d4ad94738bb08b25fb48211f7, type: 3}
+    energyPotionPrice: 6
+    energyPotionAmount: 50
+    speedPotionSprite: {fileID: 21300000, guid: e6da5c3fbdde4b10aeaa2052da567438, type: 3}
+    speedPotionPrice: 10
+    speedPotionMultiplier: 1.4
+    speedPotionSeconds: 5
+    shopkeeperFrames:
+    - {fileID: -1118780227154915261, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: 6775793388062278142, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: -7136424255578481246, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: -5655606796119736812, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: -7834617139221469286, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: 8638547008626868264, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: -6996343520481393701, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
+    - {fileID: 7421266744083835555, guid: a5eee5ed00a0249daacb3a8f691922d7, type: 3}
   bossHealPercent: 0.5
   eliteHealthMultiplier: 3
   eliteDamageMultiplier: 1.5
@@ -2299,11 +2327,100 @@ MonoBehaviour:
   eventIcon: {fileID: 3449192545155241441, guid: 7fefe60eeaa13475581aab916ccd43b7, type: 3}
   lootIcon: {fileID: -4769719129161285021, guid: 331128e221b154a2fadde7bcf294c6a4, type: 3}
   shopIcon: {fileID: 4765518676241773232, guid: 723d536f51e954e8495a2174ae0a85ea, type: 3}
-  shrineIcon: {fileID: 2690274267995810836, guid: e35178487c32142c1acabbd13aa58987, type: 3}
+  shrineIcon: {fileID: -5391499930902814504, guid: 27d101be2cf0a4b4890f38f03da89e98, type: 3}
   bossIcon: {fileID: -1545379965880211911, guid: 969e39873261c4048bef611864763820, type: 3}
   nextStageIcon: {fileID: 1828843058721014722, guid: 54b362da900c947c18308dc4ba3147b1, type: 3}
   treasureIcon: {fileID: -4346390735350895921, guid: e979c6d7748394ee0934addc53ad18ba, type: 3}
+  roomIntro: {fileID: 999905001}
   globalLight: {fileID: 619394801}
+--- !u!114 &999905010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999900040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b58e56b9840b4d8fb98d3af13649755f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroHUD
+  panelSprite: {fileID: 21300000, guid: ddefb15acb6c47a48704bd10c7d4d92c, type: 3}
+  barSprite: {fileID: 21300000, guid: ab969e0d43b14b419543347d0328d3f1, type: 3}
+  barFillSprite: {fileID: 21300000, guid: e2fad8e0f28d417fbcf252eb05ab2f1b, type: 3}
+  skillSlotSprite: {fileID: -2818588917556840465, guid: f0aee701b1a1c44d9ae53d3e2989c33d, type: 3}
+  questionSprite: {fileID: -1651817165802550416, guid: cc0300f0ac3ce43bcba188f0ce0cd2f1, type: 3}
+  ribbonSprite: {fileID: 21300000, guid: 72dda6a0ca1c4e5980f741333dd0d739, type: 3}
+  swordSprite: {fileID: 21300000, guid: f847b37a582c4b588aa0439fe60bec96, type: 3}
+  coinSprite: {fileID: 4765518676241773232, guid: 723d536f51e954e8495a2174ae0a85ea, type: 3}
+  heroes:
+  - heroName: Bagani
+    role: "Sword and shield warrior. Fights up close and can take a lot of hits."
+    portrait: {fileID: 6856901680134642022, guid: 4252be999ad77441b94ce18c839c934b, type: 3}
+    attack:
+      skillName: Sword Swing
+      description: "Hits every enemy right in front of you."
+      icon: {fileID: 860910309584662230, guid: aaf29719619c6477b9372aaec57eae64, type: 3}
+    skillQ:
+      skillName: Power Slash
+      description: "Sends out a flying slash."
+      icon: {fileID: 21300000, guid: 673f3158500f42d38c6f3adefa0082e4, type: 3}
+    skillE:
+      skillName: Shield
+      description: "Blocks all damage for 2 seconds and pushes enemies away."
+      icon: {fileID: -5233972180137678507, guid: e173289f7b51141f88321937fd6083df, type: 3}
+  - heroName: Pintados
+    role: "Long-range archer. Keep your distance and pick enemies off."
+    portrait: {fileID: -8308548904405912246, guid: c58671f3f61dc417a918469d6b9ccf11, type: 3}
+    attack:
+      skillName: Bow
+      description: "Shoots arrows from far away."
+      icon: {fileID: -4346244404228752641, guid: 8eaec4a8260104a0cb18b1154e922d29, type: 3}
+    skillQ:
+      skillName: Power Shot
+      description: "Bigger arrows with double damage for 4 seconds."
+      icon: {fileID: -4346244404228752641, guid: 8eaec4a8260104a0cb18b1154e922d29, type: 3}
+    skillE:
+      skillName: Slow Flask
+      description: "Slows enemies in an area for 3 seconds."
+      icon: {fileID: 21300000, guid: 408ba5477924498fa5cc792dbcd4b897, type: 3}
+  - heroName: Babaylan
+    role: "Healer mage who fights with fire and a bear friend."
+    portrait: {fileID: -8705766204620832967, guid: 680253faa715c40cb8d41a238ae13e27, type: 3}
+    attack:
+      skillName: Fire Bolt
+      description: "Bursts and hurts up to 3 enemies."
+      icon: {fileID: 3525080503606983398, guid: 06bc6766fe8c74d3f87efd70242b57a0, type: 3}
+    skillQ:
+      skillName: Heal
+      description: "Restores 2 HP."
+      icon: {fileID: 21300000, guid: efe112e3ca46494295fe2beba15807a3, type: 3}
+    skillE:
+      skillName: Summon Bear
+      description: "A tough bear that holds enemies for you."
+      icon: {fileID: 21300000, guid: b3c4a3cac7db433ebfeb6b90d927358c, type: 3}
+  hpColor: {r: 0.95, g: 0.25, b: 0.28, a: 1}
+  energyColor: {r: 1, g: 0.72, b: 0.2, a: 1}
+  manaColor: {r: 0.3, g: 0.6, b: 1, a: 1}
+  size: 0.9
+--- !u!114 &999905001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999900040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4f28fa64f64baaadab75e9324fef06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomIntro
+  ribbonSprite: {fileID: 21300000, guid: a099aa65e4904993b7124702b11c6248, type: 3}
+  paperSprite: {fileID: 21300000, guid: ea576dba75ca4f59b13c96c2e75b21dc, type: 3}
+  fadeOutTime: 0.25
+  showTime: 1.4
+  fadeInTime: 0.3
+  heroScale: 1.5
 --- !u!114 &999900050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3010,7 +3127,8 @@ MonoBehaviour:
   health: {fileID: 1885833505}
   shooter: {fileID: 1885833504}
   energy: {fileID: 999900130}
-  speedBoost: 1
+  speedBoost: 0.4
+  maxSpeed: 5.5
   healthBoost: 1
   damageBoost: 1
   energyRegenBoost: 5
@@ -3073,7 +3191,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Relics: 0'
+  m_text: 'Gold: 0'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3167,8 +3285,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerEnergy
   maxEnergy: 100
   currentEnergy: 100
-  energyRegenRate: 10
-  killEnergyReward: 5
+  energyRegenRate: 0
+  killEnergyReward: 0
 --- !u!114 &999900131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3184,7 +3302,7 @@ MonoBehaviour:
   energy: {fileID: 999900130}
   skillEnergyCost: 30
   skillDuration: 4
-  dualWieldOffset: 0.3
+  damageMultiplier: 2
 --- !u!114 &999900140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3199,7 +3317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BabaylanSkill
   mana: {fileID: 999900130}
   health: {fileID: 1885833505}
-  skillManaCost: 25
+  skillManaCost: 30
   healAmount: 2
 --- !u!1 &999900200
 GameObject:
@@ -4235,7 +4353,7 @@ MonoBehaviour:
   baganiWeapon: {fileID: 999900642}
   energy: {fileID: 999900130}
   baganiStats:
-    maxEnergy: 200
+    maxEnergy: 150
     energyLabel: Energy
     maxHealth: 10
     armorBlockChance: 0.25
@@ -4245,7 +4363,7 @@ MonoBehaviour:
     maxHealth: 7
     armorBlockChance: 0
   babaylanStats:
-    maxEnergy: 100
+    maxEnergy: 80
     energyLabel: Mana
     maxHealth: 6
     armorBlockChance: 0
@@ -4273,6 +4391,7 @@ MonoBehaviour:
   babaylanSprite: {fileID: 174730629}
   babaylanWeapon: {fileID: 999901002}
   pintadosWeapon: {fileID: 999901012}
+  heroHUD: {fileID: 999905010}
 --- !u!1 &999900400
 GameObject:
   m_ObjectHideFlags: 0
@@ -5956,7 +6075,7 @@ MonoBehaviour:
   cooldownMultiplier: 1
   energy: {fileID: 999900130}
   slashPool: {fileID: 999900642}
-  specialEnergyCost: 20
+  specialEnergyCost: 25
   specialSwingAngle: 90
   specialSwingDuration: 0.2
   specialCooldown: 0.5
@@ -5976,7 +6095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PoisonThrowSkill
   energy: {fileID: 999900130}
   flaskPrefab: {fileID: 300000001, guid: 5247c10c1808431d9b1ad1819108da77, type: 3}
-  skillEnergyCost: 25
+  skillEnergyCost: 20
   throwOffset: 0.75
   flaskVisual: {fileID: 999900680}
   throwSwingAngle: 60
@@ -5995,7 +6114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SummonPetSkill
   mana: {fileID: 999900130}
   petPrefab: {fileID: 900000001, guid: 8a78fa9464b54d3e9db4dcd4c934286e, type: 3}
-  skillManaCost: 40
+  skillManaCost: 50
   summonOffset: 1
 --- !u!1 &999900670
 GameObject:
@@ -6273,7 +6392,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 7081621650421345308, guid: 1f21edc53a10412689e98308ae78f72c, type: 3}
   initialSize: 20
   displayName: Fire Bolt
-  fireCooldown: 0.8
+  fireCooldown: 1.1
   maxRange: 9
 --- !u!1 &999901010
 GameObject:
@@ -7804,9 +7923,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Ranged fighter
 
-    Q  Twin Weapons
+    Q  Power Shot
 
-    E  Poison Flask'
+    E  Slow Flask'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -9157,6 +9276,7 @@ GameObject:
   - component: {fileID: 1422643201}
   - component: {fileID: 1422643200}
   - component: {fileID: 999900604}
+  - component: {fileID: 999905002}
   m_Layer: 5
   m_Name: GameOverPanel
   m_TagString: Untagged
@@ -9827,7 +9947,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a7d7d2d6cd95451eb6ebed0d7a52e39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 5
+  speed: 4
   acceleration: 60
   deceleration: 60
   speedMultiplier: 1
@@ -10126,6 +10246,22 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &999905002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422643198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee7cd34625934b12acbc7fcac21aae11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverScreen
+  ribbonSprite: {fileID: 21300000, guid: a099aa65e4904993b7124702b11c6248, type: 3}
+  paperSprite: {fileID: 21300000, guid: ea576dba75ca4f59b13c96c2e75b21dc, type: 3}
+  roomManager: {fileID: 999900042}
+  heroScale: 1.3
 --- !u!1 &2139175392
 GameObject:
   m_ObjectHideFlags: 0

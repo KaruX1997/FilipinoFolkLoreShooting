@@ -26,6 +26,8 @@ public class PlayerShooter : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
         Vector2 movementInput = new Vector2(
             Input.GetAxisRaw("Horizontal"),
             Input.GetAxisRaw("Vertical")
@@ -95,20 +97,15 @@ public class PlayerShooter : MonoBehaviour
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlayAttack();
 
-        FireBullet(Vector3.zero);
-
-        // Pintados' skill: duplicate weapon fires alongside the main shot for its duration.
-        if (pintadosSkill != null && pintadosSkill.enabled && pintadosSkill.IsDualWielding)
-        {
-            Vector3 sideOffset = new Vector3(-lastDirection.y, lastDirection.x, 0f) * pintadosSkill.dualWieldOffset;
-            FireBullet(sideOffset);
-        }
+        // Pintados' skill: one bigger arrow that hits a single enemy for double damage.
+        bool powerShot = pintadosSkill != null && pintadosSkill.enabled && pintadosSkill.IsDualWielding;
+        FireBullet(powerShot);
     }
 
-    private void FireBullet(Vector3 extraOffset)
+    private void FireBullet(bool powerShot)
     {
         Vector3 spawnPosition =
-            transform.position + (Vector3)(lastDirection * bulletOffset) + extraOffset;
+            transform.position + (Vector3)(lastDirection * bulletOffset);
 
         GameObject newBullet = weapons[currentWeaponIndex].GetBullet();
         newBullet.transform.SetPositionAndRotation(spawnPosition, Quaternion.identity);
@@ -116,5 +113,9 @@ public class PlayerShooter : MonoBehaviour
         Bullet bulletComponent = newBullet.GetComponent<Bullet>();
         bulletComponent.SetDirection(lastDirection);
         bulletComponent.bonusDamage = damageBonus;
+
+        // Bullets are reused, so set the size on every shot.
+        bulletComponent.damageMultiplier = powerShot ? pintadosSkill.damageMultiplier : 1;
+        newBullet.transform.localScale = weapons[currentWeaponIndex].bulletPrefab.transform.localScale * (powerShot ? 1.5f : 1f);
     }
 }

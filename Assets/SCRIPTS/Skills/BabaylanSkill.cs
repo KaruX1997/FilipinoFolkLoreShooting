@@ -10,9 +10,15 @@ public class BabaylanSkill : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
+        // At full HP the heal does nothing, so it doesn't spend mana.
+        if (health != null && health.currentHealth >= health.maxHealth) return;
+
         if (Input.GetKeyDown(KeyCode.Q) && mana != null && health != null && mana.TrySpend(skillManaCost))
         {
             health.Heal(healAmount);
+            HeroHUD.SkillUsed(KeyCode.Q);
 
             HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
             if (hero != null) hero.PlaySkill();

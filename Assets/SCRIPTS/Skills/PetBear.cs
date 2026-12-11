@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Babaylan's summoned companion: chases the nearest enemy and fights it. Deliberately
-// fragile (low maxHealth) so summoning always carries some risk instead of being a
-// permanent extra body.
+// Babaylan's summoned companion: a tank. It chases the nearest enemy and soaks up hits,
+// but bites slowly and one enemy at a time; Babaylan's fire bolts do the killing.
 public class PetBear : MonoBehaviour
 {
     public float speed = 3f;
-    public int maxHealth = 5;
+    public int maxHealth = 15;
     public int damage = 1;
     public float retargetInterval = 0.5f;
-    public float tickInterval = 0.5f;
+    public float attackInterval = 1.5f;   // seconds between bites
+    public float hurtInterval = 1f;       // seconds between hits it takes
     public HealthBarDisplay healthBar;
     public GameObject damagePopupPrefab;
     public Color damagePopupColor = new Color(0.95f, 0.2f, 0.2f, 1f);
@@ -18,7 +18,8 @@ public class PetBear : MonoBehaviour
     private int currentHealth;
     private Transform target;
     private float retargetTimer;
-    private float tickTimer;
+    private float attackTimer;
+    private float hurtTimer;
     private readonly List<Collider2D> enemiesInContact = new List<Collider2D>();
 
     void Start()
@@ -46,14 +47,22 @@ public class PetBear : MonoBehaviour
             transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
         }
 
-        // Keep trading hits with whatever's still touching it, instead of only hitting once
-        // on first contact and then going quiet while they stay pressed together.
-        tickTimer -= Time.deltaTime;
+        attackTimer -= Time.deltaTime;
+        hurtTimer -= Time.deltaTime;
 
-        if (tickTimer <= 0f)
+        enemiesInContact.RemoveAll(enemyCollider => enemyCollider == null);
+        if (enemiesInContact.Count == 0) return;
+
+        if (attackTimer <= 0f)
         {
-            tickTimer = tickInterval;
-            TradeDamageWithContacts();
+            attackTimer = attackInterval;
+            Bite();
+        }
+
+        if (hurtTimer <= 0f)
+        {
+            hurtTimer = hurtInterval;
+            TakeContactDamage();
         }
     }
 
@@ -77,25 +86,28 @@ public class PetBear : MonoBehaviour
         target = closest;
     }
 
-    private void TradeDamageWithContacts()
+    // Bites ONE enemy at a time: the one it's chasing, or else whoever is touching it.
+    private void Bite()
     {
-        enemiesInContact.RemoveAll(enemyCollider => enemyCollider == null);
+        Collider2D victim = enemiesInContact.Find(c => target != null && c.transform == target);
+        if (victim == null) victim = enemiesInContact[0];
 
+        EnemyHealth enemyHealth = victim.GetComponent<EnemyHealth>();
+        if (enemyHealth != null) enemyHealth.TakeDamage(damage);
+    }
+
+    // The enemies don't know how to attack a pet (EnemyDamage only checks for the Player
+    // tag), so every enemy touching the bear hurts it with its own damage stat.
+    private void TakeContactDamage()
+    {
+        int total = 0;
         foreach (Collider2D enemyCollider in enemiesInContact)
         {
-            EnemyHealth enemyHealth = enemyCollider.GetComponent<EnemyHealth>();
-
-            if (enemyHealth != null)
-            {
-                enemyHealth.TakeDamage(damage);
-            }
-
-            // The enemy doesn't know how to attack a pet (its own EnemyDamage only checks
-            // for the Player tag), so simulate the trade using its own damage stat.
             EnemyDamage enemyDamage = enemyCollider.GetComponent<EnemyDamage>();
-            int incomingDamage = enemyDamage != null ? enemyDamage.damage : 1;
-            TakeDamage(incomingDamage);
+            total += enemyDamage != null ? enemyDamage.damage : 1;
         }
+
+        if (total > 0) TakeDamage(total);
     }
 
     void OnTriggerEnter2D(Collider2D other)

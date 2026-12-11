@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Shrine (Dambana) room placeholder: touching it heals the player to full, once.
+// Shrine (Dambana) room placeholder: touching it fully restores HP and energy/mana, once.
 // Later step: choose between "heal to full" and "lose 2 HP for a Rare buff".
 public class Shrine : MonoBehaviour
 {
@@ -28,6 +28,9 @@ public class Shrine : MonoBehaviour
 
         used = true;
         health.Heal(health.maxHealth);
+
+        PlayerEnergy energy = other.GetComponent<PlayerEnergy>();
+        if (energy != null) energy.GainEnergy(energy.maxEnergy);
 
         foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
         {

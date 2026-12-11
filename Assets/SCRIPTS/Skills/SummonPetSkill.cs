@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// Babaylan's pet special (E): summons a bear ally to fight alongside her. The bear has
-// low health by design (see PetBear), so if it dies she can just spend mana to summon a
-// fresh one rather than losing it for the whole run.
+// Babaylan's pet special (E): summons a bear ally to fight alongside her. The bear is
+// a tank (see PetBear); if it dies she spends mana to summon a fresh one.
 public class SummonPetSkill : MonoBehaviour
 {
     public PlayerEnergy mana;
@@ -16,6 +15,8 @@ public class SummonPetSkill : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
         if (currentPet != null) return;
 
         if (Input.GetKeyDown(KeyCode.E) && mana != null && petPrefab != null && mana.TrySpend(skillManaCost))
@@ -26,6 +27,8 @@ public class SummonPetSkill : MonoBehaviour
 
     private void Summon()
     {
+        HeroHUD.SkillUsed(KeyCode.E);
+
         Vector3 spawnPosition = transform.position + new Vector3(summonOffset, 0f, 0f);
         currentPet = Instantiate(petPrefab, spawnPosition, Quaternion.identity);
 

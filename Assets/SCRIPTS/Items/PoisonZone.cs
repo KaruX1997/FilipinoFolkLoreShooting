@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class PoisonZone : MonoBehaviour
 {
-    public int damagePerTick = 1;
-    public float tickInterval = 0.5f;
-    public float slowMultiplier = 0.5f;
+    public int damagePerTick = 0;
+    public float tickInterval = 1f;
+    public float slowMultiplier = 0.7f;
     public float zoneDuration = 3f;
 
     private readonly List<EnemyHealth> enemiesInside = new List<EnemyHealth>();
@@ -13,9 +13,14 @@ public class PoisonZone : MonoBehaviour
     private float tickTimer;
     private float durationTimer;
 
+    // Seconds left on the newest zone (shown on the skill slot).
+    private static PoisonZone newest;
+    public static float TimeLeft => newest != null ? Mathf.Max(0f, newest.durationTimer) : 0f;
+
     void Start()
     {
         durationTimer = zoneDuration;
+        newest = this;
         tickTimer = tickInterval;
     }
 
@@ -40,6 +45,9 @@ public class PoisonZone : MonoBehaviour
 
     private void DamageEnemiesInside()
     {
+        // 0 = the flask only slows (a later upgrade can add damage or more slow).
+        if (damagePerTick <= 0) return;
+
         foreach (EnemyHealth enemyHealth in enemiesInside)
         {
             if (enemyHealth != null)

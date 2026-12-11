@@ -46,6 +46,7 @@ public class HeroSpriteAnimator : MonoBehaviour
     private float actionTimer;
     private float hurtTimer;
     private bool facingLeft;
+    private bool loadingRun;
 
     void Awake()
     {
@@ -65,6 +66,13 @@ public class HeroSpriteAnimator : MonoBehaviour
 
     void Update()
     {
+        // On the loading screen the hero just runs to the right.
+        if (loadingRun)
+        {
+            PlayState(runState, false);
+            return;
+        }
+
         Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         bool isMoving = input.sqrMagnitude > 0.01f;
 
@@ -116,6 +124,15 @@ public class HeroSpriteAnimator : MonoBehaviour
     {
         hurtTimer = hurtFlashDuration;
         SetTint(true);
+    }
+
+    // Called by RoomIntro: run on the spot while the game clock is stopped.
+    public void SetLoadingRun(bool on)
+    {
+        loadingRun = on;
+        actionTimer = 0f;
+        if (on) facingLeft = false;
+        if (animator != null) animator.updateMode = on ? AnimatorUpdateMode.UnscaledTime : AnimatorUpdateMode.Normal;
     }
 
     // Plays any animation (by .aseprite tag name) for `duration` seconds, e.g. the

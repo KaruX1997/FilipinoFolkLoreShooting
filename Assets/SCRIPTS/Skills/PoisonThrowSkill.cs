@@ -35,6 +35,8 @@ public class PoisonThrowSkill : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // loading screen is up
+
         if (Input.GetKeyDown(KeyCode.E) && energy != null && energy.TrySpend(skillEnergyCost))
         {
             ThrowFlask();
@@ -65,6 +67,8 @@ public class PoisonThrowSkill : MonoBehaviour
             flaskVisual.SetActive(true);
             flaskVisibleTimer = throwSwingDuration;
         }
+
+        HeroHUD.SkillUsed(KeyCode.E);
 
         Vector2 direction = shooter.AimDirection;
         Vector3 spawnPosition = transform.position + (Vector3)(direction * throwOffset);

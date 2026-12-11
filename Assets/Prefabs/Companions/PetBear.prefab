@@ -183,10 +183,11 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PetBear
   speed: 3
-  maxHealth: 5
+  maxHealth: 15
   damage: 1
   retargetInterval: 0.5
-  tickInterval: 0.5
+  attackInterval: 1.5
+  hurtInterval: 1
   healthBar: {fileID: 750000003}
   damagePopupPrefab: {fileID: 1000000001, guid: 225eeda0420643f68b46c73e50c42265, type: 3}
   damagePopupColor: {r: 0.95, g: 0.2, b: 0.2, a: 1}

@@ -93,6 +93,14 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             gameOverPanel.SetActive(true);
+
+            GameOverScreen screen = gameOverPanel.GetComponent<GameOverScreen>();
+            if (screen != null)
+            {
+                SpriteRenderer look = hero != null ? hero.GetComponentInChildren<SpriteRenderer>() : null;
+                screen.Show(look != null ? look.sprite : null);
+            }
+
             Destroy(gameObject);
         }
     }

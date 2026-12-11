@@ -20,6 +20,35 @@ public class RoomConfig
     public Sprite groundSprite;
 }
 
+// What enemies drop, and the potions sold in the Shop.
+[System.Serializable]
+public class DropSettings
+{
+    public Sprite energySprite;
+    public float energyPerDrop = 12f;
+
+    // Chance a kill drops energy instead of gold. Higher when you're nearly out of energy.
+    [Range(0f, 1f)] public float energyChance = 0.35f;
+    [Range(0f, 1f)] public float lowEnergyChance = 0.6f;
+    [Range(0f, 1f)] public float lowEnergyBelow = 0.3f;
+
+    // A boss drops energy each time it loses this part of its HP.
+    [Range(0.05f, 1f)] public float bossEnergyEvery = 0.34f;
+
+    [Header("Shop potions")]
+    public Sprite healthPotionSprite;
+    public int healthPotionPrice = 8;
+    public int healthPotionAmount = 3;
+    public Sprite energyPotionSprite;
+    public int energyPotionPrice = 6;
+    public int energyPotionAmount = 50;
+    public Sprite speedPotionSprite;
+    public int speedPotionPrice = 10;
+    public float speedPotionMultiplier = 1.4f;   // 1.4 = walk 40% faster
+    public float speedPotionSeconds = 5f;
+    public Sprite[] shopkeeperFrames;
+}
+
 // One stage of the run (the code still calls it a "dungeon"). Each stage is:
 // Start room -> roomsBeforeBoss rooms picked through portals -> Boss room.
 [System.Serializable]
@@ -141,8 +170,14 @@ public class RoomManager : MonoBehaviour
     public float entrySafeDistance = 3.5f;
 
     [Header("Room types")]
-    [Range(0f, 1f)] public float combatLootBoxChance = 0.3f;
-    public int shopLootBoxCount = 3;
+    // Loot boxes lying around in fight rooms. 0 = none.
+    [Range(0f, 1f)] public float combatLootBoxChance = 0f;
+
+    // Off = boss and treasure rewards never offer a new weapon, weapon damage or attack speed.
+    public bool weaponBuffRewards = false;
+
+    [Header("Enemy drops and potions")]
+    public DropSettings drops = new DropSettings();
 
     // Beating a boss heals this part of max HP (0.5 = half).
     [Range(0f, 1f)] public float bossHealPercent = 0.5f;
@@ -178,6 +213,9 @@ public class RoomManager : MonoBehaviour
     public Sprite nextStageIcon;
     public Sprite treasureIcon;
 
+    [Header("Loading screen between rooms")]
+    public RoomIntro roomIntro;
+
     [Header("Stage lighting")]
     public Light2D globalLight;
 
@@ -202,6 +240,10 @@ public class RoomManager : MonoBehaviour
     private readonly List<RoomType> pathHistory = new List<RoomType>();
     private readonly List<GameObject> activePortals = new List<GameObject>();
     private Light2D lantern;
+    private PotionBar potionBar;
+    private PotionBar.Slot hpSlot;
+    private PotionBar.Slot spiritSlot;
+    private PotionBar.Slot speedSlot;
     private int roomSlot;
 
     // Everything belonging to the room the player is in (walls, floor, props, loot boxes,
@@ -245,7 +287,8 @@ public class RoomManager : MonoBehaviour
     {
         CurrentDungeonNumber = 1;
         roomSlot = 0;
-        StartStage(true);
+        SetupPotionBar();
+        WithLoadingScreen(() => StartStage(true), true);
     }
 
     // ---------------------------------------------------------------- stage flow
@@ -280,6 +323,74 @@ public class RoomManager : MonoBehaviour
         OfferPortals();
     }
 
+    // Runs buildRoom behind the loading screen (or right away if there isn't one).
+    private void WithLoadingScreen(System.Action buildRoom, bool startCovered = false)
+    {
+        if (roomIntro == null)
+        {
+            buildRoom();
+            return;
+        }
+
+        roomIntro.Play(() =>
+        {
+            buildRoom();
+            return DescribeRoom();
+        }, startCovered);
+    }
+
+    // What the loading screen says about the room that was just built.
+    private RoomIntro.Info DescribeRoom()
+    {
+        DungeonConfig stage = CurrentStage;
+        RoomType type = CurrentRoomType;
+
+        RoomIntro.Info info = new RoomIntro.Info();
+        info.ribbon = "STAGE " + CurrentDungeonNumber + " - " + stage.dungeonName.ToUpper();
+        info.floor = stage.groundSprite;
+        info.floorTint = stage.groundTint;
+
+        switch (type)
+        {
+            case RoomType.Start:
+                info.title = "STAGE " + CurrentDungeonNumber;
+                info.subtitle = "Get ready, then step into a portal";
+                break;
+            case RoomType.Elite:
+                info.title = "ROOM " + currentDepth;
+                info.subtitle = "ELITE - a strong enemy guards a pile of gold";
+                break;
+            case RoomType.Shop:
+                info.title = "SHRINE";
+                info.subtitle = "Rest OR shop - you can only pick one!";
+                break;
+            case RoomType.Treasure:
+                info.title = "TREASURE ROOM";
+                info.subtitle = "Get past the traps!";
+                break;
+            case RoomType.Boss:
+                info.title = stage.isChapterBoss ? "CHAPTER BOSS" : "BOSS ROOM";
+                info.subtitle = "Defeat the boss!";
+                break;
+            default:
+                info.title = "ROOM " + currentDepth;
+                info.subtitle = "Defeat all the enemies";
+                break;
+        }
+
+        // One icon per fight room, then the boss. The hero runs to the current one;
+        // side rooms (Shop, Treasure) don't move along the path.
+        info.path = new Sprite[stage.roomsBeforeBoss + 1];
+        for (int i = 0; i < info.path.Length; i++) info.path[i] = combatIcon;
+        info.path[info.path.Length - 1] = bossIcon;
+
+        info.step = Mathf.Min(currentDepth, info.path.Length) - 1;
+        info.walk = type != RoomType.Shop && type != RoomType.Treasure;
+        if (type == RoomType.Elite) info.path[info.step] = eliteIcon;
+
+        return info;
+    }
+
     // Called by Portal when the player has stood in it long enough.
     public void ChoosePortal(Portal portal)
     {
@@ -289,6 +400,11 @@ public class RoomManager : MonoBehaviour
         if (roomClearedPanel != null) roomClearedPanel.SetActive(false);
         if (dungeonCompletePanel != null) dungeonCompletePanel.SetActive(false);
 
+        WithLoadingScreen(() => EnterPortal(type));
+    }
+
+    private void EnterPortal(RoomType type)
+    {
         if (type == RoomType.NextStage)
         {
             CurrentDungeonNumber++;
@@ -347,7 +463,7 @@ public class RoomManager : MonoBehaviour
 
         if (CurrentRoomType == RoomType.Elite)
         {
-            SpawnLootBox(currentRoomOffset, 0);
+            DropEliteGold();
         }
 
         if (showRoomClearedBanner && roomClearedPanel != null)
@@ -356,6 +472,92 @@ public class RoomManager : MonoBehaviour
         }
 
         OfferPortals();
+    }
+
+    // Should this kill drop energy (true) or gold (false)?
+    public bool RollEnergyDrop(PlayerEnergy energy)
+    {
+        if (energy == null || drops.energySprite == null) return false;
+        bool low = energy.currentEnergy < energy.maxEnergy * drops.lowEnergyBelow;
+        return Random.value < (low ? drops.lowEnergyChance : drops.energyChance);
+    }
+
+    // Drops an energy bolt on the floor. It glows, so it shows up in dark stages.
+    public void SpawnEnergy(Vector3 position)
+    {
+        GameObject bolt = CreateItem("EnergyPickup", drops.energySprite, position, 1.2f, 0.35f);
+        bolt.AddComponent<EnergyPickup>().value = drops.energyPerDrop;
+    }
+
+    // A glowing sprite you can walk over, deleted together with the room.
+    private GameObject CreateItem(string itemName, Sprite sprite, Vector3 position, float scale, float radius)
+    {
+        GameObject item = new GameObject(itemName);
+        item.transform.position = position;
+        item.transform.localScale = Vector3.one * scale;
+        currentRoomObjects.Add(item);
+
+        SpriteRenderer sr = item.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        if (glowMaterial != null) sr.sharedMaterial = glowMaterial;
+
+        CircleCollider2D trigger = item.AddComponent<CircleCollider2D>();
+        trigger.isTrigger = true;
+        trigger.radius = radius;
+        return item;
+    }
+
+    // The potion slots at the bottom of the screen. Add one more AddSlot for a new potion.
+    private void SetupPotionBar()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null || potionBar != null) return;
+
+        PlayerHealth health = player.GetComponent<PlayerHealth>();
+        PlayerEnergy energy = player.GetComponent<PlayerEnergy>();
+
+        potionBar = gameObject.AddComponent<PotionBar>();
+        potionBar.Setup(health, roomIntro != null ? roomIntro.paperSprite : null);
+
+        hpSlot = potionBar.AddSlot(new PotionBar.Slot
+        {
+            icon = drops.healthPotionSprite,
+            isFull = () => health.currentHealth >= health.maxHealth,
+            drink = () => health.Heal(drops.healthPotionAmount),
+            popup = "+" + drops.healthPotionAmount + " HP",
+            popupColor = new Color(0.5f, 1f, 0.5f, 1f)
+        });
+
+        spiritSlot = potionBar.AddSlot(new PotionBar.Slot
+        {
+            icon = drops.energyPotionSprite,
+            isFull = () => energy.currentEnergy >= energy.maxEnergy,
+            drink = () => energy.GainEnergy(drops.energyPotionAmount),
+            popup = "+" + drops.energyPotionAmount,
+            popupColor = new Color(0.45f, 0.85f, 1f, 1f)
+        });
+
+        PlayerController walker = player.GetComponent<PlayerController>();
+        speedSlot = potionBar.AddSlot(new PotionBar.Slot
+        {
+            icon = drops.speedPotionSprite,
+            isFull = () => walker.SpeedBoostLeft > 0f,
+            drink = () => walker.StartSpeedBoost(drops.speedPotionMultiplier, drops.speedPotionSeconds),
+            timeLeft = () => walker.SpeedBoostLeft,
+            popup = "FASTER!",
+            popupColor = new Color(0.7f, 1f, 0.5f, 1f)
+        });
+    }
+
+    // A beaten Elite leaves a big pile of gold (the same one the stage's boss drops).
+    private void DropEliteGold()
+    {
+        DungeonConfig stage = CurrentStage;
+        GameObject boss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
+        EnemyHealth bossHealth = boss != null ? boss.GetComponent<EnemyHealth>() : null;
+        if (bossHealth == null || bossHealth.relicDropPrefab == null) return;
+
+        currentRoomObjects.Add(Instantiate(bossHealth.relicDropPrefab, currentRoomOffset, Quaternion.identity));
     }
 
     // Called by SecretSpot when the player finds it.
@@ -550,7 +752,7 @@ public class RoomManager : MonoBehaviour
             case RoomType.Elite: return eliteIcon;
             case RoomType.Event: return eventIcon;
             case RoomType.Loot: return lootIcon;
-            case RoomType.Shop: return shopIcon;
+            case RoomType.Shop: return shrineIcon;
             case RoomType.Shrine: return shrineIcon;
             case RoomType.Boss: return bossIcon;
             case RoomType.NextStage: return nextStageIcon;
@@ -567,6 +769,8 @@ public class RoomManager : MonoBehaviour
                 return CurrentStage != null && CurrentStage.isChapterBoss ? "CHAPTER BOSS" : "BOSS";
             case RoomType.NextStage:
                 return "STAGE " + (CurrentDungeonNumber + 1);
+            case RoomType.Shop:
+                return "SHRINE";
             default:
                 return type.ToString().ToUpper();
         }
@@ -632,9 +836,9 @@ public class RoomManager : MonoBehaviour
         }
     }
 
-    // Shop (side room, once per stage): 3 loot boxes for sale + a healing shrine.
-    // You choose ONE kind: heal at the shrine (the boxes vanish) or buy (the shrine closes).
-    // Afterwards you get the same fight choice again (the shop doesn't count as a fight).
+    // Shrine room (side room, once per stage). You pick ONE:
+    //  - REST: the old shrine, heals you fully and refills energy (the shopkeeper leaves), or
+    //  - SHOP: step up to the shopkeeper to open the shop window (buying closes the shrine).
     private void BuildShopRoom()
     {
         DungeonConfig stage = CurrentStage;
@@ -643,33 +847,88 @@ public class RoomManager : MonoBehaviour
         shopOfferedThisStage = true;
 
         SetGroundLook(stage, config.groundSprite, config.groundColor, false);
-        // Market buildings around the edges; the shrine and boxes in the middle stay clear.
+        // Market buildings around the edges; the middle stays clear.
         SpawnDecorations(config.roomSize, offset, shopRoomDecorationCount, shopRoomDecorations,
             null, new Rect(-4.5f, -2f, 9.5f, 6.5f), false);
 
-        // Up and to the left, so you don't heal by accident when you arrive.
-        Shrine shrine = SpawnShrine(offset + new Vector3(-2.5f, 1.5f, 0f));
-        CreateWorldLabel(shrine.transform.position + new Vector3(0f, 2.2f, 0f), "HEAL", new Color(0.5f, 0.9f, 1f, 1f));
+        // Both are above the middle, so you can walk straight to the portals past them.
+        Shrine shrine = SpawnShrine(offset + new Vector3(-2f, 1.4f, 0f), 0.7f);
+        CreateWorldLabel(shrine.transform.position + new Vector3(0f, 1.6f, 0f), "REST", new Color(0.5f, 0.9f, 1f, 1f));
 
-        List<GameObject> boxes = new List<GameObject>();
-        for (int i = 0; i < shopLootBoxCount; i++)
-        {
-            Vector3 position = offset + new Vector3(-0.5f + i * 1.8f, -0.5f, 0f);
-            LootBox box = SpawnLootBox(position, -1);
-            if (box == null) continue;
-            boxes.Add(box.gameObject);
-            box.onOpened = () => shrine.Close();
-        }
-        CreateWorldLabel(offset + new Vector3(-0.5f + (shopLootBoxCount - 1) * 0.9f, 0.8f, 0f), "BUY", new Color(0.4f, 1f, 0.5f, 1f));
+        GameObject keeper = SpawnShopkeeper(offset + new Vector3(2f, 1.4f, 0f), shrine);
+        GameObject keeperLabel = CreateWorldLabel(keeper.transform.position + new Vector3(0f, 1.6f, 0f), "SHOP", new Color(0.4f, 1f, 0.5f, 1f));
 
         shrine.onUsed = () =>
         {
-            foreach (GameObject b in boxes) if (b != null) Destroy(b);
+            Destroy(keeper);
+            Destroy(keeperLabel);
         };
 
         enemiesRemaining = 0;
         roomAlreadyCleared = true;
         OfferPortals();
+    }
+
+    private GameObject SpawnShopkeeper(Vector3 position, Shrine shrine)
+    {
+        Sprite first = drops.shopkeeperFrames != null && drops.shopkeeperFrames.Length > 0 ? drops.shopkeeperFrames[0] : shopIcon;
+        GameObject keeper = CreateItem("Shopkeeper", first, position, 1.6f, 0.44f);
+
+        SpriteFlipbook idle = keeper.AddComponent<SpriteFlipbook>();
+        idle.frames = drops.shopkeeperFrames;
+        idle.framesPerSecond = 8f;
+
+        keeper.AddComponent<ShopCounter>().onPlayerArrived = player => OpenShop(player, shrine);
+        return keeper;
+    }
+
+    private void OpenShop(GameObject player, Shrine shrine)
+    {
+        PlayerCurrency gold = player.GetComponent<PlayerCurrency>();
+        if (gold == null || potionBar == null) return;
+
+        PlayerHUD hud = FindAnyObjectByType<PlayerHUD>();
+        string energyName = hud != null ? hud.energyLabel : "Energy";   // "Mana" for Babaylan
+
+        // Everything the shop sells. Add new items here.
+        List<ShopOffer> offers = new List<ShopOffer>
+        {
+            new ShopOffer
+            {
+                name = "HP Potion",
+                effect = "+" + drops.healthPotionAmount + " HP",
+                icon = drops.healthPotionSprite,
+                price = drops.healthPotionPrice,
+                whyNot = () => potionBar.IsMaxed(hpSlot) ? "You can't carry any more" : null,
+                give = () => potionBar.Add(hpSlot),
+                owned = () => hpSlot.count + "/" + potionBar.maxPerSlot
+            },
+            new ShopOffer
+            {
+                name = "Spirit Potion",
+                effect = "+" + drops.energyPotionAmount + " " + energyName,
+                icon = drops.energyPotionSprite,
+                price = drops.energyPotionPrice,
+                whyNot = () => potionBar.IsMaxed(spiritSlot) ? "You can't carry any more" : null,
+                give = () => potionBar.Add(spiritSlot),
+                owned = () => spiritSlot.count + "/" + potionBar.maxPerSlot
+            },
+            new ShopOffer
+            {
+                name = "Speed Potion",
+                effect = Mathf.RoundToInt(drops.speedPotionSeconds) + "s faster",
+                icon = drops.speedPotionSprite,
+                price = drops.speedPotionPrice,
+                whyNot = () => potionBar.IsMaxed(speedSlot) ? "You can't carry any more" : null,
+                give = () => potionBar.Add(speedSlot),
+                owned = () => speedSlot.count + "/" + potionBar.maxPerSlot
+            }
+        };
+
+        ShopScreen.Open(offers, gold,
+            roomIntro != null ? roomIntro.ribbonSprite : null,
+            roomIntro != null ? roomIntro.paperSprite : null,
+            treasureIcon, () => shrine.Close());
     }
 
     // 3 free reward boxes in a row (a weapon if you're missing one, plus different buffs).
@@ -679,7 +938,7 @@ public class RoomManager : MonoBehaviour
         List<LootBox.Reward> rewards = new List<LootBox.Reward>();
         PlayerShooter shooter = FindAnyObjectByType<PlayerShooter>();
         bool weaponLeft = false;
-        if (shooter != null && shooter.enabled && weaponRewards != null)
+        if (weaponBuffRewards && shooter != null && shooter.enabled && weaponRewards != null)
         {
             foreach (BulletPool w in weaponRewards) if (w != null && !shooter.HasWeapon(w)) weaponLeft = true;
         }
@@ -687,8 +946,13 @@ public class RoomManager : MonoBehaviour
 
         List<LootBox.Reward> buffs = new List<LootBox.Reward>
         {
-            LootBox.Reward.Speed, LootBox.Reward.Damage, LootBox.Reward.EnergyRegen, LootBox.Reward.Relics, LootBox.Reward.AttackSpeed
+            LootBox.Reward.Speed, LootBox.Reward.EnergyRegen, LootBox.Reward.Relics
         };
+        if (weaponBuffRewards)
+        {
+            buffs.Add(LootBox.Reward.Damage);
+            buffs.Add(LootBox.Reward.AttackSpeed);
+        }
         while (rewards.Count < 3 && buffs.Count > 0)
         {
             int pick = Random.Range(0, buffs.Count);
@@ -707,7 +971,7 @@ public class RoomManager : MonoBehaviour
             box.amount = buffAmount;
             choiceObjects.Add(box.gameObject);
             string label = RewardLabel(rewards[i]);
-            if (buffAmount > 1 && rewards[i] == LootBox.Reward.Relics) label = "+" + (15 * buffAmount) + " RELICS";
+            if (buffAmount > 1 && rewards[i] == LootBox.Reward.Relics) label = "+" + (15 * buffAmount) + " GOLD";
             else if (buffAmount > 1 && rewards[i] != LootBox.Reward.Weapon) label += " x" + buffAmount;
             choiceObjects.Add(CreateWorldLabel(position + new Vector3(0f, 1.1f, 0f), label, new Color(1f, 0.9f, 0.5f, 1f)));
 
@@ -759,9 +1023,9 @@ public class RoomManager : MonoBehaviour
             case LootBox.Reward.Speed: return "+SPEED";
             case LootBox.Reward.MaxHealth: return "+MAX HP";
             case LootBox.Reward.Damage: return "WEAPON UP";
-            case LootBox.Reward.Relics: return "+15 RELICS";
+            case LootBox.Reward.Relics: return "+15 GOLD";
             case LootBox.Reward.AttackSpeed: return "+ATTACK SPEED";
-            case LootBox.Reward.EnergyRegen: return "+ENERGY";
+            case LootBox.Reward.EnergyRegen: return "+MAX ENERGY";
             default: return "???";
         }
     }
@@ -904,7 +1168,7 @@ public class RoomManager : MonoBehaviour
         return lootBox;
     }
 
-    private Shrine SpawnShrine(Vector3 position)
+    private Shrine SpawnShrine(Vector3 position, float triggerRadius)
     {
         GameObject shrine = new GameObject("Shrine");
         currentRoomObjects.Add(shrine);
@@ -916,7 +1180,7 @@ public class RoomManager : MonoBehaviour
 
         CircleCollider2D trigger = shrine.AddComponent<CircleCollider2D>();
         trigger.isTrigger = true;
-        trigger.radius = 2f;
+        trigger.radius = triggerRadius / shrineScale;
 
         return shrine.AddComponent<Shrine>();
     }
