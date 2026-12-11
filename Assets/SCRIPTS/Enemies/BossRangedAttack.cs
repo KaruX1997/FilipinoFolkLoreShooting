@@ -53,6 +53,9 @@ public class BossRangedAttack : MonoBehaviour
 
         Vector2 direction = (player.position - transform.position).normalized;
 
+        EnemySpriteAnimator sprite = GetComponentInChildren<EnemySpriteAnimator>();
+        if (sprite != null) sprite.PlayAttack(direction.x);
+
         Vector3 spawnPosition = weaponHold != null
             ? weaponHold.position
             : transform.position + (Vector3)(direction * fireOffset);

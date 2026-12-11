@@ -26,12 +26,60 @@ public class CharacterSelectManager : MonoBehaviour
     public MeleeAttack meleeAttack;
     public BulletPool baganiWeapon;
 
-    // Bagani's shield + special slash both draw from energy, so he gets the biggest pool
-    // of the three heroes.
     public PlayerEnergy energy;
-    public float baganiMaxEnergy = 200f;
+
+    [System.Serializable]
+    public class HeroStats
+    {
+        public float maxEnergy = 100f;
+        public string energyLabel = "Energy";
+        public int maxHealth = 6;
+        [Range(0f, 1f)] public float armorBlockChance = 0f;
+    }
+
+    // Edit these directly in the Inspector to tune each hero independently —
+    // Bagani's shield + special slash both draw from energy, so he gets the biggest pool.
+    public HeroStats baganiStats = new HeroStats { maxEnergy = 200f, energyLabel = "Energy", maxHealth = 10, armorBlockChance = 0.25f };
+    public HeroStats pintadosStats = new HeroStats { maxEnergy = 100f, energyLabel = "Energy", maxHealth = 7 };
+    public HeroStats babaylanStats = new HeroStats { maxEnergy = 100f, energyLabel = "Mana", maxHealth = 6 };
+
+    // Bagani's painted rig. Picking him hides the placeholder block-body and shows this
+    // rig instead, then points the walk animation + hand-held props at its limbs.
+    [Header("Bagani painted rig")]
+    public GameObject baganiRig;
+    public SpriteRenderer defaultBody;
+    public GameObject[] defaultRigParts;
+    public PlayerWalkAnimator walkAnimator;
+    public Transform baganiLeftLeg;
+    public Transform baganiRightLeg;
+    public Transform baganiLeftArm;
+    public Transform baganiRightArm;
+    public Transform baganiLeftHand;
+    public Transform baganiRightHand;
+    public PropFollowHand weaponFollow;
+    public PropFollowHand shieldFollow;
+
+    // Pixel-art sprites from the Game Sprite pack (Archer / Monk .aseprite dragged under
+    // Player, each with a HeroSpriteAnimator). Hidden until their hero is picked.
+    [Header("Pixel-art hero sprites")]
+    public GameObject baganiSprite;     // the pack's blue Warrior (replaces the painted rig)
+    public GameObject pintadosSprite;
+    public GameObject babaylanSprite;
+
+    // Babaylan's own starting weapon (Fire Bolt), so she doesn't share Pintados' gun.
+    public BulletPool babaylanWeapon;
+
+    // Pintados' own starting weapon (arrows from the Archer sprite pack).
+    public BulletPool pintadosWeapon;
 
     private bool selected;
+
+    void Start()
+    {
+        if (baganiSprite != null) baganiSprite.SetActive(false);
+        if (pintadosSprite != null) pintadosSprite.SetActive(false);
+        if (babaylanSprite != null) babaylanSprite.SetActive(false);
+    }
 
     void Update()
     {
@@ -51,6 +99,17 @@ public class CharacterSelectManager : MonoBehaviour
         }
     }
 
+    // Called by the hero cards' Buttons on the select screen (1 = Bagani, 2 = Pintados,
+    // 3 = Babaylan) — the same picks as pressing the number keys.
+    public void SelectHero(int heroNumber)
+    {
+        if (selected) return;
+
+        if (heroNumber == 1) SelectBagani();
+        else if (heroNumber == 2) SelectPintados();
+        else if (heroNumber == 3) SelectBabaylan();
+    }
+
     private void SelectBagani()
     {
         SetEnabled(shield, true);
@@ -61,19 +120,24 @@ public class CharacterSelectManager : MonoBehaviour
         SetEnabled(shooter, false);
         SetEnabled(meleeAttack, true);
         SetWeaponSprite(baganiWeaponSprite);
-        SetShieldPropVisible(true);
-        SetEnergyLabel("Energy");
+        ApplyStats(baganiStats);
+
+        // The Warrior sprite has its own sword and shield; the old painted rig is the fallback.
+        if (baganiSprite != null)
+        {
+            SetShieldPropVisible(false);
+            ShowHeroSprite(baganiSprite);
+        }
+        else
+        {
+            SetShieldPropVisible(true);
+            ShowBaganiRig();
+        }
 
         // shooter stays disabled (never fires), but still labels the HUD correctly.
         if (shooter != null && baganiWeapon != null)
         {
             shooter.weapons = new BulletPool[] { baganiWeapon };
-        }
-
-        if (energy != null)
-        {
-            energy.maxEnergy = baganiMaxEnergy;
-            energy.currentEnergy = baganiMaxEnergy;
         }
 
         ConfirmSelection();
@@ -90,7 +154,14 @@ public class CharacterSelectManager : MonoBehaviour
         SetEnabled(meleeAttack, false);
         SetWeaponSprite(pintadosWeaponSprite);
         SetShieldPropVisible(false);
-        SetEnergyLabel("Energy");
+        ApplyStats(pintadosStats);
+        ShowHeroSprite(pintadosSprite);
+
+        if (shooter != null && pintadosWeapon != null)
+        {
+            shooter.weapons = new BulletPool[] { pintadosWeapon };
+        }
+
         ConfirmSelection();
     }
 
@@ -105,7 +176,14 @@ public class CharacterSelectManager : MonoBehaviour
         SetEnabled(meleeAttack, false);
         SetWeaponSprite(babaylanWeaponSprite);
         SetShieldPropVisible(false);
-        SetEnergyLabel("Mana");
+        ApplyStats(babaylanStats);
+        ShowHeroSprite(babaylanSprite);
+
+        if (shooter != null && babaylanWeapon != null)
+        {
+            shooter.weapons = new BulletPool[] { babaylanWeapon };
+        }
+
         ConfirmSelection();
     }
 
@@ -130,6 +208,71 @@ public class CharacterSelectManager : MonoBehaviour
         if (shieldProp != null)
         {
             shieldProp.SetActive(isVisible);
+        }
+    }
+
+    private void ShowBaganiRig()
+    {
+        if (baganiRig == null) return;
+
+        baganiRig.SetActive(true);
+        HideDefaultBody();
+
+        if (walkAnimator != null)
+        {
+            walkAnimator.leftLeg = baganiLeftLeg;
+            walkAnimator.rightLeg = baganiRightLeg;
+            walkAnimator.leftArm = baganiLeftArm;
+            walkAnimator.rightArm = baganiRightArm;
+        }
+
+        if (weaponFollow != null) weaponFollow.target = baganiRightHand;
+        if (shieldFollow != null) shieldFollow.target = baganiLeftHand;
+    }
+
+    // Swaps the placeholder block-body for a pixel-art sprite hero. Does nothing if the
+    // sprite isn't assigned yet, so the old body still shows instead of an empty Player.
+    private void ShowHeroSprite(GameObject heroSprite)
+    {
+        if (heroSprite == null) return;
+
+        heroSprite.SetActive(true);
+        HideDefaultBody();
+
+        // The sprite has its own weapon (bow / staff) and animations, so the placeholder
+        // held-weapon prop and the limb-swing animator aren't needed.
+        if (weaponVisual != null) weaponVisual.enabled = false;
+        if (walkAnimator != null) walkAnimator.enabled = false;
+    }
+
+    private void HideDefaultBody()
+    {
+        if (defaultBody != null)
+        {
+            defaultBody.enabled = false;
+        }
+
+        foreach (GameObject part in defaultRigParts)
+        {
+            if (part != null) part.SetActive(false);
+        }
+    }
+
+    private void ApplyStats(HeroStats stats)
+    {
+        if (energy != null)
+        {
+            energy.maxEnergy = stats.maxEnergy;
+            energy.currentEnergy = stats.maxEnergy;
+        }
+
+        SetEnergyLabel(stats.energyLabel);
+
+        PlayerHealth health = energy != null ? energy.GetComponent<PlayerHealth>() : FindFirstObjectByType<PlayerHealth>();
+        if (health != null)
+        {
+            health.SetMaxHealth(stats.maxHealth);
+            health.armorBlockChance = stats.armorBlockChance;
         }
     }
 

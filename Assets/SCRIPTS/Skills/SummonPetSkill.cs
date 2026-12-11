@@ -28,5 +28,8 @@ public class SummonPetSkill : MonoBehaviour
     {
         Vector3 spawnPosition = transform.position + new Vector3(summonOffset, 0f, 0f);
         currentPet = Instantiate(petPrefab, spawnPosition, Quaternion.identity);
+
+        HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
+        if (hero != null) hero.PlaySkill();
     }
 }

@@ -31,6 +31,13 @@ public class EnemyHealth : MonoBehaviour
 
         currentHealth -= damage;
 
+        // Getting shot from afar wakes this enemy and its group.
+        EnemyChase chase = GetComponent<EnemyChase>();
+        if (chase != null) chase.AlertGroup();
+
+        EnemySpriteAnimator sprite = GetComponentInChildren<EnemySpriteAnimator>();
+        if (sprite != null) sprite.PlayHurt();
+
         if (healthBar != null)
         {
             healthBar.UpdateBar(currentHealth, maxHealth);

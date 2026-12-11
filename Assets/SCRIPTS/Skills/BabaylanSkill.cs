@@ -13,6 +13,9 @@ public class BabaylanSkill : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q) && mana != null && health != null && mana.TrySpend(skillManaCost))
         {
             health.Heal(healAmount);
+
+            HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
+            if (hero != null) hero.PlaySkill();
         }
     }
 }

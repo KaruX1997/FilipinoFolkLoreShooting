@@ -71,5 +71,8 @@ public class PoisonThrowSkill : MonoBehaviour
 
         GameObject flask = Instantiate(flaskPrefab, spawnPosition, Quaternion.identity);
         flask.GetComponent<PoisonFlask>().SetDirection(direction);
+
+        HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
+        if (hero != null) hero.PlaySkill();
     }
 }

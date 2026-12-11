@@ -87,7 +87,11 @@ public class PlayerHUD : MonoBehaviour
 
         if (roomManager != null && roomText != null)
         {
-            roomText.text = "Room: " + roomManager.CurrentRoomNumber;
+            // e.g. "Room 2/4 · Elite", "Start", "BOSS"
+            RoomType type = roomManager.CurrentRoomType;
+            if (type == RoomType.Start) roomText.text = "Start room";
+            else if (type == RoomType.Boss) roomText.text = "BOSS";
+            else roomText.text = "Room " + roomManager.CurrentRoomNumber + "/" + roomManager.RoomsBeforeBoss + " - " + type;
         }
 
         if (currency != null && relicsText != null)
@@ -97,7 +101,7 @@ public class PlayerHUD : MonoBehaviour
 
         if (roomManager != null && dungeonText != null)
         {
-            dungeonText.text = "Dungeon: " + roomManager.CurrentDungeonNumber;
+            dungeonText.text = "Stage " + roomManager.CurrentDungeonNumber + ": " + roomManager.CurrentStageName;
         }
     }
 }

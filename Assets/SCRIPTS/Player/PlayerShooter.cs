@@ -6,10 +6,14 @@ public class PlayerShooter : MonoBehaviour
     public float bulletOffset = 0.75f;
     public int damageBonus = 0;
 
+    // Attack-speed buffs lower this (0.85 = shots come 15% sooner). 1 = weapon's base rate.
+    public float cooldownMultiplier = 1f;
+
     private int currentWeaponIndex;
     private Vector2 lastDirection = Vector2.up;
     private PintadosSkill pintadosSkill;
     private PlayerWalkAnimator walkAnimator;
+    private float fireTimer;
 
     public string CurrentWeaponName => weapons.Length > 0 ? weapons[currentWeaponIndex].displayName : "None";
     public Vector2 AimDirection => lastDirection;
@@ -41,8 +45,12 @@ public class PlayerShooter : MonoBehaviour
         //     SwitchWeapon();
         // }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        // Hold Space to keep shooting, limited by the weapon's fire cooldown.
+        if (fireTimer > 0f) fireTimer -= Time.deltaTime;
+
+        if (Input.GetKey(KeyCode.Space) && fireTimer <= 0f && weapons.Length > 0)
         {
+            fireTimer = weapons[currentWeaponIndex].fireCooldown * cooldownMultiplier;
             Fire();
         }
     }
@@ -83,6 +91,9 @@ public class PlayerShooter : MonoBehaviour
         {
             walkAnimator.TriggerShoot();
         }
+
+        HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
+        if (hero != null) hero.PlayAttack();
 
         FireBullet(Vector3.zero);
 

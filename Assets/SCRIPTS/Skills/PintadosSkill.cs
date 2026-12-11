@@ -34,6 +34,9 @@ public class PintadosSkill : MonoBehaviour
         IsDualWielding = true;
         skillTimer = skillDuration;
         energy.SetRegenPaused(true);
+
+        HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
+        if (hero != null) hero.PlaySkill();
     }
 
     private void DeactivateSkill()

@@ -3,7 +3,10 @@ using UnityEngine;
 public class EnemyChase : MonoBehaviour
 {
     public float speed = 2f;
-    public float detectionRadius = 4f;
+    public float detectionRadius = 6f;
+
+    // When this enemy is hit, it and its friends within this radius start chasing.
+    public float alertGroupRadius = 6f;
     public float retargetInterval = 0.5f;
 
     // Set by effects like PoisonZone to slow/unslow this enemy without touching its base speed.
@@ -59,6 +62,19 @@ public class EnemyChase : MonoBehaviour
             target.position,
             speed * speedMultiplier * Time.deltaTime
         );
+    }
+
+    // Called by EnemyHealth when this enemy takes damage.
+    public void AlertGroup()
+    {
+        IsAware = true;
+
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, alertGroupRadius))
+        {
+            if (!hit.CompareTag("Enemy")) continue;
+            EnemyChase other = hit.GetComponent<EnemyChase>();
+            if (other != null) other.IsAware = true;
+        }
     }
 
     private Transform FindClosestTarget()

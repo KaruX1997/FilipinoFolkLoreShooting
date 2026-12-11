@@ -9,6 +9,10 @@ public class PlayerShield : MonoBehaviour
     // A visible shield object (shown/hidden), instead of tinting the character's own sprite.
     public GameObject shieldVisual;
 
+    // Raising the shield shoves nearby enemies away.
+    public float pushRadius = 2.5f;
+    public float pushDistance = 1.5f;
+
     public bool IsShielded { get; private set; }
 
     private float shieldTimer;
@@ -46,6 +50,7 @@ public class PlayerShield : MonoBehaviour
     {
         IsShielded = true;
         shieldTimer = shieldDuration;
+        PushEnemiesAway();
         energy.SetRegenPaused(true);
 
         if (shieldVisual != null)
@@ -56,6 +61,23 @@ public class PlayerShield : MonoBehaviour
         if (walkAnimator != null)
         {
             walkAnimator.SetShieldLifted(true);
+        }
+
+        // Warrior sprite: hold the "Guard" pose while the shield is up.
+        HeroSpriteAnimator heroSprite = GetComponentInChildren<HeroSpriteAnimator>();
+        if (heroSprite != null) heroSprite.PlaySkill();
+    }
+
+    private void PushEnemiesAway()
+    {
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, pushRadius))
+        {
+            if (!hit.CompareTag("Enemy")) continue;
+
+            Vector3 away = hit.transform.position - transform.position;
+            away.z = 0f;
+            if (away.sqrMagnitude < 0.001f) away = Vector3.right;
+            hit.transform.position += away.normalized * pushDistance;
         }
     }
 

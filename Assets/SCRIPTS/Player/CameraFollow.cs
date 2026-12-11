@@ -7,6 +7,14 @@ public class CameraFollow : MonoBehaviour
 
     private Vector3 velocity;
 
+    // Jump straight to the target (used after a portal teleport, so the camera doesn't glide).
+    public void SnapToTarget()
+    {
+        if (target == null) return;
+        transform.position = new Vector3(target.position.x, target.position.y, transform.position.z);
+        velocity = Vector3.zero;
+    }
+
     void LateUpdate()
     {
         if (target == null) return;

@@ -24,6 +24,18 @@ public class DamagePopup : MonoBehaviour
         }
     }
 
+    // Shows a word instead of a number (e.g. "BLOCK").
+    public void ShowText(string text, Color color)
+    {
+        baseColor = color;
+
+        if (label != null)
+        {
+            label.text = text;
+            label.color = color;
+        }
+    }
+
     void Update()
     {
         transform.position += Vector3.up * riseSpeed * Time.deltaTime;

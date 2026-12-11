@@ -27,6 +27,9 @@ public class EnemyDamage : MonoBehaviour
         {
             tickTimer = tickInterval;
             playerInRange.TakeDamage(damage);
+
+            EnemySpriteAnimator sprite = GetComponentInChildren<EnemySpriteAnimator>();
+            if (sprite != null) sprite.PlayAttack(playerInRange.transform.position.x - transform.position.x);
         }
     }
 

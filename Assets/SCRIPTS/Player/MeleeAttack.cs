@@ -5,11 +5,14 @@ using UnityEngine;
 public class MeleeAttack : MonoBehaviour
 {
     [Header("Normal attack (Space) - free, instant, short range")]
-    public float normalRange = 2f;
+    public float normalRange = 2.6f;
     public int normalDamage = 3;
     public float normalSwingAngle = 70f;
     public float normalSwingDuration = 0.15f;
     public float normalCooldown = 0.35f;
+
+    // Attack-speed buffs lower this (0.85 = swings come 15% sooner).
+    [HideInInspector] public float cooldownMultiplier = 1f;
 
     [Header("Special attack (Q) - costs energy, sends out a slash")]
     public PlayerEnergy energy;
@@ -22,12 +25,19 @@ public class MeleeAttack : MonoBehaviour
 
     private Vector2 aimDirection = Vector2.up;
     private PlayerWalkAnimator walkAnimator;
+    private HeroSpriteAnimator heroSprite;   // the Warrior sprite (if Bagani uses it)
+    public string specialAnimation = "Attack 2";
     private float normalCooldownTimer;
     private float specialCooldownTimer;
 
     void Start()
     {
         walkAnimator = GetComponent<PlayerWalkAnimator>();
+    }
+
+    void OnEnable()
+    {
+        heroSprite = GetComponentInChildren<HeroSpriteAnimator>();
     }
 
     void Update()
@@ -66,18 +76,26 @@ public class MeleeAttack : MonoBehaviour
 
     private void NormalSwing()
     {
-        normalCooldownTimer = normalCooldown;
+        normalCooldownTimer = normalCooldown * cooldownMultiplier;
+        if (heroSprite != null) heroSprite.PlayAttack();
 
         if (walkAnimator != null)
         {
             walkAnimator.TriggerAttack(normalSwingAngle, normalSwingDuration);
         }
 
-        Vector2 hitCenter = (Vector2)transform.position + aimDirection * (normalRange * 0.5f);
-        Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, normalRange * 0.5f);
+        // A wide arc in front of Bagani: everything inside gets hit.
+        Vector2 hitCenter = (Vector2)transform.position + aimDirection * (normalRange * 0.45f);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, normalRange * 0.6f);
 
         foreach (Collider2D hit in hits)
         {
+            ThornBush thorn = hit.GetComponent<ThornBush>();
+            if (thorn != null) { thorn.Hit(); continue; }
+
+            SecretSpot secret = hit.GetComponent<SecretSpot>();
+            if (secret != null) { secret.Hit(); continue; }
+
             if (!hit.CompareTag("Enemy")) continue;
 
             EnemyHealth enemyHealth = hit.GetComponent<EnemyHealth>();
@@ -92,6 +110,7 @@ public class MeleeAttack : MonoBehaviour
     private void SpecialSlash()
     {
         specialCooldownTimer = specialCooldown;
+        if (heroSprite != null) heroSprite.PlayCustom(specialAnimation, 0.4f);
 
         if (walkAnimator != null)
         {

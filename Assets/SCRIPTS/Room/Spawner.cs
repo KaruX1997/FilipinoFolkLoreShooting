@@ -9,7 +9,8 @@ public class Spawner : MonoBehaviour
 
     // Called by RoomManager to scatter a room's enemies all at once, already waiting when
     // the player enters, instead of trickling them in over time.
-    public void StartSpawning(int count, Vector2 areaMin, Vector2 areaMax, float healthMultiplier = 1f, float damageMultiplier = 1f)
+    // prefabOverride: a stage-specific enemy (from DungeonConfig); null = use itemPrefab.
+    public void StartSpawning(int count, Vector2 areaMin, Vector2 areaMax, float healthMultiplier = 1f, float damageMultiplier = 1f, GameObject prefabOverride = null)
     {
         this.healthMultiplier = healthMultiplier;
         this.damageMultiplier = damageMultiplier;
@@ -22,7 +23,8 @@ public class Spawner : MonoBehaviour
                 0f
             );
 
-            GameObject enemy = Instantiate(itemPrefab, spawnPos, Quaternion.identity);
+            GameObject prefab = prefabOverride != null ? prefabOverride : itemPrefab;
+            GameObject enemy = Instantiate(prefab, spawnPos, Quaternion.identity);
             ApplyDifficulty(enemy);
         }
     }

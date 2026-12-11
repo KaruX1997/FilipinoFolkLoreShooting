@@ -7,6 +7,13 @@ public class BulletPool : MonoBehaviour
     public int initialSize = 20;
     public string displayName = "Weapon";
 
+    // Hold Space to fire: one shot every fireCooldown seconds.
+    public float fireCooldown = 0.3f;
+
+    // Shots vanish after travelling this far (0 = use the bullet's own lifetime only).
+    // About one screen, so you can't snipe enemies you can't see.
+    public float maxRange = 9f;
+
     private readonly Queue<GameObject> pool = new Queue<GameObject>();
 
     void Awake()
