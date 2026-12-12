@@ -6,8 +6,8 @@ using UnityEngine;
 public class PetBear : MonoBehaviour
 {
     public float speed = 3f;
-    public int maxHealth = 15;
-    public int damage = 1;
+    public int maxHealth = 150;
+    public int damage = 10;
     public float retargetInterval = 0.5f;
     public float attackInterval = 1.5f;   // seconds between bites
     public float hurtInterval = 1f;       // seconds between hits it takes
@@ -24,6 +24,7 @@ public class PetBear : MonoBehaviour
 
     void Start()
     {
+        DepthSort.Group(gameObject);   // walks in front of / behind props like everyone else
         currentHealth = maxHealth;
 
         if (healthBar != null)

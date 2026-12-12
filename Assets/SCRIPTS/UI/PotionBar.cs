@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// The potion slots at the bottom of the screen. Slot 1 is drunk with key 1, slot 2 with
+// The potion slots at the bottom left of the screen, next to the Q and E skills. Slot 1 is drunk with key 1, slot 2 with
 // key 2, and so on. RoomManager fills it with AddSlot() when the run starts, so a new
 // potion (walk speed, etc.) only needs one more AddSlot() call there.
 public class PotionBar : MonoBehaviour
@@ -12,10 +12,12 @@ public class PotionBar : MonoBehaviour
     public class Slot
     {
         public Sprite icon;
-        public int count;
+        public Sprite[] tierIcons;  // optional: one icon per potion size (PotionTiers), shown for the biggest you carry
+        public readonly List<int> held = new List<int>();   // the sizes you carry, e.g. [0, 0, 1]
+        public int count => held.Count;
         public Func<bool> isFull;   // true = drinking it now would be a waste
-        public Action drink;        // what it does
-        public string popup;        // floating text when drunk, e.g. "+3 HP"
+        public Action<int> drink;   // what it does, for a size
+        public Func<int, string> popup;   // floating text when drunk, e.g. "+25 HP"
         public Color popupColor = Color.white;
         public Func<float> timeLeft; // for potions that last a while: seconds left, shown on the slot
 
@@ -27,6 +29,10 @@ public class PotionBar : MonoBehaviour
     }
 
     public int maxPerSlot = 3;
+
+    // Height of the bottom row (the Q/E skill slots use it too) and where the potions start.
+    public const float RowY = 78f;
+    private const float FirstX = 272f;
 
     private const float SlotSize = 92f;
     private const float Gap = 12f;
@@ -50,23 +56,25 @@ public class PotionBar : MonoBehaviour
         slots.Add(slot);
         BuildSlot(slot, slots.Count);
 
-        // Keep the whole row centered.
-        for (int i = 0; i < slots.Count; i++)
-        {
-            float x = (i - (slots.Count - 1) / 2f) * (SlotSize + Gap);
-            slots[i].box.anchoredPosition = new Vector2(x, 62f);
-        }
-
+        slot.box.anchoredPosition = new Vector2(FirstX + (slots.Count - 1) * (SlotSize + Gap), RowY);
         Refresh(slot);
         return slot;
     }
 
     public bool IsMaxed(Slot slot) => slot.count >= maxPerSlot;
 
-    public void Add(Slot slot)
+    public void Add(Slot slot, int tier = 0)
     {
-        slot.count = Mathf.Min(maxPerSlot, slot.count + 1);
+        if (IsMaxed(slot)) return;
+        slot.held.Add(tier);
         Refresh(slot);
+    }
+
+    private static int Biggest(Slot slot)
+    {
+        int best = 0;
+        foreach (int tier in slot.held) if (tier > best) best = tier;
+        return best;
     }
 
     void Update()
@@ -128,9 +136,11 @@ public class PotionBar : MonoBehaviour
             return;
         }
 
-        slot.count--;
-        slot.drink();
-        DamagePopup.ShowAbove(player, slot.popup, slot.popupColor);
+        // The biggest one goes first.
+        int tier = Biggest(slot);
+        slot.held.Remove(tier);
+        slot.drink(tier);
+        DamagePopup.ShowAbove(player, slot.popup(tier), slot.popupColor);
         Refresh(slot);
         slot.box.localScale = Vector3.one * 1.25f;   // a little pop
     }
@@ -139,6 +149,11 @@ public class PotionBar : MonoBehaviour
     private void Refresh(Slot slot)
     {
         slot.countText.text = "x" + slot.count;
+        if (slot.tierIcons != null && slot.tierIcons.Length > 0)
+        {
+            int tier = Mathf.Min(slot.count > 0 ? Biggest(slot) : 0, slot.tierIcons.Length - 1);
+            if (slot.tierIcons[tier] != null) slot.iconImage.sprite = slot.tierIcons[tier];
+        }
         slot.iconImage.color = new Color(1f, 1f, 1f, slot.count > 0 ? 1f : 0.3f);
     }
 
@@ -148,10 +163,11 @@ public class PotionBar : MonoBehaviour
         back.type = Image.Type.Sliced;
         back.pixelsPerUnitMultiplier = 2f;
         slot.box = back.rectTransform;
-        slot.box.anchorMin = slot.box.anchorMax = new Vector2(0.5f, 0f);   // bottom middle of the screen
+        slot.box.anchorMin = slot.box.anchorMax = Vector2.zero;   // bottom-left corner of the screen
         slot.box.sizeDelta = new Vector2(SlotSize, SlotSize);
 
-        slot.iconImage = RoomIntro.NewImage("Icon", slot.box, slot.icon);
+        Sprite first = slot.tierIcons != null && slot.tierIcons.Length > 0 && slot.tierIcons[0] != null ? slot.tierIcons[0] : slot.icon;
+        slot.iconImage = RoomIntro.NewImage("Icon", slot.box, first);
         slot.iconImage.preserveAspect = true;
         RoomIntro.Place(slot.iconImage.rectTransform, Vector2.zero, new Vector2(54f, 54f));
 

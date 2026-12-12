@@ -2,9 +2,9 @@ using UnityEngine;
 
 // Testing helpers for the stage/portal system. Remove this component (or untick
 // "enabled") before shipping.
-//   F1 = show/hide stage, depth, room type and the path taken so far
-//   F2 = kill every enemy in the scene (instantly clears the current room)
-//   F3 = spawn a TREASURE portal in the middle of the current room
+//   8 (or F1) = show/hide stage, depth, room type and the path taken so far
+//   9 (or F2) = kill every enemy in the scene (instantly clears the current room)
+//   0 (or F3) = spawn a TREASURE portal in the middle of the current room
 public class StageDebugKeys : MonoBehaviour
 {
     public RoomManager roomManager;
@@ -12,17 +12,17 @@ public class StageDebugKeys : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F1))
+        if ((Input.GetKeyDown(KeyCode.Alpha8) || Input.GetKeyDown(KeyCode.F1)))
         {
             showOverlay = !showOverlay;
         }
 
-        if (Input.GetKeyDown(KeyCode.F3) && roomManager != null)
+        if ((Input.GetKeyDown(KeyCode.Alpha0) || Input.GetKeyDown(KeyCode.F3)) && roomManager != null)
         {
             roomManager.DebugSpawnPortal(RoomType.Treasure);
         }
 
-        if (Input.GetKeyDown(KeyCode.F2))
+        if ((Input.GetKeyDown(KeyCode.Alpha9) || Input.GetKeyDown(KeyCode.F2)))
         {
             foreach (EnemyHealth enemy in FindObjectsByType<EnemyHealth>())
             {
@@ -40,7 +40,7 @@ public class StageDebugKeys : MonoBehaviour
             "Depth " + roomManager.CurrentDepth + " / " + roomManager.RoomsBeforeBoss + " (then boss)\n" +
             "Room type: " + roomManager.CurrentRoomType + "\n" +
             "Path: " + roomManager.PathHistoryText + "\n" +
-            "F2 = clear room, F3 = treasure portal";
+            "9 = clear room, 0 = treasure portal";
 
         GUI.Box(new Rect(10, 10, 360, 100), GUIContent.none);
         GUI.Label(new Rect(18, 14, 350, 95), text);

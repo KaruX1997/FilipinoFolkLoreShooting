@@ -11,7 +11,7 @@ public class ArrowTrap : MonoBehaviour
     public float startDelay = 0f;
     public float arrowSpeed = 7f;
     public float arrowRange = 10f;
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
     public Color warnColor = new Color(1f, 0.35f, 0.35f, 1f);
 
     private SpriteRenderer spriteRenderer;

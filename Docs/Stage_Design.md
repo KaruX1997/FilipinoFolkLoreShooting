@@ -18,8 +18,8 @@ Based on the design another AI drafted (Dec 2026), adjusted to fit this project.
 | 2d | **Loading screen** + **YOU DIED screen** with pack sprites (stage + room name, hero runs along the stage path) | 🔨 **Built — waiting for your test** |
 | 2e | **Gold + energy drops**, no automatic energy | ✅ **Done — tested by you (Dec 2026)** |
 | 2f | **SHRINE portal**: Rest (full HP + energy) or pop-up Shop + **potion slots** (keys 1 / 2 / 3, incl. Speed Potion) | 🔨 **Built — waiting for your test** |
-| 2g | **Hero info "?"**, new left HUD, skill timers + splash card, Pintados Slow Flask (slow only) | 🔨 **Built — waiting for your test** |
-| — | **Babaylan as a girl**: waiting for you to find a female healer/priestess sprite (idle, run, cast) | ⏸ Waiting on your sprite |
+| 2g | **Hero info "?"**, new left HUD, skill timers + splash card, Pintados Lambat (net) (slow only) | 🔨 **Built — waiting for your test** |
+| — | **Babaylan as a girl**: red-hooded girl from `sprite2/babaylan` (idle, run, cast, spell, hurt) | 🔨 **Built — waiting for your test** |
 | 3 | Event rooms: disasters (earthquake, fog, darkness), puzzles, escape room | ⏳ Not started |
 | 4 | Loot & Ginto: coins, pickups, chests, weapon rarity, weapon swap | ⏳ Not started |
 | 5 | Buffs, real Shop, real Shrine choice, boss reward (pick 1 of 3) | ⏳ Not started |
@@ -30,8 +30,48 @@ Based on the design another AI drafted (Dec 2026), adjusted to fit this project.
 | 10 | **Gear vs hazards:** equip/unequip items to fit a stage's hazards (e.g. boots vs spikes, a charm vs poison) | 💡 Idea — needs Step 2 hazards first |
 | 11 | **Bag upgrade:** sold in the shop, lets you carry more potions (now 3 of each; `PotionBar.maxPerSlot`). Gets its own shop card | 💡 Idea — price and size to decide |
 | 12 | **Explosive arrow buff** for Pintados: arrows do area damage (same system as Babaylan's fire bolt) | 💡 Idea — your plan for later |
-| 13 | **Slow Flask upgrade** for Pintados: add damage or a stronger slow | 💡 Idea — your plan for later |
+| 13 | **Lambat (net) upgrade** for Pintados: add damage or a stronger slow | 💡 Idea — your plan for later |
+| 14 | **HP ×10 scale** (heroes 150/120/100, enemy hit 10) — first step of the Progression plan below | 🔨 **Built — waiting for your test** |
+| 15 | **Potion tiers by stage** (Mini/Greater/Large/Full) for HP, Spirit, Speed + **Lunas Elixir** (HP + energy), icons from your potion pack; locked sizes shown in the shop | 🔨 **Built — waiting for your test** |
+| 16 | **STR / INT / DEX + permanent stat potions** in the shop (black / blue / white, 3 sizes, price rises each buy) + enemy HP ×10 — see "Stats & gear plan" | 🔨 **Built — waiting for your test** |
+| 16b | **Gear part 1:** weapons (sword/bow/staff), shield (Bagani), belt (crit), amulet (regen, all heroes); rarity + stage scaling; drops from Elite/Boss/Treasure; BAG screen (I) in cleared rooms; INT = skills/summons/magic | 🔨 **Built — waiting for your test** |
+| 16b-2 | **Gear part 2:** every sword/bow has a Q special: 6 slashes (fire burn, water push, lightning stun, poison, wind knock-up, legendary 360°) + 5 arrows (fire burst, ice freeze, poison cloud, lightning pierce, earth knock-up), using your `skills&Effects` sprites | 🔨 **Built — waiting for your test** |
+| 16d | **Elite/Boss rewards = gear + gold + auto 50% HP / 30% energy**; new **STAGE CLEAR** banner (fades away, different ribbon/props/boss per stage); treasure = gear + gold | 🔨 **Built — waiting for your test** |
+| 16f | **No rarity:** all gear equally strong, unique by element; lightning bow pure damage (45 energy); Kalasag + Tungkod elements; hero aura + glowing drops | 🔨 **Built — waiting for your test** |
+| 16g | **Gear catalog (56 named items), belt/amulet powers, Bisa element sets, move speed stat, Magic Book (B): hero page + library + sets page** | 🔨 **Built — waiting for your test** |
+| 16h | **Guaranteed 1 Elite + 1 Boss room per stage** (Elite can't be skipped) | 🔨 **Built — waiting for your test** |
+| 16i | **Gear wave 2:** 111 items; new elements Dark / Death / Blood / Spirit (+ more Light); 9 new Q skills, 8 new belt/amulet powers; library paging | 🔨 **Built — waiting for your test** |
+| 16e | **Permanent move speed:** SPD stat potion (STATS tab) + belts that roll move speed, total cap +40% | 💡 Proposed — waiting for your OK |
+| 16b-3 | **Gear part 3:** Babaylan summons tamed from Elites/Bosses, each with its own skills, chosen in the **magic book** (swap only in safe rooms) | ⏳ After part 2 |
+| 16c | **Babaylan spirit pets:** beat an Elite or Boss → chance to tame it as a summon (bear stays the first pet) | 💡 Idea — when monster sprites are in |
+| 17 | **Equipment** (permanent gear with stats, ties into step 10) | 💡 Later |
+| 18 | **Save game + progress between runs** (meta upgrades, unlocks; decide: levels/XP or stat points) | 💡 Later, after Chapter 2 |
 | — | Monster art (aswang theme), hero skill redesign, unlock quests, audio | Later, when you're ready |
+| 19 | **Stage Gate** in every start room (right of the shop): pop-up lists all 12 planned stages; built ones have START / FIGHT / ELITE / BOSS buttons to jump straight there (`UI/StageGateScreen`, `RoomManager.JumpToStage`) | 🔨 **Built — waiting for your test** |
+| 25 | **Bug fix + MAPA:** invisible / outside-the-wall monsters fixed at the root (the monster import gave every Slime/Plant/Orc frame a pivot 3 frames too high, so the picture was drawn ~7 units below the real monster); also monsters no longer vanish inside wide low bushes (every prop ≥0.6u tall fades to 30% when someone stands behind it), monsters are pulled back inside the walls every frame (warning in the Console if one was far out); weak/resist line removed from the loading card; Magic Book **MAPA** bookmark = all 12 stages with a mini map (ground, river, props, monsters, elite, boss), monsters, hazards, WEAK/RESIST, boss twist | 🔨 **Built — waiting for your test** |
+| 24 | **Rivers + bridges + crystals/minerals:** rivers with a themed bridge in fight rooms (wading is slow), more bushes/trees/crystals/minerals per stage colour; fixed monsters walking out of the map and hiding behind trees (tall props fade) | 🔨 **Built — waiting for your test** |
+| 23 | **Bug fix + tidy maps:** monsters no longer float (Y depth sorting, feet + shadows) or vanish under fog; rooms laid out as tree line + open trail + groves / lane / clearing instead of random scatter | 🔨 **Built — waiting for your test** |
+| 22 | **Element chart:** every stage's monsters are weak to 2 elements (x1.5) and resist 2 (x0.6), shown on the Stage Gate + loading screen; bosses can add a twist; matching shield/belt/amulet halves hazard damage; 7 new weapons so every hero has every element | 🔨 **Built — waiting for your test** |
+| 21 | **Living stages:** field hazards in fight rooms per stage, ambient life (leaves / fireflies...), villagers + houses in start camps, monsters wander until they see you, repeats allowed when best fit. Forest: S1 thorns + poison, S2 thorns + spikes + dart traps | 🔨 **Built — waiting for your test** |
+| 20 | **Theme 1 Forest (stages 1-2):** real monsters via `Tools/monster_import.py`; stage 1 Forest Edge = Slime1 + Plant1, Elite Orc1, Boss Vine Weep; stage 2 Enchanted Forest = Plant2 + Plant3, Elite Orc2, Boss Kapre (Orc3, giant + brown); rooms ×1.8 with ×1.8 enemies spread apart; forest-pack decorations via `Tools/deco_import.py` | 🔨 **Built — waiting for your test** (rivers + bridges next) |
+
+### 12-stage plan (user, Dec 2026)
+Two stages per theme; every boss unique, never repeated; an old Elite may come back as a normal monster later.
+
+| # | Theme | Normal | Elite | Boss |
+|---|---|---|---|---|
+| 1 | Forest Edge | Slime1, Plant1 | Orc1 | Vine Weep |
+| 2 | Enchanted Forest | Plant2, Plant3 | Orc2 | Kapre (Orc3) |
+| 3 | Old Ruins | Lizard?, tribal (vector art, undecided) | Lizard king | Medusa |
+| 4 | Cave Ruins | Orc grunts | ? | ? (Jinn moved to ice) |
+| 5 | Volcano Slopes | Fire slime (Slime3) | Gotoku | Santelmo |
+| 6 | Lava Core | Fire slime, small dragon | Small dragon | Dragon (red) |
+| 7 | Graveyard | Skeleton | Giant skeleton | Onre |
+| 8 | Catacombs | Skeleton, ghouls | Vampire1 | Yurei |
+| 9 | Snow Field | Frost slime (Slime2) | recolour | Jinn (blue = ice, user's pick) |
+| 10 | Frozen Cave | Slime2 + recolours | recolour | needs a sprite (placeholder for now) |
+| 11 | Curse Land | dark plants | Vampire3 | Demon |
+| 12 | Dracula's Castle | armoured skeletons | ? | Dracula (Vampire2) |
 
 Each step ends with a test checklist. Update this table when a step is tested and approved.
 
@@ -72,7 +112,7 @@ A full run is planned as 2 chapters × 5 stages = 10 stages. **Right now only Ch
 - **Each stage = 4 fight rooms + the boss.** Only fights count. The Shop is a side room.
 - **Between fights** you choose a portal. Stand in it for 0.5 s.
   - **COMBAT:** a normal fight. It's in almost every offer.
-  - **ELITE:** shows up randomly on **1–2 of the choices per stage**, never for the first fight. When it shows up, there's a **35% chance there's no Combat portal**, so you must take the Elite (or the Shop, if it's there).
+  - **ELITE (changed 2026-12-12, main plan):** **exactly 1 Elite room per stage, guaranteed**, at a random depth (never the first fight). At that depth the Elite portal is the only fight portal (the Shop may sit next to it). Every stage also ends in exactly 1 Boss room.
   - **SHOP:** shows up **once per stage**, at a random point (it can even sit next to the Boss portal). Skip it and it's gone for this stage. After the Shop you get the same fight choice again.
 - **TREASURE** *(secret)*: every stage hides **one secret**, and its kind is random:
   - a **Balete tree**: hit it 3 times
@@ -338,7 +378,7 @@ All soldier art is temporary until the monster sprites arrive.
 
 ---
 
-## Potion plan for 10 stages (proposal, Dec 2026 — numbers not final, not built)
+## Potion plan for 10 stages (OLD proposal — replaced by the Progression plan below)
 
 Rules: potions restore a **percent of the bar**, so they stay fair when max energy grows. Estimated income is about 45 gold per stage (about 450 over 10 stages).
 
@@ -351,3 +391,122 @@ Rules: potions restore a **percent of the bar**, so they stay fair when max ener
 Bag: 3 of each, then 4 (20 gold, from stage 2), then 5 (40 gold, from stage 5). This replaces the earlier 5/7 idea, because large potions are much stronger.
 
 Build order: percent potions first; upgrades and bag with Step 5 (buffs and shop); final numbers after Chapter 2 (Step 8) is playable.
+
+## Progression plan (agreed direction, Dec 12 2026 — numbers not final, not built)
+
+**Why:** later stages have stronger, tankier monsters, so the hero must grow too. Three layers of growth, built in this order:
+
+| Layer | What | Lasts | When |
+|---|---|---|---|
+| 1. Potions | HP, Spirit (energy/mana), Speed, **Lunas Elixir** (HP + energy), later Attack | One use | Steps 14–15 |
+| 2. Run upgrades | +Max HP, +Max Energy/Mana, +Attack, +Attack speed, +Move speed from boss/treasure rewards and the shop | Until the run ends | Step 16 |
+| 3. Saved progress | Equipment and/or permanent stats kept between runs (levels/XP vs stat points: **not decided**) | Forever (save file) | Steps 17–18 |
+
+### Step 14 — HP ×10 scale
+Everything ×10 so numbers read well and upgrades can grow in small steps (feel stays the same).
+
+| Hero | HP | Energy/Mana |
+|---|---|---|
+| Bagani | 150 (+25% block) | 120 |
+| Pintados | 120 | 90 |
+| Babaylan | 100 | 100 |
+
+Basic enemy hit 10, boss hit 20, traps/swamp/thorns ×10, Babaylan heal 25, bear 150 HP, Shrine full heal, boss heal 50%.
+
+**HP growth target over 10 stages** (from run upgrades): about +15 HP per upgrade, roughly 1 upgrade per stage → Pintados ~120 at stage 1, ~250 by stage 10. Enemy damage grows from 10 (stage 1) to about 25 (stage 10); enemy HP keeps the stage multiplier.
+
+### Step 15 — Potion tiers unlock by stage
+Higher tiers are for higher maps, so they **unlock by stage**. Lower tiers stay in the shop and stay cheap, so a strong hero can still buy small potions.
+
+| Tier | Unlocks | HP | Spirit | Lunas (HP + energy) | Price HP/Spirit | Price Lunas |
+|---|---|---|---|---|---|---|
+| Mini | Stage 1 | +25 | +25 | +15 / +15 | 8 | 14 |
+| Greater | Stage 3 | +45 | +45 | +30 / +30 | 12 | 20 |
+| Large | Stage 6 | +70 | +70 | +50 / +50 | 16 | 26 |
+| Full | Stage 9 | full | full | both full | 22 | 34 |
+
+Only Chapter 1 (stages 1–5) exists, so for now only Mini and Greater can appear; Large/Full turn on when Chapter 2 is built. Icons: 12 new pixel bottles, bigger and fancier per tier (red HP, rainbow Spirit, red+rainbow swirl Lunas). Keys: 1 HP, 2 Spirit, 3 Speed, 4 Lunas. Bag upgrade (idea 11) still applies.
+
+### Open questions (decide later)
+- Levels/XP **or** just stat upgrades? (Recommendation: stat upgrades only during a run; decide meta progression with the save system.)
+- Equipment slots and what stats gear gives.
+- What the save file keeps between runs.
+
+## Stats & gear plan (proposal, Dec 12 2026 — numbers not final, not built)
+
+### Three simple stats
+| Stat | Potion colour | What 1 point gives |
+|---|---|---|
+| **STR** (strength) | Black | +5% damage (all attacks and skills) |
+| **INT** (intelligence) | Blue | +5 max energy/mana |
+| **DEX** (dexterity) | White | +3% attack speed |
+
+Every hero starts at 0 in each; points last until the run ends.
+
+### Permanent stat potions (shop)
+Cheap at first, **price goes up every time you buy one**, so you can buy often early and still feel yourself getting stronger every stage.
+
+| Size | Gives | Start price | Icons (tools/potions 2) |
+|---|---|---|---|
+| Small | +1 point | 10 | STR 4, INT 3, DEX 5 |
+| Medium | +2 points | 18 | STR 16, INT 15, DEX 17 |
+| Large | +3 points | 26 | STR 28, INT 27, DEX 29 |
+
+Each stat potion bought adds +2 gold to the next stat potion's price. (Medium/Large may also unlock by stage like the healing potions.)
+
+### Gear (from your packs: tools/shield, tools/belt, tools/bow, tools/swords, magic Book)
+| Slot | Stat | Who | Icons |
+|---|---|---|---|
+| **Shield / charm** | Armor = % less damage taken (cap 50%) | Everyone | shield 1–36 (shields), 37–48 (charms, good for Babaylan) |
+| **Belt** | Critical chance (crit = double damage) | Everyone, best for Pintados | belt 1–48 |
+| **Weapon** | Damage / attack speed | Pintados bows, Bagani swords, Babaylan magic books | bow 1–48, swords, magic Book icons |
+
+Rarity by drop source: Elite = common/rare, Treasure room = rare/epic, Boss = epic/legendary. Gear needs a small equipment screen (step 16b).
+
+### Gear per hero (proposal, Dec 12 2026)
+What's in the packs: `tools/shield` 1–11 round shields, 12–36 kite/tower shields, **37–48 charms & sceptres** (37/39/40/42/47 amulets, 38/43–46/48 sceptres/wands); `tools/bow` 1–24 bows, **25–48 crossbows**, **33–36 staffs**; `tools/swords` 70 swords; `magic Book` spellbooks; `tools/belt` 48 belts.
+
+| Hero | Weapon | Off-hand | Belt (everyone) |
+|---|---|---|---|
+| Bagani | Sword: damage | **Shield**: armor + block chance; special: thorns (hurt attackers), bash-stun on block, heal on block | crit chance |
+| Pintados | **Bow**: attack speed + damage; special (one per bow): explosive AoE, frost (slow chance), stun chance, poison, pierce. **Crossbow**: slow, big hits, knockback | (later: quiver) | crit chance (best for him) |
+| Babaylan | **Staff** (bow pack 33–36, shield 38/43–46/48): fire bolt damage + INT | **Amulet** (shield 37/39/40/42/47) or spellbook: mana regen, longer summons, stronger pets | crit chance |
+
+Rarity adds the special effect: common = stats only, rare = 1 small effect, epic = stronger effect, legendary = 2 effects.
+
+### Stat rule change (proposal)
+STR = normal attacks, **INT = max mana/energy + skill & summon power** (all heroes' Q/E), DEX = attack speed. Then INT is Babaylan's main stat.
+
+### Summons (proposal)
+- Summons **cost mana and last a set time** (not unlimited, no mana drain): small pet 50 mana / 20 s, dragon ~80 mana / 8–10 s. One summon at a time.
+- Power scales with **INT and the stage** (pet damage x (1 + 5% per INT) x stage multiplier), so pets stay useful later without a dragon being OP.
+- Mana regen only from **amulets** (small, e.g. +1/s), since normal regen is off on purpose.
+- Amulets: +summon time, +pet HP, -summon cost.
+
+### Babaylan pets (idea)
+Beating an Elite or Boss gives Babaylan a chance to tame its spirit as a new summon (choose which one to summon). Wait for the monster sprites.
+
+### Note
+With STR adding % damage, enemy HP should also move to a bigger scale (x10 like the player) so % bonuses show up as clear numbers. Do this together with step 16.
+
+## Element chart (built 2026-12-12)
+
+Weak = x1.5 damage, status effects last x1.4. Resist = x0.6 damage, statuses x0.5. Nothing is immune.
+
+| # | Stage | Weak | Resist | Boss twist |
+|---|---|---|---|---|
+| 1 | Forest Edge | Fire, Wind | Poison, Water | Vine Weep: also weak Earth, resists Wind |
+| 2 | Enchanted Forest | Dark, Death | Light, Spirit | Forest Kapre: also weak Fire, resists Dark |
+| 3 | Old Ruins | Ice, Water | Earth, Poison | |
+| 4 | Cave Ruins | Light, Poison | Dark, Earth | |
+| 5 | Volcano Slopes | Water, Ice | Fire, Wind | |
+| 6 | Lava Core | Ice, Earth | Fire, Lightning | |
+| 7 | Graveyard | Light, Spirit | Poison, Death | |
+| 8 | Catacombs | Earth, Fire | Blood, Death | |
+| 9 | Snow Field | Fire, Lightning | Ice, Water | |
+| 10 | Frozen Cave | Lightning, Blood | Ice, Wind | |
+| 11 | Curse Land | Spirit, Wind | Dark, Death | |
+| 12 | Dracula's Castle | Light, Water | Blood, Dark | |
+
+Hazard wards (shield / belt / amulet element halves the hazard): same element, or Water/Ice vs Fire, Fire vs Ice, Light vs Poison and Dark, Wind vs Earth, Earth vs Wind. Current hazards: poison pond = Poison, spikes + thorns = Earth, dart turret = Wind. Future lava = Fire, snow/ice = Ice.
+

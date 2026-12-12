@@ -11,7 +11,7 @@ public class SpikeTrap : MonoBehaviour
     public float warnTime = 0.6f;
     public float upTime = 1.2f;
     public float startDelay = 0f;
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
 
     private SpriteRenderer spriteRenderer;
     private int phase;          // 0 hidden, 1 warning, 2 up
@@ -40,7 +40,7 @@ public class SpikeTrap : MonoBehaviour
         if (phase == 2 && playerInside != null && !hitThisCycle)
         {
             hitThisCycle = true;
-            playerInside.TakeDamage(damage);
+            playerInside.TakeDamage(damage, Element.Earth);
         }
     }
 

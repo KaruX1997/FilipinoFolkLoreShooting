@@ -21,6 +21,7 @@ public class RoomIntro : MonoBehaviour
         public Sprite[] path;        // one icon per room of the stage, the boss last
         public int step;             // where the hero is on the path (-1 = not in the first room yet)
         public bool walk;            // true = the hero runs there from the step before
+        public string elements;      // "WEAK: ... RESIST: ..." (ElementChart.Describe), empty = hidden
     }
 
     [Header("Sprites")]
@@ -48,6 +49,7 @@ public class RoomIntro : MonoBehaviour
     private TextMeshProUGUI ribbonText;
     private TextMeshProUGUI titleText;
     private TextMeshProUGUI subtitleText;
+    private TextMeshProUGUI elementsText;
     private RectTransform pathRow;
 
     // buildRoom runs while the screen is fully covered and returns what to show.
@@ -125,6 +127,7 @@ public class RoomIntro : MonoBehaviour
         ribbonText.text = info.ribbon;
         titleText.text = info.title;
         subtitleText.text = info.subtitle;
+        elementsText.text = info.elements ?? "";
 
         floorImage.sprite = info.floor;
         Color dim = info.floor != null ? info.floorTint * 0.35f : new Color(0.06f, 0.05f, 0.08f);
@@ -200,6 +203,8 @@ public class RoomIntro : MonoBehaviour
         Place(titleText.rectTransform, new Vector2(0f, 75f), new Vector2(560f, 90f));
         subtitleText = NewText("Subtitle", card, ink, 28f);
         Place(subtitleText.rectTransform, new Vector2(0f, 5f), new Vector2(560f, 50f));
+        elementsText = NewText("Elements", card, ink, 22f);
+        Place(elementsText.rectTransform, new Vector2(0f, -38f), new Vector2(600f, 34f));
 
         GameObject row = new GameObject("Path", typeof(RectTransform));
         row.transform.SetParent(card, false);

@@ -182,4 +182,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 6
   lifetime: 3
-  damage: 2
+  damage: 20

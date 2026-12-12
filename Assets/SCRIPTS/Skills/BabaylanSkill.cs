@@ -6,7 +6,7 @@ public class BabaylanSkill : MonoBehaviour
     public PlayerEnergy mana;
     public PlayerHealth health;
     public float skillManaCost = 25f;
-    public int healAmount = 2;
+    public int healAmount = 25;
 
     void Update()
     {
@@ -17,7 +17,7 @@ public class BabaylanSkill : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Q) && mana != null && health != null && mana.TrySpend(skillManaCost))
         {
-            health.Heal(healAmount);
+            health.Heal(Mathf.RoundToInt(healAmount * PlayerStats.SkillPower(this)));
             HeroHUD.SkillUsed(KeyCode.Q);
 
             HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();

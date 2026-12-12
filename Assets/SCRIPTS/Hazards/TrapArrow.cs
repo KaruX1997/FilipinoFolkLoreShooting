@@ -6,7 +6,7 @@ public class TrapArrow : MonoBehaviour
 {
     public float speed = 7f;
     public float range = 10f;
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
 
     private float travelled;
 
@@ -24,7 +24,7 @@ public class TrapArrow : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         PlayerHealth health = other.GetComponent<PlayerHealth>();
-        if (health != null) health.TakeDamage(damage);
+        if (health != null) health.TakeDamage(damage, Element.Wind);
 
         Destroy(gameObject);
     }

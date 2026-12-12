@@ -7,8 +7,22 @@ using UnityEngine;
 // - Idle / Run and left-right facing are worked out here every frame.
 // - Gameplay scripts on the Player call PlayAttack(), PlaySkill() and PlayHurt().
 //   Heroes without this component (e.g. Bagani's painted rig) simply ignore those calls.
+//
+// Two ways to animate:
+// - Animator (the .aseprite heroes): states are played by name.
+// - Frame animations (PNG strip heroes, e.g. the Babaylan girl): fill `frameAnimations`
+//   with one entry per animation; the names work exactly like Animator state names.
 public class HeroSpriteAnimator : MonoBehaviour
 {
+    [System.Serializable]
+    public class FrameAnimation
+    {
+        public string name;
+        public Sprite[] frames;
+        public float framesPerSecond = 10f;
+        public bool loop = true;
+    }
+
     [Header("Animator state names (= the tag names inside the .aseprite file)")]
     public string idleState = "Idle";
     public string runState = "Run";
@@ -18,6 +32,13 @@ public class HeroSpriteAnimator : MonoBehaviour
     [Header("How long attack / skill animations play before going back to Idle/Run")]
     public float attackDuration = 0.4f;
     public float skillDuration = 0.6f;
+
+    [Header("Frame animations (only for heroes without an Animator)")]
+    public FrameAnimation[] frameAnimations;
+
+    [Header("Real hurt animation (optional; empty = only the red flash)")]
+    public string hurtState = "";
+    public float hurtDuration = 0.2f;
 
     [Header("Size in the world (ignores the Player's own stretched scale)")]
     public float visualScale = 1f;
@@ -48,9 +69,15 @@ public class HeroSpriteAnimator : MonoBehaviour
     private bool facingLeft;
     private bool loadingRun;
 
+    private SpriteRenderer frameRenderer;
+    private FrameAnimation currentFrames;
+    private float frameClock;
+
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
+        frameRenderer = GetComponent<SpriteRenderer>();
+        if (frameRenderer == null) frameRenderer = GetComponentInChildren<SpriteRenderer>();
         shooter = GetComponentInParent<PlayerShooter>();
 
         CreateHeldWeapon();
@@ -97,6 +124,24 @@ public class HeroSpriteAnimator : MonoBehaviour
                 SetTint(false);
             }
         }
+
+        AdvanceFrames();
+    }
+
+    // Steps the current frame animation (frame-animation heroes only). On the loading
+    // screen the game clock is stopped, so the real clock is used there.
+    private void AdvanceFrames()
+    {
+        if (currentFrames == null || currentFrames.frames == null || currentFrames.frames.Length == 0) return;
+        if (frameRenderer == null) return;
+
+        frameClock += loadingRun ? Time.unscaledDeltaTime : Time.deltaTime;
+
+        int count = currentFrames.frames.Length;
+        int index = Mathf.FloorToInt(frameClock * Mathf.Max(0.1f, currentFrames.framesPerSecond));
+        index = currentFrames.loop ? index % count : Mathf.Min(index, count - 1);
+
+        frameRenderer.sprite = currentFrames.frames[index];
     }
 
     void LateUpdate()
@@ -124,6 +169,12 @@ public class HeroSpriteAnimator : MonoBehaviour
     {
         hurtTimer = hurtFlashDuration;
         SetTint(true);
+
+        // Don't cut an attack short; otherwise show the real hurt pose if there is one.
+        if (!string.IsNullOrEmpty(hurtState) && actionTimer <= 0f)
+        {
+            PlayAction(hurtState, hurtDuration);
+        }
     }
 
     // Called by RoomIntro: run on the spot while the game clock is stopped.
@@ -164,7 +215,8 @@ public class HeroSpriteAnimator : MonoBehaviour
     // (e.g. firing twice in a row). Returns false if the Animator has no such state.
     private bool PlayState(string stateName, bool restart)
     {
-        if (animator == null || string.IsNullOrEmpty(stateName)) return false;
+        if (string.IsNullOrEmpty(stateName)) return false;
+        if (animator == null) return PlayFrames(stateName, restart);
         if (!restart && stateName == currentState) return true;
 
         int hash = Animator.StringToHash(stateName);
@@ -184,6 +236,33 @@ public class HeroSpriteAnimator : MonoBehaviour
 
         animator.Play(hash, 0, 0f);
         currentState = stateName;
+        return true;
+    }
+
+    private bool PlayFrames(string stateName, bool restart)
+    {
+        if (!restart && stateName == currentState) return currentFrames != null;
+
+        currentState = stateName;
+        FrameAnimation found = null;
+
+        if (frameAnimations != null)
+        {
+            foreach (FrameAnimation anim in frameAnimations)
+            {
+                if (anim != null && anim.name == stateName) { found = anim; break; }
+            }
+        }
+
+        if (found == null)
+        {
+            Debug.LogWarning($"{name}: no frame animation called '{stateName}'. Check frameAnimations on HeroSpriteAnimator.", this);
+            return false;
+        }
+
+        currentFrames = found;
+        frameClock = 0f;
+        AdvanceFrames();
         return true;
     }
 

@@ -1,0 +1,3900 @@
+fileFormatVersion: 2
+guid: 4b12442dd70174e9c866e8f1fc6d34db
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6222802448231125785
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_0
+  - first:
+      213: -802035714800867878
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_1
+  - first:
+      213: 7955195755054391195
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_2
+  - first:
+      213: -3287154022185352095
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_3
+  - first:
+      213: 4360894946273764609
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_4
+  - first:
+      213: -4239560594379030274
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_5
+  - first:
+      213: 6356893857855829689
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_6
+  - first:
+      213: -1124462831504846749
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_7
+  - first:
+      213: 9133030303017296936
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_8
+  - first:
+      213: -1136937672339455744
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_9
+  - first:
+      213: -6147422013507566701
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_10
+  - first:
+      213: 1991241625496169532
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_11
+  - first:
+      213: -8763369210909607777
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_12
+  - first:
+      213: 3306799894790924319
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_13
+  - first:
+      213: 9164678121684156962
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_14
+  - first:
+      213: -5724354852751058935
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_15
+  - first:
+      213: -1405736613136588215
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_16
+  - first:
+      213: 1702149215684644463
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_17
+  - first:
+      213: -5780452755419305712
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_18
+  - first:
+      213: -1061929685876110342
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_19
+  - first:
+      213: 4035478385036915756
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_20
+  - first:
+      213: 4159706698420101631
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_21
+  - first:
+      213: 4021985324905915694
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_22
+  - first:
+      213: 8293033641362386239
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_23
+  - first:
+      213: -6375365250941439136
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_24
+  - first:
+      213: -3483453889423557586
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_25
+  - first:
+      213: 5202029519492360278
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_26
+  - first:
+      213: 4326110576503705939
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_27
+  - first:
+      213: 9027679805816785840
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_28
+  - first:
+      213: 8968878795995733863
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_29
+  - first:
+      213: 4632938797460409558
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_30
+  - first:
+      213: -380148712929585974
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_31
+  - first:
+      213: 3380821066274484614
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_32
+  - first:
+      213: 4451667374183244805
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_33
+  - first:
+      213: 8191262940626682542
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_34
+  - first:
+      213: -1725850037811244730
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_35
+  - first:
+      213: 5837698992329833344
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_36
+  - first:
+      213: 2704875187599421665
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_37
+  - first:
+      213: 1125787248554894532
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_38
+  - first:
+      213: -8256556688639183172
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_39
+  - first:
+      213: 3683674973721828337
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_40
+  - first:
+      213: -3337454549523958147
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_41
+  - first:
+      213: 1513839630296571893
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_42
+  - first:
+      213: 1767618710161321375
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_43
+  - first:
+      213: 5243397512292949931
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_44
+  - first:
+      213: -4689310888465614014
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_45
+  - first:
+      213: 7688601062609056020
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_46
+  - first:
+      213: -4365220641360902765
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_47
+  - first:
+      213: 3827815400551534155
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_48
+  - first:
+      213: 6783355436840703197
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_49
+  - first:
+      213: 350273658389122297
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_50
+  - first:
+      213: -901965279158058122
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_51
+  - first:
+      213: -6659957563694907459
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_52
+  - first:
+      213: -2769294714518142811
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_53
+  - first:
+      213: -5055765432744068410
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_54
+  - first:
+      213: -5957471856052581686
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_55
+  - first:
+      213: -3914540595749984667
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_56
+  - first:
+      213: 2074205161451942964
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_57
+  - first:
+      213: -385230602744050582
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_58
+  - first:
+      213: -5808224188686476350
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_59
+  - first:
+      213: 2950140110558992912
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_60
+  - first:
+      213: 2415451242701699854
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_61
+  - first:
+      213: -8535502034331404498
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_62
+  - first:
+      213: -3640937595000827395
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_63
+  - first:
+      213: 2108895504005829760
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_64
+  - first:
+      213: -5998945836294775413
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_65
+  - first:
+      213: -3490823811068589639
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_66
+  - first:
+      213: 2210095707936450512
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_67
+  - first:
+      213: 3683663011336376214
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_68
+  - first:
+      213: -7250243563786570307
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_69
+  - first:
+      213: -718576046118136011
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_70
+  - first:
+      213: -3814905265339216859
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_71
+  - first:
+      213: -1929747812099156411
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_72
+  - first:
+      213: 2018100300494666662
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_73
+  - first:
+      213: -420811789989924587
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_74
+  - first:
+      213: 8492017181756375477
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_75
+  - first:
+      213: 376855884068287126
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_76
+  - first:
+      213: 2853631742765508199
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_77
+  - first:
+      213: 6205257747137996453
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_78
+  - first:
+      213: -6859592316752985645
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_79
+  - first:
+      213: 5168072704487280493
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_80
+  - first:
+      213: -3495789769884876661
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_81
+  - first:
+      213: -3530524558550611423
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_82
+  - first:
+      213: 5321241451253330158
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_83
+  - first:
+      213: -2559539967023785195
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_84
+  - first:
+      213: -3734912627131083443
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_85
+  - first:
+      213: -4560059654350114066
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_86
+  - first:
+      213: 7553337156580484142
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_87
+  - first:
+      213: -1701123461780451005
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_88
+  - first:
+      213: -8335448503929063911
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_89
+  - first:
+      213: -5342804953136590853
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_90
+  - first:
+      213: 4410755247745978123
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_91
+  - first:
+      213: -7546161723041835003
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_92
+  - first:
+      213: -4942292479305830720
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_93
+  - first:
+      213: 576880479907669026
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_94
+  - first:
+      213: -1742141790381134936
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_95
+  - first:
+      213: 2134822370970773112
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_96
+  - first:
+      213: 1814789652568958445
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_97
+  - first:
+      213: 1239351566760597670
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_98
+  - first:
+      213: -2057974781903237464
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_99
+  - first:
+      213: 2205826357820625228
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_100
+  - first:
+      213: -8121222883933719201
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_101
+  - first:
+      213: 2255466202406964814
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_102
+  - first:
+      213: -8791803448879971918
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_103
+  - first:
+      213: -2033288272312494739
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_104
+  - first:
+      213: 9153471000031677947
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_105
+  - first:
+      213: 2713503233275488969
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_106
+  - first:
+      213: 1158544981490066465
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_107
+  - first:
+      213: -6023368460199633556
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_108
+  - first:
+      213: 5885329053736766231
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_109
+  - first:
+      213: 6726892123091888328
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_110
+  - first:
+      213: -6066787433656230520
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_111
+  - first:
+      213: 6338899762304722595
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_112
+  - first:
+      213: 8083031604672032095
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_113
+  - first:
+      213: -3926580254569088905
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_114
+  - first:
+      213: -9089305658097247243
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_115
+  - first:
+      213: 8093051667664391966
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_116
+  - first:
+      213: -6521311754213033347
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_117
+  - first:
+      213: 5458564858162095845
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_118
+  - first:
+      213: -8673568487835871722
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_119
+  - first:
+      213: 1823904908948913241
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_120
+  - first:
+      213: 6093290754496782242
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_121
+  - first:
+      213: -4180206089912303224
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_122
+  - first:
+      213: -6828685619275436321
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_123
+  - first:
+      213: 8418477429541098206
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_124
+  - first:
+      213: -4285314279600569350
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_125
+  - first:
+      213: 4223295952069624075
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_126
+  - first:
+      213: 5387215896752710188
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_127
+  - first:
+      213: 43758296409917813
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_128
+  - first:
+      213: 3105307150640661882
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_129
+  - first:
+      213: -3055215444727576712
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_130
+  - first:
+      213: -7987521202312044895
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_131
+  - first:
+      213: 2015405008212332532
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_132
+  - first:
+      213: 794465853006616975
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_133
+  - first:
+      213: 7780241619390148065
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_134
+  - first:
+      213: 1988169029260461627
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_135
+  - first:
+      213: 798325235050404726
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_136
+  - first:
+      213: 3210069873264763833
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_137
+  - first:
+      213: -5994776803208812756
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_138
+  - first:
+      213: 1693654438197605002
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_139
+  - first:
+      213: 554550132026422243
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_140
+  - first:
+      213: -2897772235861055745
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_141
+  - first:
+      213: 3888638909342520625
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_142
+  - first:
+      213: 5019540785295671823
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_143
+  - first:
+      213: -5639926815780956985
+    second: topdown_dungeon_castle_mega_clean_tilesheet_packed_144
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1669
+        width: 174
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eca0c5a42a24a9a0800000000000000
+      internalID: -6222802448231125785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_1
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1668
+        width: 176
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad52e1a44c89ed4f0800000000000000
+      internalID: -802035714800867878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 1667
+        width: 177
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f56ba0468866e60800000000000000
+      internalID: 7955195755054391195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_3
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1667
+        width: 177
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16445a935dea162d0800000000000000
+      internalID: -3287154022185352095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_4
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1668
+        width: 173
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105a17f39d2058c30800000000000000
+      internalID: 4360894946273764609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_5
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 1667
+        width: 175
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef04b400a1e0a25c0800000000000000
+      internalID: -4239560594379030274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_6
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 1667
+        width: 174
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6fb509849383850800000000000000
+      internalID: 6356893857855829689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_7
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 1669
+        width: 170
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360160d230b1560f0800000000000000
+      internalID: -1124462831504846749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_8
+      rect:
+        serializedVersion: 2
+        x: 1563
+        y: 1667
+        width: 173
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8246936fbaa0fbe70800000000000000
+      internalID: 9133030303017296936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_9
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1667
+        width: 172
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0018274f539c830f0800000000000000
+      internalID: -1136937672339455744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_10
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 1667
+        width: 172
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3930778cf38ffaaa0800000000000000
+      internalID: -6147422013507566701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_11
+      rect:
+        serializedVersion: 2
+        x: 2135
+        y: 1668
+        width: 170
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3caba555bf42ab10800000000000000
+      internalID: 1991241625496169532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_12
+      rect:
+        serializedVersion: 2
+        x: 2324
+        y: 1667
+        width: 171
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98332c0222426680800000000000000
+      internalID: -8763369210909607777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_13
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1472
+        width: 169
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18ef40fbfc14ed20800000000000000
+      internalID: 3306799894790924319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_14
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1472
+        width: 169
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22247c3f13a7f2f70800000000000000
+      internalID: 9164678121684156962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_15
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 1471
+        width: 171
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9085d7127910f80b0800000000000000
+      internalID: -5724354852751058935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_16
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1470
+        width: 173
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942ab3e8ff1dd7ce0800000000000000
+      internalID: -1405736613136588215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_17
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1474
+        width: 165
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ec79b71bf3f9710800000000000000
+      internalID: 1702149215684644463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_18
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 1472
+        width: 168
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019ed4858d4b7cfa0800000000000000
+      internalID: -5780452755419305712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_19
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 1471
+        width: 169
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb89e8b3944341f0800000000000000
+      internalID: -1061929685876110342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_20
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 1471
+        width: 169
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2474e6d536e00830800000000000000
+      internalID: 4035478385036915756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_21
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 1471
+        width: 169
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1a421043f3ab930800000000000000
+      internalID: 4159706698420101631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_22
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 1471
+        width: 168
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25e9d6f756f0d730800000000000000
+      internalID: 4021985324905915694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_23
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 1472
+        width: 166
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3de4cf8826c61370800000000000000
+      internalID: 8293033641362386239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_24
+      rect:
+        serializedVersion: 2
+        x: 2078
+        y: 1472
+        width: 166
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063344815172687a0800000000000000
+      internalID: -6375365250941439136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_25
+      rect:
+        serializedVersion: 2
+        x: 2266
+        y: 1474
+        width: 161
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2cb479c42948afc0800000000000000
+      internalID: -3483453889423557586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_26
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1276
+        width: 164
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65820745942513840800000000000000
+      internalID: 5202029519492360278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_27
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 1276
+        width: 163
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351509b06ae690c30800000000000000
+      internalID: 4326110576503705939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_28
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 1276
+        width: 163
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb4da3e3f2c84d70800000000000000
+      internalID: 9027679805816785840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_29
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1276
+        width: 163
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76fdbdceebbd77c70800000000000000
+      internalID: 8968878795995733863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_30
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 1277
+        width: 161
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcc0c83a418b4040800000000000000
+      internalID: 4632938797460409558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_31
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 1275
+        width: 164
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4920c72c079baf0800000000000000
+      internalID: -380148712929585974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_32
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 1277
+        width: 160
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681b270f8d61bee20800000000000000
+      internalID: 3380821066274484614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_33
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 1278
+        width: 157
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504636014ef77cd30800000000000000
+      internalID: 4451667374183244805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_34
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 1277
+        width: 159
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea200edce363da170800000000000000
+      internalID: 8191262940626682542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_35
+      rect:
+        serializedVersion: 2
+        x: 1655
+        y: 1277
+        width: 158
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6419aa8d88c8c08e0800000000000000
+      internalID: -1725850037811244730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_36
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 1276
+        width: 155
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08bb977dd4ca30150800000000000000
+      internalID: 5837698992329833344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_37
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 1274
+        width: 70
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0b1aee6a5a98520800000000000000
+      internalID: 2704875187599421665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_38
+      rect:
+        serializedVersion: 2
+        x: 2096
+        y: 1274
+        width: 69
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c467c2b9899f9f00800000000000000
+      internalID: 1125787248554894532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_39
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 1277
+        width: 151
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb639c1df61da6d80800000000000000
+      internalID: -8256556688639183172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_40
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 1276
+        width: 152
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb9fa42fda0f1330800000000000000
+      internalID: 3683674973721828337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_41
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1081
+        width: 150
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76fc9115cafea1d0800000000000000
+      internalID: -3337454549523958147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_42
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1080
+        width: 152
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff5cb28f1d320510800000000000000
+      internalID: 1513839630296571893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_43
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 1080
+        width: 151
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9def750ad7d78810800000000000000
+      internalID: 1767618710161321375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_44
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1080
+        width: 151
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf5368b14a44c840800000000000000
+      internalID: 5243397512292949931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_45
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1080
+        width: 150
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bb2ab87983ceeb0800000000000000
+      internalID: -4689310888465614014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_46
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1079
+        width: 151
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411f0843ee563ba60800000000000000
+      internalID: 7688601062609056020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_47
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 1081
+        width: 146
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3950b7164fe9b63c0800000000000000
+      internalID: -4365220641360902765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_48
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 1081
+        width: 146
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ec4af73d12f1530800000000000000
+      internalID: 3827815400551534155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_49
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 1079
+        width: 149
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4da1e74d1532e50800000000000000
+      internalID: 6783355436840703197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_50
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 1084
+        width: 138
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fcc576590c6cd400800000000000000
+      internalID: 350273658389122297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_51
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 1079
+        width: 148
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6734c008b539b73f0800000000000000
+      internalID: -901965279158058122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_52
+      rect:
+        serializedVersion: 2
+        x: 1870
+        y: 1079
+        width: 148
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbff9ccb1e31393a0800000000000000
+      internalID: -6659957563694907459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_53
+      rect:
+        serializedVersion: 2
+        x: 2037
+        y: 1080
+        width: 145
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a087c6212d7199d0800000000000000
+      internalID: -2769294714518142811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_54
+      rect:
+        serializedVersion: 2
+        x: 2202
+        y: 1080
+        width: 143
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca3791202056d9b0800000000000000
+      internalID: -5055765432744068410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_55
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 1079
+        width: 144
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca499439eec25da0800000000000000
+      internalID: -5957471856052581686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_56
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 884
+        width: 141
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566e97b7112cca9c0800000000000000
+      internalID: -3914540595749984667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_57
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 884
+        width: 137
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434ff9fca9e09cc10800000000000000
+      internalID: 2074205161451942964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_58
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 884
+        width: 136
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cc4decec267aaf0800000000000000
+      internalID: -385230602744050582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_59
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 884
+        width: 135
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cbd289afda056fa0800000000000000
+      internalID: -5808224188686476350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_60
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 884
+        width: 135
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a108fccc001f820800000000000000
+      internalID: 2950140110558992912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_61
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 884
+        width: 135
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bb28d8b18658120800000000000000
+      internalID: 2415451242701699854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_62
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 884
+        width: 134
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e277d007f1ecb8980800000000000000
+      internalID: -8535502034331404498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_63
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 882
+        width: 135
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df15c904c8ac87dc0800000000000000
+      internalID: -3640937595000827395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_64
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 883
+        width: 132
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0849fa8994d444d10800000000000000
+      internalID: 2108895504005829760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_65
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 883
+        width: 128
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d57d0bb867fbca0800000000000000
+      internalID: -5998945836294775413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_66
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 884
+        width: 125
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b908cf2d3a1e8fc0800000000000000
+      internalID: -3490823811068589639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_67
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 883
+        width: 125
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d7ea273656dbae10800000000000000
+      internalID: 2210095707936450512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_68
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 883
+        width: 125
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f43feedfffe1330800000000000000
+      internalID: 3683663011336376214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_69
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 885
+        width: 118
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db5707564e5f16b90800000000000000
+      internalID: -7250243563786570307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_70
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 884
+        width: 120
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537160ba4ea1706f0800000000000000
+      internalID: -718576046118136011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_71
+      rect:
+        serializedVersion: 2
+        x: 2262
+        y: 883
+        width: 121
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c40b79fdbbe0bc0800000000000000
+      internalID: -3814905265339216859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_72
+      rect:
+        serializedVersion: 2
+        x: 2402
+        y: 884
+        width: 118
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5461eb1d6982835e0800000000000000
+      internalID: -1929747812099156411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_73
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 687
+        width: 117
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6abf71ce78bb10c10800000000000000
+      internalID: 2018100300494666662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_74
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 688
+        width: 110
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511ba5418e9f82af0800000000000000
+      internalID: -420811789989924587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_75
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 688
+        width: 110
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b14a1952a4b9d570800000000000000
+      internalID: 8492017181756375477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_76
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 686
+        width: 114
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692f76d0e6cda3500800000000000000
+      internalID: 376855884068287126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_77
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 687
+        width: 110
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766215b63f22a9720800000000000000
+      internalID: 2853631742765508199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_78
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 687
+        width: 108
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6a6ed4b018d1650800000000000000
+      internalID: 6205257747137996453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_79
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 688
+        width: 102
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d180ffa125ddc0a0800000000000000
+      internalID: -6859592316752985645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_80
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 687
+        width: 102
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f4b5c3ebea8b740800000000000000
+      internalID: 5168072704487280493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_81
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 688
+        width: 99
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80419cc9b57c7fc0800000000000000
+      internalID: -3495789769884876661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_82
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 688
+        width: 97
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a4cc89e9e010fc0800000000000000
+      internalID: -3530524558550611423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_83
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 687
+        width: 99
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0f90228e8d8d940800000000000000
+      internalID: 5321241451253330158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_84
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 687
+        width: 99
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bd12506ffaa7cd0800000000000000
+      internalID: -2559539967023785195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_85
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 687
+        width: 98
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d451bb801ccea2cc0800000000000000
+      internalID: -3734912627131083443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_86
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 687
+        width: 98
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2fed397e967b0c0800000000000000
+      internalID: -4560059654350114066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_87
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 688
+        width: 95
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e242db6ef18d2d860800000000000000
+      internalID: 7553337156580484142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_88
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 686
+        width: 89
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3415e7579356468e0800000000000000
+      internalID: -1701123461780451005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_89
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 687
+        width: 80
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9163fbfafb9825c80800000000000000
+      internalID: -8335448503929063911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_90
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 686
+        width: 80
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff8818d33b8ad5b0800000000000000
+      internalID: -5342804953136590853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_91
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 690
+        width: 174
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fc6155786263d30800000000000000
+      internalID: 4410755247745978123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_92
+      rect:
+        serializedVersion: 2
+        x: 2344
+        y: 688
+        width: 178
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5081178e4e5a64790800000000000000
+      internalID: -7546161723041835003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_93
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 492
+        width: 178
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce24eaec23796bb0800000000000000
+      internalID: -4942292479305830720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_94
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 495
+        width: 174
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224e0c27dbd710800800000000000000
+      internalID: 576880479907669026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_95
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 493
+        width: 178
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab28fb954ba2d7e0800000000000000
+      internalID: -1742141790381134936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_96
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 498
+        width: 172
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8762548b2a960ad10800000000000000
+      internalID: 2134822370970773112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_97
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 498
+        width: 172
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de56d67e29d6f2910800000000000000
+      internalID: 1814789652568958445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_98
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 497
+        width: 176
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8d6900faf033110800000000000000
+      internalID: 1239351566760597670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_99
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 501
+        width: 174
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae02f7e6da9073e0800000000000000
+      internalID: -2057974781903237464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_100
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 500
+        width: 178
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41971ea26bac9e10800000000000000
+      internalID: 2205826357820625228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_101
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 505
+        width: 172
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f557b5da0de9b4f80800000000000000
+      internalID: -8121222883933719201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_102
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 503
+        width: 176
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ecd55af860d4f10800000000000000
+      internalID: 2255466202406964814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_103
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 505
+        width: 176
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1847e185d3df580800000000000000
+      internalID: -8791803448879971918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_104
+      rect:
+        serializedVersion: 2
+        x: 2168
+        y: 506
+        width: 176
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6598d2d61f48c3e0800000000000000
+      internalID: -2033288272312494739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_105
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 505
+        width: 176
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd4aba9069a70f70800000000000000
+      internalID: 9153471000031677947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_106
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 311
+        width: 178
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca624c50dc48a520800000000000000
+      internalID: 2713503233275488969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_107
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 318
+        width: 170
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124e60eb58af31010800000000000000
+      internalID: 1158544981490066465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_108
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 316
+        width: 178
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d52827c42b86ca0800000000000000
+      internalID: -6023368460199633556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_109
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 318
+        width: 175
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b0442b793eca150800000000000000
+      internalID: 5885329053736766231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_110
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 319
+        width: 178
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8e34fceb8ba5d50800000000000000
+      internalID: 6726892123091888328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_111
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 319
+        width: 178
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ddd19e8f07ecba0800000000000000
+      internalID: -6066787433656230520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_112
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 321
+        width: 178
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a62bf6bfbb48f750800000000000000
+      internalID: 6338899762304722595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_113
+      rect:
+        serializedVersion: 2
+        x: 1387
+        y: 327
+        width: 170
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d6bb03b62bc2070800000000000000
+      internalID: 8083031604672032095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_114
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 323
+        width: 180
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778b858ff0cf189c0800000000000000
+      internalID: -3926580254569088905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_115
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 326
+        width: 176
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb5a2249ac4cd180800000000000000
+      internalID: -9089305658097247243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_116
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 328
+        width: 176
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1fc408ec9b405070800000000000000
+      internalID: 8093051667664391966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_117
+      rect:
+        serializedVersion: 2
+        x: 2167
+        y: 330
+        width: 178
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a7d8cc285af75a0800000000000000
+      internalID: -6521311754213033347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_118
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 333
+        width: 176
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6ae2a51d7b0cb40800000000000000
+      internalID: 5458564858162095845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_119
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 152
+        width: 178
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61655833a6b41a780800000000000000
+      internalID: -8673568487835871722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_120
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 152
+        width: 180
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95cbdf9e9dfcf4910800000000000000
+      internalID: 1823904908948913241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_121
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 157
+        width: 172
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afd3f658a7bf8450800000000000000
+      internalID: 6093290754496782242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_122
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 156
+        width: 180
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8814ada75bcecf5c0800000000000000
+      internalID: -4180206089912303224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_123
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 162
+        width: 174
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdee444fb92ab31a0800000000000000
+      internalID: -6828685619275436321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_124
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 161
+        width: 178
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2d0718e9074d470800000000000000
+      internalID: 8418477429541098206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_125
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 164
+        width: 175
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3cf750e518784c0800000000000000
+      internalID: -4285314279600569350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_126
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 164
+        width: 178
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01847cda492c9a30800000000000000
+      internalID: 4223295952069624075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_127
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 165
+        width: 176
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22684eb05c33ca40800000000000000
+      internalID: 5387215896752710188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_128
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 170
+        width: 170
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5794d7150f57b9000800000000000000
+      internalID: 43758296409917813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_129
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 170
+        width: 172
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75ca60a664481b20800000000000000
+      internalID: 3105307150640661882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_130
+      rect:
+        serializedVersion: 2
+        x: 2167
+        y: 170
+        width: 178
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877c9b08db1b995d0800000000000000
+      internalID: -3055215444727576712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_131
+      rect:
+        serializedVersion: 2
+        x: 2363
+        y: 172
+        width: 178
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae1a4449cf962190800000000000000
+      internalID: -7987521202312044895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_132
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 13
+        width: 180
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff0a094d2828fb10800000000000000
+      internalID: 2015405008212332532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_133
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 16
+        width: 176
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8913aaeb72860b00800000000000000
+      internalID: 794465853006616975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_134
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 14
+        width: 182
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eda5760888f8fb60800000000000000
+      internalID: 7780241619390148065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_135
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 16
+        width: 180
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36c086c235679b10800000000000000
+      internalID: 1988169029260461627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_136
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 24
+        width: 176
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bd8625298341b00800000000000000
+      internalID: 798325235050404726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_137
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 24
+        width: 178
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b32124ca857c8c20800000000000000
+      internalID: 3210069873264763833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_138
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 28
+        width: 174
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27acf852464ecca0800000000000000
+      internalID: -5994776803208812756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_139
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 25
+        width: 180
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a823809fcb1118710800000000000000
+      internalID: 1693654438197605002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_140
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 27
+        width: 178
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3b49d286822b700800000000000000
+      internalID: 554550132026422243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_141
+      rect:
+        serializedVersion: 2
+        x: 1775
+        y: 27
+        width: 178
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff62389218b09c7d0800000000000000
+      internalID: -2897772235861055745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_142
+      rect:
+        serializedVersion: 2
+        x: 1971
+        y: 38
+        width: 178
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1359f133c7837f530800000000000000
+      internalID: 3888638909342520625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_143
+      rect:
+        serializedVersion: 2
+        x: 2166
+        y: 40
+        width: 180
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f024223efbdf8a540800000000000000
+      internalID: 5019540785295671823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: topdown_dungeon_castle_mega_clean_tilesheet_packed_144
+      rect:
+        serializedVersion: 2
+        x: 2360
+        y: 62
+        width: 184
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c41d225174fab1b0800000000000000
+      internalID: -5639926815780956985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_0: -6222802448231125785
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_1: -802035714800867878
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_10: -6147422013507566701
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_100: 2205826357820625228
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_101: -8121222883933719201
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_102: 2255466202406964814
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_103: -8791803448879971918
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_104: -2033288272312494739
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_105: 9153471000031677947
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_106: 2713503233275488969
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_107: 1158544981490066465
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_108: -6023368460199633556
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_109: 5885329053736766231
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_11: 1991241625496169532
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_110: 6726892123091888328
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_111: -6066787433656230520
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_112: 6338899762304722595
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_113: 8083031604672032095
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_114: -3926580254569088905
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_115: -9089305658097247243
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_116: 8093051667664391966
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_117: -6521311754213033347
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_118: 5458564858162095845
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_119: -8673568487835871722
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_12: -8763369210909607777
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_120: 1823904908948913241
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_121: 6093290754496782242
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_122: -4180206089912303224
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_123: -6828685619275436321
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_124: 8418477429541098206
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_125: -4285314279600569350
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_126: 4223295952069624075
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_127: 5387215896752710188
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_128: 43758296409917813
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_129: 3105307150640661882
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_13: 3306799894790924319
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_130: -3055215444727576712
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_131: -7987521202312044895
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_132: 2015405008212332532
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_133: 794465853006616975
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_134: 7780241619390148065
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_135: 1988169029260461627
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_136: 798325235050404726
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_137: 3210069873264763833
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_138: -5994776803208812756
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_139: 1693654438197605002
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_14: 9164678121684156962
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_140: 554550132026422243
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_141: -2897772235861055745
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_142: 3888638909342520625
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_143: 5019540785295671823
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_144: -5639926815780956985
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_15: -5724354852751058935
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_16: -1405736613136588215
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_17: 1702149215684644463
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_18: -5780452755419305712
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_19: -1061929685876110342
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_2: 7955195755054391195
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_20: 4035478385036915756
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_21: 4159706698420101631
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_22: 4021985324905915694
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_23: 8293033641362386239
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_24: -6375365250941439136
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_25: -3483453889423557586
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_26: 5202029519492360278
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_27: 4326110576503705939
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_28: 9027679805816785840
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_29: 8968878795995733863
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_3: -3287154022185352095
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_30: 4632938797460409558
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_31: -380148712929585974
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_32: 3380821066274484614
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_33: 4451667374183244805
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_34: 8191262940626682542
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_35: -1725850037811244730
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_36: 5837698992329833344
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_37: 2704875187599421665
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_38: 1125787248554894532
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_39: -8256556688639183172
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_4: 4360894946273764609
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_40: 3683674973721828337
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_41: -3337454549523958147
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_42: 1513839630296571893
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_43: 1767618710161321375
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_44: 5243397512292949931
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_45: -4689310888465614014
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_46: 7688601062609056020
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_47: -4365220641360902765
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_48: 3827815400551534155
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_49: 6783355436840703197
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_5: -4239560594379030274
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_50: 350273658389122297
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_51: -901965279158058122
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_52: -6659957563694907459
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_53: -2769294714518142811
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_54: -5055765432744068410
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_55: -5957471856052581686
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_56: -3914540595749984667
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_57: 2074205161451942964
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_58: -385230602744050582
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_59: -5808224188686476350
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_6: 6356893857855829689
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_60: 2950140110558992912
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_61: 2415451242701699854
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_62: -8535502034331404498
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_63: -3640937595000827395
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_64: 2108895504005829760
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_65: -5998945836294775413
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_66: -3490823811068589639
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_67: 2210095707936450512
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_68: 3683663011336376214
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_69: -7250243563786570307
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_7: -1124462831504846749
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_70: -718576046118136011
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_71: -3814905265339216859
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_72: -1929747812099156411
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_73: 2018100300494666662
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_74: -420811789989924587
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_75: 8492017181756375477
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_76: 376855884068287126
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_77: 2853631742765508199
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_78: 6205257747137996453
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_79: -6859592316752985645
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_8: 9133030303017296936
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_80: 5168072704487280493
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_81: -3495789769884876661
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_82: -3530524558550611423
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_83: 5321241451253330158
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_84: -2559539967023785195
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_85: -3734912627131083443
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_86: -4560059654350114066
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_87: 7553337156580484142
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_88: -1701123461780451005
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_89: -8335448503929063911
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_9: -1136937672339455744
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_90: -5342804953136590853
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_91: 4410755247745978123
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_92: -7546161723041835003
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_93: -4942292479305830720
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_94: 576880479907669026
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_95: -1742141790381134936
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_96: 2134822370970773112
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_97: 1814789652568958445
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_98: 1239351566760597670
+      topdown_dungeon_castle_mega_clean_tilesheet_packed_99: -2057974781903237464
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

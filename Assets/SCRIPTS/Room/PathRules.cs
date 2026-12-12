@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Decides which portals appear between rooms (Docs/Stage_Design.md, section B).
-// A stage = N fight rooms (Combat or Elite, your choice) then the boss.
-//  - Every offer has a COMBAT portal, except sometimes when ELITE is offered: then
-//    Combat can be missing, so you must take the Elite (or the Shop, if it's there).
-//  - ELITE is offered on 1-2 random depths per stage (never the first fight).
+// A stage = N fight rooms then the boss.
+//  - Every stage has exactly ONE Elite room (guaranteed, never the first fight): at that depth
+//    the ELITE portal is the only fight portal (the Shop may sit next to it).
+//  - All other depths offer COMBAT.
 //  - SHOP is offered once per stage at a random depth. It's a side room: it doesn't
 //    count as a fight, and after it you get the same choice again.
 //  - After the last fight: the BOSS portal (maybe with the Shop next to it).
@@ -13,12 +13,13 @@ using UnityEngine;
 public class PathRules
 {
     [Header("Elite")]
-    public int minElitesPerStage = 1;
-    public int maxElitesPerStage = 2;
+    public int minElitesPerStage = 1;   // the game plan: exactly 1 Elite per stage
+    public int maxElitesPerStage = 1;
     public int eliteMinDepth = 2;
 
     // When an Elite portal is offered, chance that there is NO Combat portal next to it.
-    [Range(0f, 1f)] public float noCombatChance = 0.35f;
+    // 1 = the Elite can't be skipped.
+    [Range(0f, 1f)] public float noCombatChance = 1f;
 
     [Header("Shop")]
     public bool shopEachStage = true;

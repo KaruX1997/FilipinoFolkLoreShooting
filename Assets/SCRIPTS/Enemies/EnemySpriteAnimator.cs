@@ -39,6 +39,37 @@ public class EnemySpriteAnimator : MonoBehaviour
         chase = GetComponentInParent<EnemyChase>();
         normalColor = spriteRenderer != null ? spriteRenderer.color : Color.white;
         lastPosition = transform.position;
+        StandOnFeet();
+    }
+
+    // Depth + grounding: the sprite moves under a "Feet" point at the bottom of the body
+    // (sorted there, so monsters walk behind trees and in front of them), with a soft shadow.
+    private void StandOnFeet()
+    {
+        Transform root = transform.parent;
+        if (root == null || root.name == "Feet") return;
+        BoxCollider2D box = root.GetComponent<BoxCollider2D>();
+        float feetY = box != null ? box.offset.y - box.size.y / 2f : 0f;
+        Transform feet = DepthSort.MakeFeet(root, transform, feetY);
+        float width = box != null ? box.size.x * Mathf.Abs(root.lossyScale.x) * 1.15f : 0.8f * visualScale;
+        shadow = DepthSort.Shadow(feet, Mathf.Clamp(width, 0.5f, 4f));
+        feetOffset = feetY;
+        scaleAtSpawn = visualScale;
+    }
+
+    private SpriteRenderer shadow;
+    private float feetOffset, scaleAtSpawn = 1f;
+
+    // Elites are drawn bigger right after they spawn (visualScale x1.5): grow upward from the feet, not
+    // from the middle, and widen the shadow to match.
+    void Start()
+    {
+        if (shadow == null || scaleAtSpawn <= 0f || Mathf.Approximately(visualScale, scaleAtSpawn)) return;
+        float k = visualScale / scaleAtSpawn;
+        Vector3 p = transform.localPosition;
+        transform.localPosition = new Vector3(p.x, -feetOffset * k, p.z);
+        Vector3 s = shadow.transform.localScale;
+        shadow.transform.localScale = new Vector3(s.x * k, s.y * k, 1f);
     }
 
     void Update()
@@ -52,7 +83,7 @@ public class EnemySpriteAnimator : MonoBehaviour
 
         if (attackTimer > 0f) attackTimer -= Time.deltaTime;
 
-        bool isMoving = chase != null && chase.enabled && chase.IsAware;
+        bool isMoving = chase != null && chase.enabled && (chase.IsAware || chase.IsWandering);
         Sprite[] wanted = attackTimer > 0f && HasFrames(attackFrames) ? attackFrames
                         : isMoving && HasFrames(runFrames) ? runFrames
                         : idleFrames;
@@ -91,6 +122,9 @@ public class EnemySpriteAnimator : MonoBehaviour
         attackTimer = attackDuration;
         currentFrames = null; // restart the attack from its first frame
     }
+
+    // The color the enemy normally has (status effects restore it when they wear off).
+    public Color NormalTint => normalColor;
 
     // Changes the enemy's normal color (used for Elite enemies); the hurt flash returns to it.
     public void SetTint(Color tint)

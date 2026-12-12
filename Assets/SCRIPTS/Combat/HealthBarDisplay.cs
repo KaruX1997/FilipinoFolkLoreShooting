@@ -11,6 +11,15 @@ public class HealthBarDisplay : MonoBehaviour
     public Color fullColor = new Color(0.2f, 0.85f, 0.3f, 1f);
     public Color lowColor = new Color(0.85f, 0.2f, 0.2f, 1f);
 
+    // One colour for the whole bar (enemy red, elite purple, boss pure red); it darkens a little when low.
+    public void SetColor(Color color)
+    {
+        fullColor = color;
+        lowColor = color * 0.6f;
+        lowColor.a = 1f;
+        if (fillRenderer != null) fillRenderer.color = color;
+    }
+
     public void UpdateBar(float current, float max)
     {
         if (fill == null || max <= 0f) return;

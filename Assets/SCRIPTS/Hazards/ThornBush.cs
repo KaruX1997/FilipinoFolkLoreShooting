@@ -5,7 +5,7 @@ using UnityEngine;
 public class ThornBush : MonoBehaviour
 {
     public int hitsToBreak = 3;
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
     public float hurtCooldown = 0.8f;
     public float pushDistance = 0.8f;
     public Color hitColor = new Color(1f, 0.5f, 0.5f, 1f);
@@ -53,7 +53,7 @@ public class ThornBush : MonoBehaviour
         hurtTimer = hurtCooldown;
 
         PlayerHealth health = other.GetComponent<PlayerHealth>();
-        if (health != null) health.TakeDamage(damage);
+        if (health != null) health.TakeDamage(damage, Element.Earth);
 
         Vector3 away = other.transform.position - transform.position;
         away.z = 0f;

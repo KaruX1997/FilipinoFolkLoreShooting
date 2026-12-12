@@ -52,7 +52,7 @@ public class PlayerShooter : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Space) && fireTimer <= 0f && weapons.Length > 0)
         {
-            fireTimer = weapons[currentWeaponIndex].fireCooldown * cooldownMultiplier;
+            fireTimer = weapons[currentWeaponIndex].fireCooldown * cooldownMultiplier * PlayerStats.CooldownOf(this);
             Fire();
         }
     }
@@ -113,6 +113,18 @@ public class PlayerShooter : MonoBehaviour
         Bullet bulletComponent = newBullet.GetComponent<Bullet>();
         bulletComponent.SetDirection(lastDirection);
         bulletComponent.bonusDamage = damageBonus;
+        // Babaylan's fire bolt is magic (INT); Power Shot is a skill (also INT).
+        bool magic = GetComponent<BabaylanSkill>() != null && GetComponent<BabaylanSkill>().enabled;
+        bulletComponent.statMultiplier = PlayerStats.AttackMultiplier(this, magic) * (powerShot ? PlayerStats.SkillPower(this) : 1f);
+        bulletComponent.critChance = PlayerStats.CritChanceOf(this);
+
+        // Babaylan's staff element (Tungkod ng Apoy, Yelo, ...): coloured bolt + elemental hit.
+        PlayerGear gear = GetComponent<PlayerGear>();
+        bulletComponent.element = magic && gear != null ? gear.ElementOf(GearSlot.Weapon) : Element.None;
+        bulletComponent.owner = this;
+        SpriteRenderer look = newBullet.GetComponent<SpriteRenderer>();
+        if (look != null) look.color = bulletComponent.element == Element.None || bulletComponent.element == Element.Fire
+            ? Color.white : GearItem.ElementColor(bulletComponent.element);
 
         // Bullets are reused, so set the size on every shot.
         bulletComponent.damageMultiplier = powerShot ? pintadosSkill.damageMultiplier : 1;

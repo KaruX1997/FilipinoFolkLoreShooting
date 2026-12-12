@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc4549c79597c47bc8af2801a7fb6b3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
-  damage: 1
+  damage: 10
   tickInterval: 0.5
 --- !u!114 &999900020
 MonoBehaviour:
@@ -218,7 +218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a9f4994dd3e4f40a4185302adc6ccec, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 3
+  maxHealth: 30
   currentHealth: 3
   relicDropPrefab: {fileID: 100000001, guid: 7af59c026edd4ea88942b1c5dd9c335a, type: 3}
   healthBar: {fileID: 750000003}

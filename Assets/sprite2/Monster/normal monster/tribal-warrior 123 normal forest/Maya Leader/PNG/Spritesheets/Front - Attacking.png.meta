@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 68bfe0351224449579e2a363d299e75d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2306040869088811328
+    second: Front - Attacking_0
+  - first:
+      213: 5399058700329713770
+    second: Front - Attacking_1
+  - first:
+      213: -4929968822364403509
+    second: Front - Attacking_2
+  - first:
+      213: -2190090609890854185
+    second: Front - Attacking_3
+  - first:
+      213: -2186551456915767340
+    second: Front - Attacking_4
+  - first:
+      213: 2970514699864738970
+    second: Front - Attacking_5
+  - first:
+      213: 57335303195476652
+    second: Front - Attacking_6
+  - first:
+      213: -9194221943404290635
+    second: Front - Attacking_7
+  - first:
+      213: 4402498857291419234
+    second: Front - Attacking_8
+  - first:
+      213: 6389280536049985217
+    second: Front - Attacking_9
+  - first:
+      213: 6659229974513986389
+    second: Front - Attacking_10
+  - first:
+      213: -8820750849723636328
+    second: Front - Attacking_11
+  - first:
+      213: -1069975106800272818
+    second: Front - Attacking_12
+  - first:
+      213: -9121342515922818721
+    second: Front - Attacking_13
+  - first:
+      213: -7518478119892745218
+    second: Front - Attacking_14
+  - first:
+      213: 8574384700615440258
+    second: Front - Attacking_15
+  - first:
+      213: 1823689841313417898
+    second: Front - Attacking_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Front - Attacking_0
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 867
+        width: 373
+        height: 445
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0495297d3f3b00020800000000000000
+      internalID: 2306040869088811328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_1
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 862
+        width: 359
+        height: 447
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6082a2584f4dea40800000000000000
+      internalID: 5399058700329713770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_2
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 780
+        width: 348
+        height: 525
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc80835e97b359bb0800000000000000
+      internalID: -4929968822364403509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_3
+      rect:
+        serializedVersion: 2
+        x: 2785
+        y: 743
+        width: 312
+        height: 559
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da7983a13c3b91e0800000000000000
+      internalID: -2190090609890854185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_4
+      rect:
+        serializedVersion: 2
+        x: 2890
+        y: 743
+        width: 237
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df3c67e80fc7a1e0800000000000000
+      internalID: -2186551456915767340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_5
+      rect:
+        serializedVersion: 2
+        x: 3587
+        y: 758
+        width: 355
+        height: 540
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c838d8163693920800000000000000
+      internalID: 2970514699864738970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_6
+      rect:
+        serializedVersion: 2
+        x: 3617
+        y: 746
+        width: 298
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca24e0c8722bbc000800000000000000
+      internalID: 57335303195476652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_7
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 102
+        width: 454
+        height: 473
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd19450bdf876080800000000000000
+      internalID: -9194221943404290635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_8
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 147
+        width: 538
+        height: 425
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e0be0a261d81d30800000000000000
+      internalID: 4402498857291419234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_9
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 54
+        width: 222
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6a391bbc84ba850800000000000000
+      internalID: 6389280536049985217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_10
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 136
+        width: 128
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b2a8431665a6c50800000000000000
+      internalID: 6659229974513986389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_11
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 147
+        width: 573
+        height: 421
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8956ff526d5669580800000000000000
+      internalID: -8820750849723636328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_12
+      rect:
+        serializedVersion: 2
+        x: 2539
+        y: 208
+        width: 127
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ab8a03f4fa621f0800000000000000
+      internalID: -1069975106800272818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_13
+      rect:
+        serializedVersion: 2
+        x: 2541
+        y: 147
+        width: 574
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59a0c70f4b7a6180800000000000000
+      internalID: -9121342515922818721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_14
+      rect:
+        serializedVersion: 2
+        x: 3379
+        y: 211
+        width: 127
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef30f3c0cfff8a790800000000000000
+      internalID: -7518478119892745218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_15
+      rect:
+        serializedVersion: 2
+        x: 3381
+        y: 147
+        width: 575
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2873ab7c4755ef670800000000000000
+      internalID: 8574384700615440258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front - Attacking_16
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 37
+        width: 324
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa89f39f3c0f4910800000000000000
+      internalID: 1823689841313417898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Front - Attacking_0: 2306040869088811328
+      Front - Attacking_1: 5399058700329713770
+      Front - Attacking_10: 6659229974513986389
+      Front - Attacking_11: -8820750849723636328
+      Front - Attacking_12: -1069975106800272818
+      Front - Attacking_13: -9121342515922818721
+      Front - Attacking_14: -7518478119892745218
+      Front - Attacking_15: 8574384700615440258
+      Front - Attacking_16: 1823689841313417898
+      Front - Attacking_2: -4929968822364403509
+      Front - Attacking_3: -2190090609890854185
+      Front - Attacking_4: -2186551456915767340
+      Front - Attacking_5: 2970514699864738970
+      Front - Attacking_6: 57335303195476652
+      Front - Attacking_7: -9194221943404290635
+      Front - Attacking_8: 4402498857291419234
+      Front - Attacking_9: 6389280536049985217
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

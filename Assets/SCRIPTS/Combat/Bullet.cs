@@ -4,7 +4,7 @@ public class Bullet : MonoBehaviour
 {
     public float speed = 10f;
     public float lifetime = 3f;
-    public int damage = 1;
+    public int damage = 10;
 
     // Turn the sprite to point where it flies (arrows). The sprite must point right.
     public bool rotateToDirection = false;
@@ -12,11 +12,16 @@ public class Bullet : MonoBehaviour
     // Area damage: also hurts other enemies this close to the one it hits (0 = one enemy
     // only). explosionMaxTargets counts the first enemy too.
     public float explosionRadius = 0f;
+
+    [HideInInspector] public Element element;          // set by PlayerShooter (Babaylan's staff)
+    [HideInInspector] public MonoBehaviour owner;
     public int explosionMaxTargets = 3;
 
     [HideInInspector] public BulletPool pool;
     [HideInInspector] public int bonusDamage;
     [HideInInspector] public int damageMultiplier = 1;   // Pintados' Power Shot sets 2
+    [HideInInspector] public float statMultiplier = 1f;  // the hero's STR/INT + gear (PlayerStats)
+    [HideInInspector] public float critChance;           // from the hero's belt
 
     private Vector2 direction = Vector2.up;
     private float spawnTime;
@@ -40,6 +45,8 @@ public class Bullet : MonoBehaviour
         travelled = 0f;
         bonusDamage = 0;
         damageMultiplier = 1;
+        statMultiplier = 1f;
+        critChance = 0f;
         spent = false;
     }
 
@@ -91,7 +98,15 @@ public class Bullet : MonoBehaviour
     private void HitEnemy(Collider2D enemy)
     {
         EnemyHealth enemyHealth = enemy.GetComponent<EnemyHealth>();
-        if (enemyHealth != null) enemyHealth.TakeDamage((damage + bonusDamage) * damageMultiplier);
+        if (enemyHealth != null) {
+            bool crit = critChance > 0f && Random.value < critChance;
+            float amount = (damage + bonusDamage) * damageMultiplier * statMultiplier * (crit ? PlayerStats.CritDamage : 1f);
+            GearPowers powers = GearPowers.Of(owner);
+            if (powers != null) amount = powers.Modify(enemyHealth, amount);
+            enemyHealth.TakeDamage(Mathf.RoundToInt(amount), crit, ElementChart.AttackElement(owner));
+            if (powers != null) powers.OnHit(enemyHealth, crit);
+            if (element != Element.None) ElementFX.StaffHit(element, enemy.transform.position, enemy, Mathf.RoundToInt(amount), owner);
+        }
     }
 
     // Hurts the closest other enemies around the impact.

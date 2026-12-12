@@ -1,9 +1,12 @@
 using UnityEngine;
 
+// Pintados' thrown net (Lambat): flies spinning, then spreads out as a PoisonZone, which
+// slows the enemies in it. (Still called "Poison" in code from when it was a flask.)
 public class PoisonFlask : MonoBehaviour
 {
     public float speed = 8f;
     public float lifetime = 1.5f;
+    public float spinSpeed = 540f;
     public GameObject poisonZonePrefab;
 
     private Vector2 direction = Vector2.up;
@@ -21,7 +24,8 @@ public class PoisonFlask : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(direction * speed * Time.deltaTime);
+        transform.Translate(direction * speed * Time.deltaTime, Space.World);
+        transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime);
 
         if (Time.time - spawnTime >= lifetime)
         {

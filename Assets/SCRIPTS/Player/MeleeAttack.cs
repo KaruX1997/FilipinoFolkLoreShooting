@@ -6,7 +6,7 @@ public class MeleeAttack : MonoBehaviour
 {
     [Header("Normal attack (Space) - free, instant, short range")]
     public float normalRange = 2.6f;
-    public int normalDamage = 3;
+    public int normalDamage = 30;
     public float normalSwingAngle = 70f;
     public float normalSwingDuration = 0.15f;
     public float normalCooldown = 0.35f;
@@ -24,6 +24,7 @@ public class MeleeAttack : MonoBehaviour
     public float slashOffset = 0.5f;
 
     private Vector2 aimDirection = Vector2.up;
+    public Vector2 AimDirection => aimDirection;
     private PlayerWalkAnimator walkAnimator;
     private HeroSpriteAnimator heroSprite;   // the Warrior sprite (if Bagani uses it)
     public string specialAnimation = "Attack 2";
@@ -69,7 +70,8 @@ public class MeleeAttack : MonoBehaviour
             NormalSwing();
         }
 
-        if (Input.GetKeyDown(KeyCode.Q) && specialCooldownTimer <= 0f
+        // A sword with a special (WeaponSkill) uses Q instead.
+        if (Input.GetKeyDown(KeyCode.Q) && specialCooldownTimer <= 0f && !WeaponSkill.TakesQ(gameObject)
             && energy != null && energy.TrySpend(specialEnergyCost))
         {
             SpecialSlash();
@@ -78,7 +80,7 @@ public class MeleeAttack : MonoBehaviour
 
     private void NormalSwing()
     {
-        normalCooldownTimer = normalCooldown * cooldownMultiplier;
+        normalCooldownTimer = normalCooldown * cooldownMultiplier * PlayerStats.CooldownOf(this);
         if (heroSprite != null) heroSprite.PlayAttack();
 
         if (walkAnimator != null)
@@ -104,7 +106,12 @@ public class MeleeAttack : MonoBehaviour
 
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(normalDamage);
+                bool crit = Random.value < PlayerStats.CritChanceOf(this);
+                float amount = normalDamage * PlayerStats.AttackMultiplier(this) * (crit ? PlayerStats.CritDamage : 1f);
+                GearPowers powers = GearPowers.Of(this);
+                if (powers != null) amount = powers.Modify(enemyHealth, amount);
+                enemyHealth.TakeDamage(Mathf.RoundToInt(amount), crit, ElementChart.AttackElement(this));
+                if (powers != null) powers.OnHit(enemyHealth, crit);
             }
         }
     }
@@ -132,5 +139,7 @@ public class MeleeAttack : MonoBehaviour
 
         Bullet bulletComponent = slash.GetComponent<Bullet>();
         bulletComponent.SetDirection(aimDirection);
+        bulletComponent.statMultiplier = PlayerStats.AttackMultiplier(this) * PlayerStats.SkillPower(this);
+        bulletComponent.critChance = PlayerStats.CritChanceOf(this);
     }
 }

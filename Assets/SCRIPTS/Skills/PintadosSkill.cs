@@ -28,7 +28,7 @@ public class PintadosSkill : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Q) && !IsDualWielding && energy != null && energy.TrySpend(skillEnergyCost))
+        if (Input.GetKeyDown(KeyCode.Q) && !IsDualWielding && !WeaponSkill.TakesQ(gameObject) && energy != null && energy.TrySpend(skillEnergyCost))
         {
             ActivateSkill();
         }

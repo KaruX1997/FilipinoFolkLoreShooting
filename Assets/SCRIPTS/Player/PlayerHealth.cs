@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int maxHealth = 5;
+    public int maxHealth = 100;
     public int currentHealth;
 
     public Slider healthBar;
@@ -53,6 +53,13 @@ public class PlayerHealth : MonoBehaviour
         SetBlinkVisible(visible);
     }
 
+    // A hazard of some element (poison pond = Poison, spikes/thorns = Earth, darts = Wind):
+    // half damage if your shield, belt or amulet is attuned to it (ElementChart.HazardFactor).
+    public void TakeDamage(int damage, Element hazard)
+    {
+        TakeDamage(Mathf.Max(1, Mathf.RoundToInt(damage * ElementChart.HazardFactor(this, hazard))));
+    }
+
     public void TakeDamage(int damage)
     {
         if (shield != null && shield.IsShielded)
@@ -62,8 +69,10 @@ public class PlayerHealth : MonoBehaviour
 
         if (invincibleTimer > 0f) return;
 
-        // Armor: sometimes the hit just bounces off.
-        if (armorBlockChance > 0f && Random.value < armorBlockChance)
+        // Block: sometimes the hit just bounces off (hero armor + shield gear).
+        PlayerGear gear = GetComponent<PlayerGear>();
+        float blockChance = armorBlockChance + (gear != null ? gear.BlockPct / 100f : 0f);
+        if (blockChance > 0f && Random.value < blockChance)
         {
             invincibleTimer = invincibleTime * 0.5f;
             StartBlink();
@@ -75,10 +84,21 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
+        // Armor (shield gear): every hit is a bit smaller.
+        if (gear != null && gear.ArmorPct > 0f)
+        {
+            damage = Mathf.Max(1, Mathf.RoundToInt(damage * (1f - gear.ArmorPct / 100f)));
+        }
+
+        GearPowers powers = GetComponent<GearPowers>();
+        if (powers != null) damage = powers.BeforeHurt(damage);
+        if (damage <= 0) return;   // a power blocked it (Basbas ng Diwata)
+
         invincibleTimer = invincibleTime;
         StartBlink();
 
         currentHealth -= damage;
+        if (powers != null) powers.AfterHurt();
         healthBar.value = currentHealth;
 
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();

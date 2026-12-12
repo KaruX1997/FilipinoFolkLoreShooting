@@ -183,8 +183,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PetBear
   speed: 3
-  maxHealth: 15
-  damage: 1
+  maxHealth: 150
+  damage: 10
   retargetInterval: 0.5
   attackInterval: 1.5
   hurtInterval: 1

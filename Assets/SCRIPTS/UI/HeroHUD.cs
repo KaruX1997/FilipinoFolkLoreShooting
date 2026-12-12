@@ -26,7 +26,7 @@ public class SkillInfo
 }
 
 // The panel in the top-left corner: portrait, HP bar, energy/mana bar, gold, stage, and the
-// Q and E skills with their timers. Replaces the old plain texts and slider (those are
+// Q and E skills with their timers (bottom-left). Replaces the old plain texts and slider (those are
 // hidden, not deleted; PlayerHUD still works out the stage and room text).
 public class HeroHUD : MonoBehaviour
 {
@@ -72,7 +72,8 @@ public class HeroHUD : MonoBehaviour
     private GameObject canvasObject;
     private SkillSplash splash;
     private Image hpFill, energyFill;
-    private TextMeshProUGUI hpText, energyText, goldText, placeText;
+    private TextMeshProUGUI hpText, energyText, goldText, placeText, statsText;
+    private PlayerStats stats;
     private SkillSlot slotQ, slotE;
 
     private static HeroHUD instance;
@@ -115,13 +116,48 @@ public class HeroHUD : MonoBehaviour
     }
 
     // Skill scripts call this when a skill is used: shows the splash card.
-    public static void SkillUsed(KeyCode key)
+    // name: a different title (weapon specials use the weapon's skill name).
+    public static void SkillUsed(KeyCode key, string name = null)
     {
         if (instance == null || instance.hero == null || instance.splash == null) return;
 
         SkillSlot slot = key == KeyCode.Q ? instance.slotQ : instance.slotE;
-        instance.splash.Play(instance.hero.portrait, slot.info.skillName);
+        instance.splash.Play(instance.hero.portrait, name ?? slot.info.skillName);
         slot.box.localScale = Vector3.one * 1.25f;
+    }
+
+    // With a special sword/bow on, the Q slot shows the weapon's skill (icon, cost, cooldown).
+    private WeaponSkill weaponSkill;
+    private float defaultQCost;
+    private System.Func<float> defaultQTimer;
+    private WeaponSpecial shownSpecial;
+
+    private void UpdateWeaponQ()
+    {
+        if (weaponSkill == null) weaponSkill = health.GetComponent<WeaponSkill>();
+        WeaponSpecial special = weaponSkill != null ? weaponSkill.Special : WeaponSpecial.None;
+        if (special == shownSpecial) return;
+
+        if (shownSpecial == WeaponSpecial.None)
+        {
+            defaultQCost = slotQ.cost;
+            defaultQTimer = slotQ.timeLeft;
+        }
+        shownSpecial = special;
+
+        if (special == WeaponSpecial.None)
+        {
+            slotQ.icon.sprite = slotQ.info.icon;
+            slotQ.cost = defaultQCost;
+            slotQ.timeLeft = defaultQTimer;
+        }
+        else
+        {
+            Sprite icon = weaponSkill.Icon(special);
+            slotQ.icon.sprite = icon != null ? icon : slotQ.info.icon;
+            slotQ.cost = weaponSkill.Cost;
+            slotQ.timeLeft = () => weaponSkill.CooldownLeft;
+        }
     }
 
     public float Cost(CharacterSelectManager m, int heroNumber, bool q)
@@ -150,8 +186,11 @@ public class HeroHUD : MonoBehaviour
         energyText.text = oldHud.energyLabel.ToUpper() + "  " + Mathf.RoundToInt(energy.currentEnergy) + " / " + Mathf.RoundToInt(energy.maxEnergy);
 
         if (currency != null) goldText.text = currency.relics.ToString();
-        placeText.text = oldHud.dungeonText.text + "   |   " + oldHud.roomText.text;
+        if (stats == null) stats = health.GetComponent<PlayerStats>();
+        if (stats != null) statsText.text = "STR " + stats.strength + "  INT " + stats.intelligence + "  DEX " + stats.dexterity;
+        placeText.text = oldHud.dungeonText.text + "   |   " + oldHud.roomText.text + "";
 
+        UpdateWeaponQ();
         UpdateSlot(slotQ);
         UpdateSlot(slotE);
     }
@@ -186,6 +225,7 @@ public class HeroHUD : MonoBehaviour
     private void Build(int heroNumber)
     {
         canvasObject = RoomIntro.NewScreenCanvas("HeroHUDCanvas", 10);
+        canvasObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();   // for the BAYONG button
 
         // Everything hangs off one corner object, so "size" scales the whole panel.
         RectTransform root = new GameObject("Corner", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -210,13 +250,42 @@ public class HeroHUD : MonoBehaviour
         goldText = Text("Gold", root, 24f, new Color(1f, 0.88f, 0.4f, 1f), 10f, -51f, 70f, 28f);
         goldText.alignment = TextAlignmentOptions.Left;
 
+        statsText = Text("Stats", root, 17f, new Color(0.85f, 0.85f, 0.95f, 1f), 122f, -51f, 170f, 24f);
+        statsText.alignment = TextAlignmentOptions.Left;
+
         // Stage and room, on a dark strip under the panel.
         Image strip = Box("Strip", root, null, 0f, -92f, 400f, 30f, Image.Type.Simple);
         strip.color = new Color(0.1f, 0.1f, 0.14f, 0.75f);
         placeText = Text("Place", root, 18f, Color.white, 0f, -92f, 390f, 26f);
 
-        slotQ = Slot(root, "Q", hero.skillQ, -155f, heroNumber, true);
-        slotE = Slot(root, "E", hero.skillE, -50f, heroNumber, false);
+        // BAYONG (bag) button just right of the panel: click it or press I (cleared rooms only).
+        RoomManager rooms = GetComponent<RoomManager>();
+        Sprite bagSprite = rooms != null && rooms.bookSprites != null ? rooms.bookSprites.bagIcon : null;
+        Image bagGlow = Box("BagGlow", root, HeroAura.GlowSprite, 252f, 22f, 86f, 86f, Image.Type.Simple);
+        bagGlow.color = new Color(1f, 0.8f, 0.45f, 0.35f);
+        Image bag = Box("Bayong", root, bagSprite, 252f, 26f, 54f, 62f, Image.Type.Simple);
+        bag.preserveAspect = true;
+        bag.raycastTarget = true;
+        UnityEngine.UI.Button bagButton = bag.gameObject.AddComponent<UnityEngine.UI.Button>();
+        bagButton.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
+        bagButton.onClick.AddListener(() =>
+        {
+            PlayerGear gear = FindAnyObjectByType<PlayerGear>();
+            if (gear != null && Time.timeScale > 0f && !MagicBook.IsOpen) gear.OpenBag();
+        });
+        Image bagKey = Box("BagKey", root, HeroAura.GlowSprite, 230f, -6f, 30f, 30f, Image.Type.Simple);
+        bagKey.color = new Color(0.05f, 0.05f, 0.1f, 0.9f);
+        Text("BagKeyText", root, 17f, Color.white, 230f, -6f, 26f, 26f).text = "I";
+
+        // Q and E sit in the bottom-left corner; the potion slots continue the same row.
+        RectTransform bottom = new GameObject("BottomCorner", typeof(RectTransform)).GetComponent<RectTransform>();
+        bottom.SetParent(canvasObject.transform, false);
+        bottom.anchorMin = bottom.anchorMax = Vector2.zero;
+        bottom.anchoredPosition = Vector2.zero;
+        bottom.sizeDelta = Vector2.zero;
+
+        slotQ = Slot(bottom, "Q", hero.skillQ, 62f, heroNumber, true);
+        slotE = Slot(bottom, "E", hero.skillE, 160f, heroNumber, false);
 
         // Timers.
         if (heroNumber == 1)
@@ -256,7 +325,7 @@ public class HeroHUD : MonoBehaviour
     {
         SkillSlot slot = new SkillSlot { info = info, cost = Cost(select, heroNumber, q) };
 
-        slot.back = Box("Skill" + key, root, skillSlotSprite, x, -158f, 84f, 84f, Image.Type.Simple);
+        slot.back = Box("Skill" + key, root, skillSlotSprite, x, PotionBar.RowY, 84f, 84f, Image.Type.Simple);
         slot.box = slot.back.rectTransform;
 
         slot.icon = Box("Icon", slot.box, info.icon, 0f, 3f, 48f, 48f, Image.Type.Simple);
@@ -271,7 +340,7 @@ public class HeroHUD : MonoBehaviour
         TextMeshProUGUI keyText = Text("Key", slot.box, 24f, Color.white, -24f, 26f, 28f, 28f);
         keyText.text = key;
 
-        slot.status = Text("Status", root, 17f, Color.white, x, -212f, 100f, 24f);
+        slot.status = Text("Status", root, 17f, Color.white, x, PotionBar.RowY - 55f, 96f, 24f);
         return slot;
     }
 

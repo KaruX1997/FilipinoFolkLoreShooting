@@ -9,8 +9,8 @@ public class PlayerBuffs : MonoBehaviour
 
     public float speedBoost = 0.4f;
     public float maxSpeed = 5.5f;   // speed buffs stop here (the Speed Potion can go past it)
-    public int healthBoost = 1;
-    public int damageBoost = 1;
+    public int healthBoost = 15;
+    public int damageBoost = 10;
     public float maxEnergyBoost = 20f;   // energy doesn't refill by itself, so the buff is a bigger bar
 
     // Each attack-speed buff multiplies the time between attacks by this (0.85 = 15% faster),

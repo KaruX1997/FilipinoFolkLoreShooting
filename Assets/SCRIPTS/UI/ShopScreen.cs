@@ -17,10 +17,22 @@ public class ShopOffer
     public Func<string> owned;    // e.g. "1/3", how many you carry
 
     public bool comingSoon;       // an empty slot for a future item
+
+    // Where it sits in the shop grid: a row per potion, a column per size.
+    public int row;
+    public int column;
+    public string rowLabel;       // e.g. "HP", shown at the left of the row
+    public bool locked;           // shown, but can't be bought yet (unlocks in a later stage)
+    public string columnTitle;    // e.g. "MINI", shown above the column (taken from the top row)
+    public int page;              // 0 = POTIONS tab, 1 = STATS tab
+    public Func<int> priceNow;    // optional: a price that changes (stat potions get dearer each buy)
+
+    public int Price => priceNow != null ? priceNow() : price;
 }
 
-// The pop-up shop. The game pauses while it's open. Click a card (or press its number)
-// to buy, and the LEAVE button (or Esc) to close.
+// The pop-up shop. The game pauses while it's open. Click a card to buy, and the LEAVE
+// button (or Esc) to close. Cards are in a grid: one row per potion, one column per size.
+// Offers with page 1 go on a second tab (STATS); the tab buttons only show if there is one.
 public class ShopScreen : MonoBehaviour
 {
     private static readonly Color Ink = new Color(0.25f, 0.14f, 0.1f, 1f);
@@ -35,6 +47,19 @@ public class ShopScreen : MonoBehaviour
         public TextMeshProUGUI price;
         public TextMeshProUGUI effect;
     }
+
+    private class RowHeader
+    {
+        public ShopOffer offer;
+        public TextMeshProUGUI owned;
+    }
+
+    private readonly List<RowHeader> rows = new List<RowHeader>();
+    private readonly List<GameObject>[] pages = { new List<GameObject>(), new List<GameObject>() };
+    private readonly List<Image> tabs = new List<Image>();
+    private static readonly float[] RowY = { 128f, 22f, -84f, -190f };
+    private static readonly float[] ColumnX = { -290f, -40f, 210f, 460f };
+    private const float CardWidth = 238f, CardHeight = 98f;
 
     private readonly List<Card> cards = new List<Card>();
     private PlayerCurrency gold;
@@ -62,11 +87,6 @@ public class ShopScreen : MonoBehaviour
 
     void Update()
     {
-        for (int i = 0; i < cards.Count && i < 9; i++)
-        {
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) Buy(cards[i]);
-        }
-
         if (Input.GetKeyDown(KeyCode.Escape)) Close();
     }
 
@@ -93,7 +113,7 @@ public class ShopScreen : MonoBehaviour
         {
             Say(reason, Bad);
         }
-        else if (!gold.SpendRelics(offer.price))
+        else if (!gold.SpendRelics(offer.Price))
         {
             Say("Not enough gold!", Bad);
         }
@@ -120,11 +140,17 @@ public class ShopScreen : MonoBehaviour
 
         foreach (Card card in cards)
         {
-            bool canBuy = !card.offer.comingSoon && gold.relics >= card.offer.price;
+            bool locked = card.offer.locked || card.offer.comingSoon;
+            bool canBuy = !locked && gold.relics >= card.offer.Price;
             card.button.interactable = !card.offer.comingSoon;
-            card.icon.color = new Color(1f, 1f, 1f, canBuy ? 1f : 0.4f);
-            if (card.offer.owned != null) card.effect.text = card.offer.effect + "  (you have " + card.offer.owned() + ")";
-            card.price.color = canBuy ? Good : Bad;
+            card.icon.color = locked ? new Color(0.35f, 0.35f, 0.35f, 0.8f) : new Color(1f, 1f, 1f, canBuy ? 1f : 0.45f);
+            card.price.color = locked ? Ink : canBuy ? Good : Bad;
+            if (!locked) card.price.text = card.offer.Price + " GOLD";
+        }
+
+        foreach (RowHeader row in rows)
+        {
+            if (row.offer.owned != null) row.owned.text = row.offer.owned();
         }
     }
 
@@ -140,37 +166,95 @@ public class ShopScreen : MonoBehaviour
         RoomIntro.Stretch(shade.rectTransform);
         shade.color = new Color(0f, 0f, 0f, 0.65f);
 
-        Box("Board", root, paper, 0f, -25f, 960f, 540f);
+        Box("Board", root, paper, 0f, -20f, 1200f, 640f);
 
-        Image ribbon = Box("Ribbon", root, ribbonSprite, 0f, 235f, 700f, 130f);
-        ribbon.pixelsPerUnitMultiplier = 1.28f;
-        Text("Title", root, "SHOP", Color.white, 52f, 0f, 237f, 450f, 70f);
+        Image ribbon = Box("Ribbon", root, ribbonSprite, 0f, 300f, 600f, 115f);
+        ribbon.pixelsPerUnitMultiplier = 1.4f;
+        Text("Title", root, "SHOP", Color.white, 48f, 0f, 302f, 400f, 64f);
 
         Image coinImage = RoomIntro.NewImage("Coin", root, coin);
         coinImage.preserveAspect = true;
-        RoomIntro.Place(coinImage.rectTransform, new Vector2(-40f, 145f), new Vector2(50f, 50f));
-        goldText = Text("Gold", root, "", Ink, 40f, 40f, 145f, 100f, 50f);
+        RoomIntro.Place(coinImage.rectTransform, new Vector2(400f, 232f), new Vector2(44f, 44f));
+        goldText = Text("Gold", root, "", Ink, 36f, 470f, 232f, 100f, 46f);
 
-        for (int i = 0; i < offers.Count; i++)
+        bool hasStats = false;
+        foreach (ShopOffer offer in offers)
         {
-            BuildCard(root, offers[i], i + 1, (i - (offers.Count - 1) / 2f) * 275f);
+            int p = Mathf.Clamp(offer.page, 0, pages.Length - 1);
+            if (p == 1) hasStats = true;
+            List<GameObject> page = pages[p];
+
+            int r = Mathf.Clamp(offer.row, 0, RowY.Length - 1);
+            int c = Mathf.Clamp(offer.column, 0, ColumnX.Length - 1);
+            page.Add(BuildCard(root, offer, ColumnX[c], RowY[r]));
+
+            // Column title (the size) above the top row.
+            if (offer.row == 0 && !string.IsNullOrEmpty(offer.columnTitle))
+            {
+                page.Add(Text("Size" + c, root, offer.columnTitle, Ink, 24f, ColumnX[c], 192f, CardWidth, 32f).gameObject);
+            }
+
+            // Row name + how many you have, left of the first card in the row.
+            if (offer.column == 0)
+            {
+                page.Add(Text("Row" + r, root, offer.rowLabel, Ink, 26f, -500f, RowY[r] + 14f, 150f, 34f).gameObject);
+                RowHeader header = new RowHeader
+                {
+                    offer = offer,
+                    owned = Text("Owned" + r, root, "", Ink, 18f, -500f, RowY[r] - 20f, 150f, 26f)
+                };
+                page.Add(header.owned.gameObject);
+                rows.Add(header);
+            }
         }
 
-        message = Text("Message", root, "Click an item or press its number", Ink, 28f, 0f, -190f, 700f, 40f);
+        // Tabs: POTIONS / STATS.
+        if (hasStats)
+        {
+            string[] names = { "POTIONS", "STATS" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                int pageNumber = i;
+                Image tab = Box("Tab" + names[i], root, paper, -470f + i * 190f, 236f, 175f, 52f);
+                tab.pixelsPerUnitMultiplier = 2.5f;
+                tab.raycastTarget = true;
+                Button button = tab.gameObject.AddComponent<Button>();
+                button.navigation = new Navigation { mode = Navigation.Mode.None };
+                button.onClick.AddListener(() => ShowPage(pageNumber));
+                Text("Label", tab.transform, names[i], Ink, 22f, 0f, 1f, 160f, 34f);
+                tabs.Add(tab);
+            }
+        }
+        ShowPage(0);
 
-        Image leave = Box("Leave", root, ribbonSprite, 0f, -243f, 320f, 72f);
-        leave.pixelsPerUnitMultiplier = 2.3f;
+        message = Text("Message", root, "Click a potion to buy it", Ink, 26f, 0f, -262f, 700f, 36f);
+
+        Image leave = Box("Leave", root, ribbonSprite, 0f, -312f, 300f, 66f);
+        leave.pixelsPerUnitMultiplier = 2.4f;
         leave.raycastTarget = true;
         leave.gameObject.AddComponent<Button>().onClick.AddListener(Close);
-        Text("LeaveText", leave.transform, "LEAVE (Esc)", Color.white, 24f, 0f, 2f, 190f, 40f);
+        Text("LeaveText", leave.transform, "LEAVE (Esc)", Color.white, 22f, 0f, 2f, 180f, 36f);
 
         Refresh();
     }
 
-    private void BuildCard(Transform root, ShopOffer offer, int number, float x)
+    private void ShowPage(int page)
     {
-        Image back = Box("Card" + number, root, paper, x, -25f, 255f, 275f);
-        back.color = offer.comingSoon ? new Color(0.65f, 0.62f, 0.58f, 1f) : new Color(1f, 0.93f, 0.8f, 1f);
+        for (int p = 0; p < pages.Length; p++)
+        {
+            foreach (GameObject thing in pages[p]) thing.SetActive(p == page);
+        }
+        for (int i = 0; i < tabs.Count; i++)
+        {
+            tabs[i].color = i == page ? new Color(1f, 0.93f, 0.8f, 1f) : new Color(0.6f, 0.56f, 0.5f, 1f);
+        }
+    }
+
+    private GameObject BuildCard(Transform root, ShopOffer offer, float x, float y)
+    {
+        Image back = Box("Card " + offer.rowLabel + " " + offer.name, root, paper, x, y, CardWidth, CardHeight);
+        back.pixelsPerUnitMultiplier = 2f;
+        back.color = offer.locked || offer.comingSoon ? new Color(0.62f, 0.6f, 0.57f, 1f) : new Color(1f, 0.93f, 0.8f, 1f);
         back.raycastTarget = true;
 
         Card card = new Card { offer = offer };
@@ -179,18 +263,18 @@ public class ShopScreen : MonoBehaviour
         card.button.onClick.AddListener(() => Buy(card));
 
         Transform t = back.transform;
-        Text("Key", t, "[" + number + "]", Ink, 22f, -85f, 95f, 50f, 30f);
-
         card.icon = RoomIntro.NewImage("Icon", t, offer.icon);
         card.icon.preserveAspect = true;
         card.icon.enabled = offer.icon != null;
-        RoomIntro.Place(card.icon.rectTransform, new Vector2(0f, 60f), new Vector2(90f, 90f));
+        RoomIntro.Place(card.icon.rectTransform, new Vector2(-78f, 0f), new Vector2(66f, 66f));
 
-        Text("Name", t, offer.name, Ink, 26f, 0f, -10f, 210f, 34f);
-        card.effect = Text("Effect", t, offer.effect, Ink, 20f, 0f, -45f, 210f, 28f);
-        card.price = Text("Price", t, offer.comingSoon ? "" : offer.price + " GOLD", Good, 28f, 0f, -88f, 210f, 36f);
+        Text("Name", t, offer.name, Ink, 22f, 30f, 28f, 160f, 28f);
+        card.effect = Text("Effect", t, offer.effect, Ink, 16f, 30f, 2f, 160f, 24f);
+        string priceText = offer.comingSoon ? "" : offer.locked ? "LOCKED" : offer.Price + " GOLD";
+        card.price = Text("Price", t, priceText, Good, 22f, 30f, -28f, 160f, 28f);
 
         cards.Add(card);
+        return back.gameObject;
     }
 
     private static Image Box(string name, Transform parent, Sprite sprite, float x, float y, float width, float height)

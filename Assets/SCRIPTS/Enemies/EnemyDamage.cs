@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyDamage : MonoBehaviour
 {
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
     public float tickInterval = 0.5f;
 
     private EnemyChase chase;

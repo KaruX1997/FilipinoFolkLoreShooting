@@ -35,18 +35,30 @@ public class DropSettings
     // A boss drops energy each time it loses this part of its HP.
     [Range(0.05f, 1f)] public float bossEnergyEvery = 0.34f;
 
-    [Header("Shop potions")]
-    public Sprite healthPotionSprite;
-    public int healthPotionPrice = 8;
-    public int healthPotionAmount = 3;
-    public Sprite energyPotionSprite;
-    public int energyPotionPrice = 6;
-    public int energyPotionAmount = 50;
-    public Sprite speedPotionSprite;
-    public int speedPotionPrice = 10;
-    public float speedPotionMultiplier = 1.4f;   // 1.4 = walk 40% faster
-    public float speedPotionSeconds = 5f;
+    [Header("Shop potions (sizes, amounts and prices: Items/PotionTiers.cs)")]
+    [Tooltip("Mini, Greater, Large, Full")] public Sprite[] healthPotionTiers;
+    [Tooltip("Mini, Greater, Large, Full")] public Sprite[] spiritPotionTiers;
+    [Tooltip("Mini, Greater, Large, Full")] public Sprite[] lunasPotionTiers;
+    [Tooltip("Mini, Greater, Large, Full")] public Sprite[] speedPotionTiers;
+
+    [Header("Stat potions (permanent for the run; amounts + prices: Items/PotionTiers.cs)")]
+    [Tooltip("Small, Medium, Large (black)")] public Sprite[] strPotionTiers;
+    [Tooltip("Small, Medium, Large (blue)")] public Sprite[] intPotionTiers;
+    [Tooltip("Small, Medium, Large (white)")] public Sprite[] dexPotionTiers;
     public Sprite[] shopkeeperFrames;
+}
+
+// Frame sets for the villagers in start camps (one set is picked per villager).
+[System.Serializable]
+public class VillagerLooks
+{
+    public Sprite[] idle;
+    public Sprite[] walk;
+    public Sprite[] workIdle;      // e.g. a pawn holding an axe
+    public Sprite[] workWalk;
+    public Sprite[] work;          // chopping
+    public Sprite[] carryIdle;     // e.g. carrying wood / meat
+    public Sprite[] carryWalk;
 }
 
 // One stage of the run (the code still calls it a "dungeon"). Each stage is:
@@ -66,6 +78,37 @@ public class DungeonConfig
     // Leave empty to use the Spawner's default enemy and RoomManager's default boss.
     public GameObject enemyPrefab;
     public GameObject bossPrefab;
+
+    [Tooltip("More normal monsters, mixed in with enemyPrefab (each enemy picks one at random).")]
+    public GameObject[] extraEnemyPrefabs;
+    [Tooltip("This stage's own Elite (mini-boss). Empty = a big tinted copy of the normal enemy.")]
+    public GameObject elitePrefab;
+
+    [Header("Map size (bigger = more walking and exploring)")]
+    [Tooltip("Fight rooms are this many times bigger (1.8 = 80% wider and taller). Boss rooms grow half as much.")]
+    public float roomSizeMultiplier = 1f;
+    public float enemyCountMultiplier = 1f;
+
+    [Header("Hazards lying around this stage's fight rooms")]
+    public FieldHazard[] hazards;
+    public int hazardsPerRoom = 0;
+    public Color hazardTint = Color.white;
+
+    [Header("Life: ambient motes, a busier start camp")]
+    public AmbientKind ambient = AmbientKind.None;
+    public int ambientCount = 0;
+    public Color ambientColor = new Color(1f, 0.95f, 0.5f, 1f);
+    [Tooltip("This stage's start camp props (houses, carts...). Empty = RoomManager's startRoomDecorations.")]
+    public GameObject[] startRoomDecorations;
+    public int startRoomDecorationCount = 0;
+    public int villagers = 0;
+    [Tooltip("The same prop may appear this many times per room (0 = RoomManager's maxSameDecorationPerRoom).")]
+    public int maxSameDecoration = 0;
+
+    [Header("River (fight rooms)")]
+    [Range(0f, 1f)] public float riverChance = 0f;   // chance a fight room has a river + bridge
+    public Sprite bridgeSprite;                      // Bridge_Wood / Rope / StoneBlue / StoneOrange / White
+    public Color waterTint = Color.white;            // tint the water (murky, glowing, lava...)
 
     [Header("Look of this stage (later stages = creepier)")]
     public Sprite groundSprite;
@@ -160,6 +203,23 @@ public class RoomManager : MonoBehaviour
 
     // Special rooms have their own look: blue camp (start), yellow market (shop), gold (treasure).
     public GameObject[] startRoomDecorations;
+    [Header("Living rooms (ambient motes, villagers)")]
+    public Sprite ambientSprite;     // a small soft dot (fireflies, spores, embers, snow)
+    public Sprite leafSprite;        // falling leaves
+    public VillagerLooks villagerLooks = new VillagerLooks();
+
+    [Header("River art (Tools/river_art.py)")]
+    public Sprite[] riverWater;       // flowing water frames
+    public Sprite riverBank;
+    public GameObject[] riverRocks;   // animated rocks in the current
+
+    private Rect? currentRiver;       // room-local, so props and hazards keep out of the water
+    [Tooltip("Stage 1's start room has a shopkeeper, so you can buy potions before room 1.")]
+    public bool startRoomShop = true;
+    [Tooltip("A gate in every start room: pick any stage (and its Fight / Elite / Boss room) to visit.")]
+    public bool showStageGate = true;
+    public Sprite stageGateSprite;
+    public float stageGateScale = 1f;
     public int startRoomDecorationCount = 3;
     public GameObject[] shopRoomDecorations;
     public int shopRoomDecorationCount = 4;
@@ -179,8 +239,17 @@ public class RoomManager : MonoBehaviour
     [Header("Enemy drops and potions")]
     public DropSettings drops = new DropSettings();
 
+    [Tooltip("Icons for random gear drops (Elite, Boss, Treasure room).")]
+    public GearIcons gearIcons = new GearIcons();
+
+    [Tooltip("Slash and burst sprites for the Q skills of special swords and bows.")]
+    public SkillEffects skillEffects = new SkillEffects();
+
     // Beating a boss heals this part of max HP (0.5 = half).
-    [Range(0f, 1f)] public float bossHealPercent = 0.5f;
+    [Range(0f, 1f)] public float bossHealPercent = 0.5f;   // also after an Elite
+    [Range(0f, 1f)] public float bigFightEnergyPercent = 0.3f;   // energy/mana back after an Elite or Boss
+    [Tooltip("STAGE CLEAR ribbon per stage (stage 1 uses the first, and so on).")]
+    public Sprite[] stageClearRibbons;
     public float eliteHealthMultiplier = 3f;
     public float eliteDamageMultiplier = 1.5f;
     public float eliteSizeMultiplier = 1.5f;
@@ -203,6 +272,9 @@ public class RoomManager : MonoBehaviour
     public float portalScale = 1.4f;
     // Sprite-Unlit-Default: portals and their icons glow even in dark stages.
     public Material glowMaterial;
+    public static Material glowMaterialShared;
+    [Tooltip("Magic book (B key) art.")]
+    public BookSprites bookSprites;   // the same, for code-made glows (HeroAura, gear on the floor)
     public Sprite combatIcon;
     public Sprite eliteIcon;
     public Sprite eventIcon;
@@ -244,6 +316,11 @@ public class RoomManager : MonoBehaviour
     private PotionBar.Slot hpSlot;
     private PotionBar.Slot spiritSlot;
     private PotionBar.Slot speedSlot;
+    private PotionBar.Slot lunasSlot;
+    private int statPotionsBought;   // each one makes the next stat potion dearer
+
+    // No enemies left: the bag (I) can be opened.
+    public bool IsRoomSafe => roomAlreadyCleared;
     private int roomSlot;
 
     // Everything belonging to the room the player is in (walls, floor, props, loot boxes,
@@ -293,10 +370,9 @@ public class RoomManager : MonoBehaviour
 
     // ---------------------------------------------------------------- stage flow
 
-    private void StartStage(bool firstRoomOfRun)
+    // Fresh path, flags and lighting for the current stage (start of a stage, or a gate jump).
+    private void ResetStageState(DungeonConfig stage)
     {
-        DungeonConfig stage = CurrentStage;
-
         currentDepth = 0;
         shopOfferedThisStage = false;
         treasureUsedThisStage = false;
@@ -305,6 +381,13 @@ public class RoomManager : MonoBehaviour
         pathHistory.Clear();
         CurrentRoomType = RoomType.Start;
         ApplyStageLighting(stage);
+        ElementChart.CurrentStage = CurrentDungeonNumber;   // which monsters are weak to what
+    }
+
+    private void StartStage(bool firstRoomOfRun)
+    {
+        DungeonConfig stage = CurrentStage;
+        ResetStageState(stage);
 
         Vector3 offset = MoveToNewRoom(baseRoomSize);
 
@@ -313,14 +396,152 @@ public class RoomManager : MonoBehaviour
 
         SetGroundLook(stage, baseRoomGroundSprite, baseRoomColor, firstRoomOfRun);
 
+        // Stage 1 only: a shopkeeper in the start camp, so you can browse/buy before room 1.
+        Rect keepClear = new Rect(0f, 0f, 0f, 0f);
+        if (CurrentDungeonNumber == 1 && startRoomShop)
+        {
+            Vector3 keeperSpot = offset + new Vector3(-2.5f, 1.6f, 0f);
+            SpawnShopkeeper(keeperSpot, null);
+            CreateWorldLabel(keeperSpot + new Vector3(0f, 1.6f, 0f), "SHOP", new Color(0.4f, 1f, 0.5f, 1f));
+            keepClear = new Rect(-4f, 0.4f, 3f, 3.6f);
+        }
+
+        // The Stage Gate (right of the shop): visit any stage to look at it.
+        if (showStageGate)
+        {
+            Vector3 gateSpot = offset + new Vector3(1.2f, 1.7f, 0f);
+            GameObject gate = CreateItem("StageGate", stageGateSprite != null ? stageGateSprite : nextStageIcon, gateSpot, stageGateScale, 0.6f);
+            gate.AddComponent<ShopCounter>().onPlayerArrived = player => StageGateScreen.Open(this,
+                roomIntro != null ? roomIntro.ribbonSprite : null,
+                roomIntro != null ? roomIntro.paperSprite : null);
+            CreateWorldLabel(gateSpot + new Vector3(0f, 1.5f, 0f), "STAGE GATE", new Color(0.75f, 0.6f, 1f, 1f));
+            keepClear = keepClear.width > 0f ? new Rect(-4f, 0.4f, 6.5f, 3.6f) : new Rect(0f, 0.4f, 2.5f, 3.6f);
+        }
+
         // A small camp along the top wall; the middle stays open for the portals.
         float halfW = baseRoomSize.x / 2f, halfH = baseRoomSize.y / 2f;
-        SpawnDecorations(baseRoomSize, offset, startRoomDecorationCount, startRoomDecorations,
-            new Rect(-halfW, halfH * 0.2f, baseRoomSize.x, halfH * 0.8f), null, false);
+        bool ownCamp = stage.startRoomDecorations != null && stage.startRoomDecorations.Length > 0;
+        SpawnDecorations(baseRoomSize, offset,
+            ownCamp && stage.startRoomDecorationCount > 0 ? stage.startRoomDecorationCount : startRoomDecorationCount,
+            ownCamp ? stage.startRoomDecorations : startRoomDecorations,
+            new Rect(-halfW, halfH * 0.2f, baseRoomSize.x, halfH * 0.8f),
+            keepClear.width > 0f ? (Rect?)keepClear : null, ownCamp);
+
+        SpawnVillagers(stage.villagers, offset, baseRoomSize);
+        SpawnAmbient(stage, offset, baseRoomSize, 0.5f);
 
         enemiesRemaining = 0;
         roomAlreadyCleared = true;
         OfferPortals();
+    }
+
+    // ---------------------------------------------------------------- life in the rooms
+
+    // Hazards scattered over a fight room, away from the entrance, the portal side and each other.
+    private void SpawnFieldHazards(DungeonConfig stage, Vector3 offset, Vector2 roomSize, int count)
+    {
+        if (stage.hazards == null || stage.hazards.Length == 0 || count <= 0) return;
+
+        float halfW = roomSize.x / 2f, halfH = roomSize.y / 2f;
+        Rect zone = new Rect(offset.x - halfW + 5f, offset.y - halfH + 1.6f, roomSize.x - 8f, roomSize.y - 3.2f);
+        if (zone.width <= 0f || zone.height <= 0f) return;
+
+        List<Vector2> used = new List<Vector2>();
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 spot = zone.center;
+            for (int attempt = 0; attempt < 15; attempt++)
+            {
+                spot = new Vector2(Random.Range(zone.xMin, zone.xMax), Random.Range(zone.yMin, zone.yMax));
+                bool free = true;
+                foreach (Vector2 other in used) if (Vector2.Distance(spot, other) < 4f) { free = false; break; }
+                if (currentRiver.HasValue && Mathf.Abs(spot.x - (offset.x + currentRiver.Value.center.x)) < currentRiver.Value.width / 2f + 1.8f)
+                    free = false;   // not in (or right next to) the river
+                if (free) break;
+            }
+            used.Add(spot);
+
+            FieldHazard kind = stage.hazards[Random.Range(0, stage.hazards.Length)];
+            FieldHazards.Build(kind, hazards, spot, offset, roomSize, CurrentDungeonNumber, stage.hazardTint, currentRoomObjects);
+        }
+    }
+
+    private void SpawnAmbient(DungeonConfig stage, Vector3 offset, Vector2 roomSize, float amount)
+    {
+        int count = Mathf.RoundToInt(stage.ambientCount * amount * Mathf.Max(1f, roomSize.x * roomSize.y / 180f));
+        Rect area = new Rect(offset.x - roomSize.x / 2f, offset.y - roomSize.y / 2f, roomSize.x, roomSize.y);
+        AmbientLife life = AmbientLife.Create(stage.ambient, count, area, stage.ambientColor, ambientSprite, leafSprite, glowMaterial);
+        if (life != null) currentRoomObjects.Add(life.gameObject);
+    }
+
+    // Villagers strolling (and working) in the start camp, in its lower half.
+    private void SpawnVillagers(int count, Vector3 offset, Vector2 roomSize)
+    {
+        VillagerLooks v = villagerLooks;
+        if (count <= 0 || v == null || v.idle == null || v.idle.Length == 0) return;
+
+        Rect area = new Rect(offset.x - roomSize.x / 2f + 1.2f, offset.y - roomSize.y / 2f + 1f, roomSize.x - 4f, roomSize.y * 0.45f);
+
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 spot = new Vector3(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax), 0f);
+            GameObject npc = new GameObject("Villager");
+            npc.transform.position = spot;
+            currentRoomObjects.Add(npc);
+            npc.AddComponent<SpriteRenderer>();
+
+            Villager villager = npc.AddComponent<Villager>();
+            villager.area = area;
+            int look = i % 3;
+            if (look == 1 && v.workIdle != null && v.workIdle.Length > 0)
+            {
+                villager.idleFrames = v.workIdle; villager.walkFrames = v.workWalk; villager.workFrames = v.work;
+            }
+            else if (look == 2 && v.carryIdle != null && v.carryIdle.Length > 0)
+            {
+                villager.idleFrames = v.carryIdle; villager.walkFrames = v.carryWalk;
+            }
+            else
+            {
+                villager.idleFrames = v.idle; villager.walkFrames = v.walk;
+            }
+            npc.GetComponent<SpriteRenderer>().sprite = villager.idleFrames[0];
+        }
+    }
+
+    // Stage Gate: go straight to a stage's start room, or one of its rooms to see the monsters.
+    public void JumpToStage(int stageNumber, RoomType room)
+    {
+        if (dungeons == null || dungeons.Length == 0) return;
+
+        CurrentDungeonNumber = Mathf.Clamp(stageNumber, 1, dungeons.Length);
+        ClearPortals();
+        if (dungeonCompletePanel != null) dungeonCompletePanel.SetActive(false);
+
+        WithLoadingScreen(() =>
+        {
+            if (room == RoomType.Start) { StartStage(false); return; }
+
+            DungeonConfig stage = CurrentStage;
+            ResetStageState(stage);
+            pathHistory.Add(room);
+
+            switch (room)
+            {
+                case RoomType.Boss:
+                    currentDepth = stage.roomsBeforeBoss + 1;
+                    BuildBossRoom(stage);
+                    break;
+                case RoomType.Elite:
+                    currentDepth = 2;
+                    BuildFightRoom(true);
+                    break;
+                default:
+                    currentDepth = 1;
+                    BuildFightRoom(false);
+                    break;
+            }
+        });
     }
 
     // Runs buildRoom behind the loading screen (or right away if there isn't one).
@@ -349,6 +570,7 @@ public class RoomManager : MonoBehaviour
         info.ribbon = "STAGE " + CurrentDungeonNumber + " - " + stage.dungeonName.ToUpper();
         info.floor = stage.groundSprite;
         info.floorTint = stage.groundTint;
+        // Weak/resist info lives in the Magic Book's MAPA pages now, not on every loading card.
 
         switch (type)
         {
@@ -448,22 +670,29 @@ public class RoomManager : MonoBehaviour
                 return;
             }
 
-            if (dungeonCompletePanel != null) dungeonCompletePanel.SetActive(true);
+            // Boss: heal + energy back, gear + gold on the floor, the STAGE CLEAR banner,
+            // and the portal to the next stage in the middle of the arena.
             HealPlayer(bossHealPercent);
+            RefillEnergy(bigFightEnergyPercent);
+            ShowStageClear();
 
-            // The boss drops 3 reward boxes in the arena. Take one (the others vanish),
-            // then the portal to the next stage opens in the middle of the arena.
+            DropGear(currentRoomOffset + new Vector3(-1.5f, -2.5f, 0f), GearFactory.BossOdds);
+            DropGoldPile(currentRoomOffset + new Vector3(1.5f, -2.5f, 0f));
+
             ClearPortals();
-            SpawnRewardChoice(currentRoomOffset + new Vector3(0f, -1f, 0f), () =>
-            {
-                activePortals.Add(CreatePortal(RoomType.NextStage, currentRoomOffset + new Vector3(0f, 2.5f, 0f)));
-            });
+            activePortals.Add(CreatePortal(RoomType.NextStage, currentRoomOffset + new Vector3(0f, 2.5f, 0f)));
             return;
         }
 
+        // Elite: gear + gold, and the same heal + energy as a boss.
         if (CurrentRoomType == RoomType.Elite)
         {
             DropEliteGold();
+            DropGear(currentRoomOffset + new Vector3(1.5f, 0f, 0f), GearFactory.EliteOdds);
+            HealPlayer(bossHealPercent);
+            RefillEnergy(bigFightEnergyPercent);
+            PlayerHealth hero = FindAnyObjectByType<PlayerHealth>();
+            if (hero != null) DamagePopup.ShowAbove(hero, RewardText(), new Color(0.6f, 1f, 0.6f, 1f));
         }
 
         if (showRoomClearedBanner && roomClearedPanel != null)
@@ -516,37 +745,82 @@ public class RoomManager : MonoBehaviour
         PlayerHealth health = player.GetComponent<PlayerHealth>();
         PlayerEnergy energy = player.GetComponent<PlayerEnergy>();
 
+        if (player.GetComponent<PlayerStats>() == null) player.AddComponent<PlayerStats>();
+        PlayerGear gear = player.GetComponent<PlayerGear>();
+        if (gear == null) gear = player.AddComponent<PlayerGear>();
+        CharacterSelectManager select = FindAnyObjectByType<CharacterSelectManager>();
+        gear.heroNumber = select != null ? select.HeroNumber : 1;
+        WeaponSkill weaponSkill = player.GetComponent<WeaponSkill>();
+        if (weaponSkill == null) weaponSkill = player.AddComponent<WeaponSkill>();
+        weaponSkill.effects = skillEffects;
+        WeaponSkill.Effects = skillEffects;
+        glowMaterialShared = glowMaterial;
+        if (player.GetComponent<HeroAura>() == null) player.AddComponent<HeroAura>();
+        if (player.GetComponent<GearPowers>() == null) player.AddComponent<GearPowers>();
+        if (player.GetComponent<MagicBook>() == null) player.AddComponent<MagicBook>().Setup(this);
+
         potionBar = gameObject.AddComponent<PotionBar>();
         potionBar.Setup(health, roomIntro != null ? roomIntro.paperSprite : null);
 
+        int[] restore = PotionTiers.Restore, lunas = PotionTiers.LunasRestore;
         hpSlot = potionBar.AddSlot(new PotionBar.Slot
         {
-            icon = drops.healthPotionSprite,
+            tierIcons = drops.healthPotionTiers,
             isFull = () => health.currentHealth >= health.maxHealth,
-            drink = () => health.Heal(drops.healthPotionAmount),
-            popup = "+" + drops.healthPotionAmount + " HP",
+            drink = t => health.Heal(PotionTiers.Amount(restore, t, health.maxHealth)),
+            popup = t => PotionTiers.Label(restore, t) + " HP",
             popupColor = new Color(0.5f, 1f, 0.5f, 1f)
         });
 
         spiritSlot = potionBar.AddSlot(new PotionBar.Slot
         {
-            icon = drops.energyPotionSprite,
+            tierIcons = drops.spiritPotionTiers,
             isFull = () => energy.currentEnergy >= energy.maxEnergy,
-            drink = () => energy.GainEnergy(drops.energyPotionAmount),
-            popup = "+" + drops.energyPotionAmount,
+            drink = t => energy.GainEnergy(PotionTiers.Amount(restore, t, Mathf.CeilToInt(energy.maxEnergy))),
+            popup = t => PotionTiers.Label(restore, t),
             popupColor = new Color(0.45f, 0.85f, 1f, 1f)
         });
 
         PlayerController walker = player.GetComponent<PlayerController>();
         speedSlot = potionBar.AddSlot(new PotionBar.Slot
         {
-            icon = drops.speedPotionSprite,
+            tierIcons = drops.speedPotionTiers,
             isFull = () => walker.SpeedBoostLeft > 0f,
-            drink = () => walker.StartSpeedBoost(drops.speedPotionMultiplier, drops.speedPotionSeconds),
+            drink = t => walker.StartSpeedBoost(PotionTiers.SpeedMultiplier[t], PotionTiers.SpeedSeconds[t]),
             timeLeft = () => walker.SpeedBoostLeft,
-            popup = "FASTER!",
+            popup = t => "FASTER!",
             popupColor = new Color(0.7f, 1f, 0.5f, 1f)
         });
+
+        // Lunas Elixir: HP and energy/mana together (key 4).
+        lunasSlot = potionBar.AddSlot(new PotionBar.Slot
+        {
+            tierIcons = drops.lunasPotionTiers,
+            isFull = () => health.currentHealth >= health.maxHealth && energy.currentEnergy >= energy.maxEnergy,
+            drink = t =>
+            {
+                health.Heal(PotionTiers.Amount(lunas, t, health.maxHealth));
+                energy.GainEnergy(PotionTiers.Amount(lunas, t, Mathf.CeilToInt(energy.maxEnergy)));
+            },
+            popup = t => PotionTiers.Label(lunas, t) + " HP & " + PotionTiers.Label(lunas, t).TrimStart('+'),
+            popupColor = new Color(1f, 0.85f, 0.35f, 1f)
+        });
+    }
+
+    // Drops a random piece of gear for the current hero (rarity from the odds, stronger in later stages).
+    private void DropGear(Vector3 position, float[] odds)
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        PlayerGear gear = player != null ? player.GetComponent<PlayerGear>() : null;
+        if (gear == null) return;
+
+        GearItem item = GearFactory.Roll(gear.heroNumber, GearFactory.RollRarity(odds), CurrentDungeonNumber, gearIcons, gear);
+        GameObject drop = CreateItem("Gear_" + item.name, item.icon, position, 1.6f, 0.4f);
+        drop.GetComponent<SpriteRenderer>().sortingOrder = 3;
+
+        GearPickup pickup = drop.AddComponent<GearPickup>();
+        pickup.item = item;
+        pickup.label = CreateWorldLabel(position + new Vector3(0f, 0.9f, 0f), item.name, item.DisplayColor);
     }
 
     // A beaten Elite leaves a big pile of gold (the same one the stage's boss drops).
@@ -782,26 +1056,38 @@ public class RoomManager : MonoBehaviour
     {
         DungeonConfig stage = CurrentStage;
         RoomConfig config = PickRoomConfig();
-        Vector3 offset = EnterNewRoom(config.roomSize, elite ? RoomType.Elite : RoomType.Combat);
+        float size = Mathf.Max(0.5f, stage.roomSizeMultiplier);
+        Vector2 roomSize = config.roomSize * size;
+        Vector3 offset = EnterNewRoom(roomSize, elite ? RoomType.Elite : RoomType.Combat);
 
         SetGroundLook(stage, config.groundSprite, config.groundColor, false);
-        SpawnDecorations(config.roomSize, offset, StageDecorationCount(stage));
+        if (stage.riverChance > 0f && Random.value < stage.riverChance && riverWater != null && riverWater.Length > 0)
+        {
+            currentRiver = RiverBuilder.Build(offset, roomSize, riverWater, riverBank, stage.bridgeSprite, stage.waterTint,
+                                              riverRocks, currentRoomObjects);
+        }
+        SpawnDecorations(roomSize, offset, Mathf.RoundToInt(StageDecorationCount(stage) * size * size));
 
-        Vector2 areaMin = config.spawnAreaMin + (Vector2)offset;
-        Vector2 areaMax = config.spawnAreaMax + (Vector2)offset;
+        Vector2 areaMin = config.spawnAreaMin * size + (Vector2)offset;
+        Vector2 areaMax = config.spawnAreaMax * size + (Vector2)offset;
 
         // Keep enemies a few steps away from where the player arrives (left side).
         areaMin.x = Mathf.Min(areaMax.x, Mathf.Max(areaMin.x, EntryPoint().x + entrySafeDistance));
 
         // The stage's secret hides in every fight room until the player finds it.
-        if (!secretFoundThisStage && !treasureUsedThisStage) SpawnSecret(config.roomSize, offset, stage);
+        if (!secretFoundThisStage && !treasureUsedThisStage) SpawnSecret(roomSize, offset, stage);
 
-        int normalEnemies = elite ? Mathf.Max(1, config.enemyCount - 2) : config.enemyCount;
+        SpawnFieldHazards(stage, offset, roomSize, Mathf.RoundToInt(stage.hazardsPerRoom * size));
+        SpawnAmbient(stage, offset, roomSize, 1f);
+
+        int baseCount = Mathf.Max(1, Mathf.RoundToInt(config.enemyCount * Mathf.Max(0.1f, stage.enemyCountMultiplier)));
+        int normalEnemies = elite ? Mathf.Max(1, baseCount - 2) : baseCount;
         enemiesRemaining = normalEnemies;
 
         if (spawner != null)
         {
-            spawner.StartSpawning(normalEnemies, areaMin, areaMax, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier, stage.enemyPrefab);
+            spawner.StartSpawning(normalEnemies, areaMin, areaMax, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier,
+                stage.enemyPrefab, stage.extraEnemyPrefabs);
         }
 
         if (elite)
@@ -819,7 +1105,10 @@ public class RoomManager : MonoBehaviour
     // One big, tinted, extra-tough copy of the stage's normal enemy.
     private void SpawnEliteEnemy(DungeonConfig stage, Vector2 areaMin, Vector2 areaMax)
     {
-        GameObject prefab = stage.enemyPrefab != null ? stage.enemyPrefab : (spawner != null ? spawner.itemPrefab : null);
+        // The stage's own Elite monster if it has one, else a big tinted normal enemy.
+        bool ownElite = stage.elitePrefab != null;
+        GameObject prefab = ownElite ? stage.elitePrefab
+                          : stage.enemyPrefab != null ? stage.enemyPrefab : (spawner != null ? spawner.itemPrefab : null);
         if (prefab == null) return;
 
         Vector3 position = new Vector3((areaMin.x + areaMax.x) / 2f, (areaMin.y + areaMax.y) / 2f, 0f);
@@ -828,11 +1117,14 @@ public class RoomManager : MonoBehaviour
 
         ApplyDifficulty(elite, stage.enemyHealthMultiplier * eliteHealthMultiplier, stage.enemyDamageMultiplier * eliteDamageMultiplier);
 
+        EnemyHealth eliteHealth = elite.GetComponent<EnemyHealth>();
+        if (eliteHealth != null) eliteHealth.SetBarColor(EnemyHealth.EliteBar);
+
         EnemySpriteAnimator look = elite.GetComponentInChildren<EnemySpriteAnimator>();
         if (look != null)
         {
             look.visualScale *= eliteSizeMultiplier;
-            look.SetTint(eliteTint);
+            if (!ownElite) look.SetTint(eliteTint);   // a unique Elite keeps its own colours
         }
     }
 
@@ -890,45 +1182,86 @@ public class RoomManager : MonoBehaviour
         PlayerHUD hud = FindAnyObjectByType<PlayerHUD>();
         string energyName = hud != null ? hud.energyLabel : "Energy";   // "Mana" for Babaylan
 
-        // Everything the shop sells. Add new items here.
-        List<ShopOffer> offers = new List<ShopOffer>
+        // Everything the shop sells: a row per potion, a column per size. Bigger sizes are shown
+        // but locked until their stage (PotionTiers.UnlockStage). Add new items here.
+        int stage = CurrentDungeonNumber;
+        List<ShopOffer> offers = new List<ShopOffer>();
+        AddPotionRow(offers, 0, "HP", hpSlot, drops.healthPotionTiers, PotionTiers.Restore, PotionTiers.Price, " HP", stage);
+        AddPotionRow(offers, 1, "SPIRIT", spiritSlot, drops.spiritPotionTiers, PotionTiers.Restore, PotionTiers.Price, " " + energyName, stage);
+        AddPotionRow(offers, 2, "LUNAS", lunasSlot, drops.lunasPotionTiers, PotionTiers.LunasRestore, PotionTiers.LunasPrice, " HP & " + energyName, stage);
+        string[] speedText = new string[PotionTiers.Count];
+        for (int t = 0; t < PotionTiers.Count; t++)
         {
-            new ShopOffer
-            {
-                name = "HP Potion",
-                effect = "+" + drops.healthPotionAmount + " HP",
-                icon = drops.healthPotionSprite,
-                price = drops.healthPotionPrice,
-                whyNot = () => potionBar.IsMaxed(hpSlot) ? "You can't carry any more" : null,
-                give = () => potionBar.Add(hpSlot),
-                owned = () => hpSlot.count + "/" + potionBar.maxPerSlot
-            },
-            new ShopOffer
-            {
-                name = "Spirit Potion",
-                effect = "+" + drops.energyPotionAmount + " " + energyName,
-                icon = drops.energyPotionSprite,
-                price = drops.energyPotionPrice,
-                whyNot = () => potionBar.IsMaxed(spiritSlot) ? "You can't carry any more" : null,
-                give = () => potionBar.Add(spiritSlot),
-                owned = () => spiritSlot.count + "/" + potionBar.maxPerSlot
-            },
-            new ShopOffer
-            {
-                name = "Speed Potion",
-                effect = Mathf.RoundToInt(drops.speedPotionSeconds) + "s faster",
-                icon = drops.speedPotionSprite,
-                price = drops.speedPotionPrice,
-                whyNot = () => potionBar.IsMaxed(speedSlot) ? "You can't carry any more" : null,
-                give = () => potionBar.Add(speedSlot),
-                owned = () => speedSlot.count + "/" + potionBar.maxPerSlot
-            }
-        };
+            speedText[t] = Mathf.RoundToInt((PotionTiers.SpeedMultiplier[t] - 1f) * 100f) + "% faster, " + PotionTiers.SpeedSeconds[t] + "s";
+        }
+        AddPotionRow(offers, 3, "SPEED", speedSlot, drops.speedPotionTiers, null, PotionTiers.SpeedPrice, "", stage, speedText);
+
+        // STATS tab: permanent STR / INT / DEX for this run.
+        PlayerStats stats = player.GetComponent<PlayerStats>();
+        if (stats != null)
+        {
+            AddStatRow(offers, 0, PlayerStats.Stat.STR, "attack damage", drops.strPotionTiers, stats, player);
+            AddStatRow(offers, 1, PlayerStats.Stat.INT, energyName.ToLower() + " + skill power", drops.intPotionTiers, stats, player);
+            AddStatRow(offers, 2, PlayerStats.Stat.DEX, "faster attacks", drops.dexPotionTiers, stats, player);
+        }
 
         ShopScreen.Open(offers, gold,
             roomIntro != null ? roomIntro.ribbonSprite : null,
             roomIntro != null ? roomIntro.paperSprite : null,
-            treasureIcon, () => shrine.Close());
+            treasureIcon, () => { if (shrine != null) shrine.Close(); });
+    }
+
+    // One shop row: the Mini, Greater, Large and Full size of a potion.
+    private void AddPotionRow(List<ShopOffer> offers, int row, string label, PotionBar.Slot slot, Sprite[] icons,
+                              int[] amounts, int[] prices, string what, int stage, string[] effects = null)
+    {
+        for (int tier = 0; tier < PotionTiers.Count; tier++)
+        {
+            int size = tier;
+            bool locked = !PotionTiers.IsUnlocked(size, stage);
+            string unlockText = "Unlocks at Stage " + PotionTiers.UnlockStage[size];
+            offers.Add(new ShopOffer
+            {
+                row = row, column = size, rowLabel = label, locked = locked,
+                name = PotionTiers.Names[size],
+                effect = locked ? unlockText : effects != null ? effects[size] : PotionTiers.Label(amounts, size) + what,
+                icon = icons != null && size < icons.Length ? icons[size] : null,
+                price = prices[size],
+                whyNot = () => locked ? unlockText : potionBar.IsMaxed(slot) ? "You can't carry any more" : null,
+                give = () => potionBar.Add(slot, size),
+                owned = () => "have " + slot.count + "/" + potionBar.maxPerSlot,
+                columnTitle = PotionTiers.Names[size].ToUpper()
+            });
+        }
+    }
+
+    // One STATS row: the Small, Medium and Large potion of a stat. Drunk at once when bought.
+    private void AddStatRow(List<ShopOffer> offers, int row, PlayerStats.Stat stat, string what, Sprite[] icons,
+                            PlayerStats stats, GameObject player)
+    {
+        PlayerHealth health = player.GetComponent<PlayerHealth>();
+        for (int size = 0; size < PotionTiers.StatPoints.Length; size++)
+        {
+            int points = PotionTiers.StatPoints[size];
+            int basePrice = PotionTiers.StatPrice[size];
+            offers.Add(new ShopOffer
+            {
+                page = 1, row = row, column = size, rowLabel = stat.ToString(),
+                columnTitle = PotionTiers.StatNames[size].ToUpper(),
+                name = PotionTiers.StatNames[size] + " " + stat,
+                effect = "+" + points + " " + stat + ", " + what,
+                icon = icons != null && size < icons.Length ? icons[size] : null,
+                price = basePrice,
+                priceNow = () => basePrice + statPotionsBought * PotionTiers.StatPriceStep,
+                give = () =>
+                {
+                    stats.Add(stat, points);
+                    statPotionsBought++;
+                    if (health != null) DamagePopup.ShowAbove(health, "+" + points + " " + stat, new Color(1f, 0.85f, 0.35f, 1f));
+                },
+                owned = () => "now " + stats.Get(stat)
+            });
+        }
     }
 
     // 3 free reward boxes in a row (a weapon if you're missing one, plus different buffs).
@@ -1012,7 +1345,13 @@ public class RoomManager : MonoBehaviour
         enemiesRemaining = 0;
         roomAlreadyCleared = true;
 
-        SpawnRewardChoice(new Vector3(offset.x + halfWidth - 6f, offset.y, 0f), OfferPortals, treasureBuffAmount);
+        // The treasure: gear + piles of gold (no buff boxes any more: buffs are potions now).
+        DropGear(new Vector3(offset.x + halfWidth - 6f, offset.y + 1.5f, 0f), GearFactory.TreasureOdds);
+        for (int i = 0; i < treasureBuffAmount; i++)
+        {
+            DropGoldPile(new Vector3(offset.x + halfWidth - 7f + i * 2f, offset.y - 1.2f, 0f));
+        }
+        OfferPortals();
     }
 
     private string RewardLabel(LootBox.Reward reward)
@@ -1028,6 +1367,76 @@ public class RoomManager : MonoBehaviour
             case LootBox.Reward.EnergyRegen: return "+MAX ENERGY";
             default: return "???";
         }
+    }
+
+    private void RefillEnergy(float percent)
+    {
+        PlayerEnergy energy = FindAnyObjectByType<PlayerEnergy>();
+        if (energy != null && percent > 0f) energy.GainEnergy(energy.maxEnergy * percent);
+    }
+
+    private string RewardText()
+    {
+        PlayerHUD hud = FindAnyObjectByType<PlayerHUD>();
+        string energyName = hud != null ? hud.energyLabel : "Energy";
+        return "+" + Mathf.RoundToInt(bossHealPercent * 100f) + "% HP   +" + Mathf.RoundToInt(bigFightEnergyPercent * 100f) + "% " + energyName;
+    }
+
+    // A pile of gold on the floor (the same one a boss drops).
+    private void DropGoldPile(Vector3 position)
+    {
+        DungeonConfig stage = CurrentStage;
+        GameObject boss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
+        EnemyHealth bossHealth = boss != null ? boss.GetComponent<EnemyHealth>() : null;
+        if (bossHealth == null || bossHealth.relicDropPrefab == null) return;
+        currentRoomObjects.Add(Instantiate(bossHealth.relicDropPrefab, position, Quaternion.identity));
+    }
+
+    // The STAGE CLEAR banner, made from this stage's own ribbon, props and boss.
+    private void ShowStageClear()
+    {
+        DungeonConfig stage = CurrentStage;
+        int index = CurrentDungeonNumber - 1;
+        if (stageClearRibbons == null || stageClearRibbons.Length == 0)
+        {
+            if (dungeonCompletePanel != null) dungeonCompletePanel.SetActive(true);   // old panel as a fallback
+            return;
+        }
+
+        Color[] titleColors =
+        {
+            new Color(1f, 0.95f, 0.6f, 1f), new Color(0.7f, 0.95f, 1f, 1f), new Color(0.85f, 0.88f, 0.95f, 1f),
+            new Color(0.95f, 0.8f, 1f, 1f), new Color(1f, 0.75f, 0.7f, 1f)
+        };
+
+        StageClearBanner.Look look = new StageClearBanner.Look
+        {
+            stageName = "Stage " + CurrentDungeonNumber + "  -  " + stage.dungeonName,
+            ribbon = stageClearRibbons[index % stageClearRibbons.Length],
+            titleColor = titleColors[index % titleColors.Length],
+            coin = treasureIcon,
+            rewardText = RewardText()
+        };
+
+        // Up to 4 different props from this stage's decorations.
+        GameObject[] props = stage.decorationPrefabs != null && stage.decorationPrefabs.Length > 0 ? stage.decorationPrefabs : decorationPrefabs;
+        if (props != null)
+        {
+            List<GameObject> shuffled = new List<GameObject>(props);
+            for (int i = 0; i < shuffled.Count && look.props.Count < 4; i++)
+            {
+                int pick = Random.Range(i, shuffled.Count);
+                (shuffled[i], shuffled[pick]) = (shuffled[pick], shuffled[i]);
+                SpriteRenderer sr = shuffled[i] != null ? shuffled[i].GetComponentInChildren<SpriteRenderer>() : null;
+                if (sr != null && sr.sprite != null && !look.props.Contains(sr.sprite)) look.props.Add(sr.sprite);
+            }
+        }
+
+        GameObject boss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
+        EnemySpriteAnimator bossLook = boss != null ? boss.GetComponentInChildren<EnemySpriteAnimator>() : null;
+        if (bossLook != null && bossLook.idleFrames != null && bossLook.idleFrames.Length > 0) look.boss = bossLook.idleFrames[0];
+
+        StageClearBanner.Show(look);
     }
 
     private void HealPlayer(float percent)
@@ -1058,10 +1467,13 @@ public class RoomManager : MonoBehaviour
 
     private void BuildBossRoom(DungeonConfig stage)
     {
-        Vector3 offset = EnterNewRoom(bossRoomSize, RoomType.Boss);
+        float size = 1f + (Mathf.Max(0.5f, stage.roomSizeMultiplier) - 1f) * 0.5f;
+        Vector2 arena = bossRoomSize * size;
+        Vector3 offset = EnterNewRoom(arena, RoomType.Boss);
 
         SetGroundLook(stage, bossRoomGroundSprite, bossRoomColor, false);
-        SpawnDecorations(bossRoomSize, offset, bossRoomDecorations);
+        SpawnDecorations(arena, offset, Mathf.RoundToInt(bossRoomDecorations * size * size));
+        SpawnAmbient(stage, offset, arena, 1f);
 
         enemiesRemaining = 1;
 
@@ -1097,6 +1509,9 @@ public class RoomManager : MonoBehaviour
         CreateRoomGeometry(size, offset);
         currentRoomOffset = offset;
         currentRoomSize = size;
+        currentRiver = null;
+        // Enemies stay inside the walls; no river yet (RoomArea).
+        RoomArea.Reset(new Rect(offset.x - size.x / 2f + 0.6f, offset.y - size.y / 2f + 0.6f, size.x - 1.2f, size.y - 1.2f));
 
         TeleportPlayer(EntryPoint());
         return offset;
@@ -1339,9 +1754,6 @@ public class RoomManager : MonoBehaviour
         return stage != null ? stage.decorationsPerRoom : decorationsPerRoom;
     }
 
-    // Ways to lay props out, picked at random per room so no two rooms look the same.
-    private enum DecorPattern { Scatter, Clusters, AlongWalls, OneSide }
-
     // Places up to `count` props in the room.
     //   props:     which prefabs to use (null = this stage's list).
     //   area:      where props may go, in room-local coordinates (null = whole room).
@@ -1369,77 +1781,19 @@ public class RoomManager : MonoBehaviour
 
         // Shuffled "bag" of prefabs: each one at most maxSameDecorationPerRoom times.
         List<GameObject> bag = new List<GameObject>();
-        for (int copy = 0; copy < Mathf.Max(1, maxSameDecorationPerRoom); copy++)
+        int maxSame = stage != null && stage.maxSameDecoration > 0 ? stage.maxSameDecoration : maxSameDecorationPerRoom;
+        for (int copy = 0; copy < Mathf.Max(1, maxSame); copy++)
         {
             foreach (GameObject prefab in props) if (prefab != null) bag.Add(prefab);
         }
         for (int i = bag.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (bag[i], bag[j]) = (bag[j], bag[i]); }
 
-        DecorPattern pattern = (DecorPattern)Random.Range(0, 4);
-        List<Vector2> clusterCenters = new List<Vector2>();
-        for (int i = 0; i < Random.Range(2, 4); i++) clusterCenters.Add(RandomPointIn(zone));
-        bool topSide = Random.value < 0.5f;
-
-        List<Bounds> placed = new List<Bounds>();
-        int made = 0;
-
-        foreach (GameObject prefab in bag)
-        {
-            if (made >= count) break;
-
-            GameObject prop = Instantiate(prefab, offset, Quaternion.identity);
-            bool fits = false;
-
-            for (int attempt = 0; attempt < 12 && !fits; attempt++)
-            {
-                Vector2 local = PatternPoint(pattern, zone, clusterCenters, topSide);
-                prop.transform.position = offset + (Vector3)local;
-                Bounds bounds = PropBounds(prop);
-                fits = !OverlapsAny(bounds, placed) && (!keepClear.HasValue || !Overlaps(bounds, LocalRectToWorld(keepClear.Value, offset)));
-                if (fits) placed.Add(bounds);
-            }
-
-            if (!fits)
-            {
-                Destroy(prop);
-                continue;
-            }
-
-            made++;
-            currentRoomObjects.Add(prop);
-            if (Random.value < 0.5f) foreach (SpriteRenderer sr in prop.GetComponentsInChildren<SpriteRenderer>()) sr.flipX = !sr.flipX;
-
-            // Glowing props (unlit material, e.g. embers) keep their own color.
-            foreach (SpriteRenderer sr in prop.GetComponentsInChildren<SpriteRenderer>())
-            {
-                if (sr.sharedMaterial != null && sr.sharedMaterial.name.Contains("Unlit")) continue;
-                sr.color *= tint;
-            }
-        }
+        // Arranged, not scattered: tree line, open trail, groves... (Room/DecorLayout).
+        Rect? river = currentRiver.HasValue
+            ? new Rect(currentRiver.Value.xMin - 0.5f, currentRiver.Value.yMin, currentRiver.Value.width + 1f, currentRiver.Value.height)
+            : (Rect?)null;
+        DecorLayout.Build(offset, zone, bag, count, keepClear, !area.HasValue, tint, currentRoomObjects, river);
     }
-
-    private static Vector2 PatternPoint(DecorPattern pattern, Rect zone, List<Vector2> clusterCenters, bool topSide)
-    {
-        switch (pattern)
-        {
-            case DecorPattern.Clusters:
-                Vector2 center = clusterCenters[Random.Range(0, clusterCenters.Count)];
-                return ClampTo(zone, center + Random.insideUnitCircle * 2.2f);
-            case DecorPattern.AlongWalls:
-                float y = Random.value < 0.5f ? zone.yMin + Random.Range(0f, 1f) : zone.yMax - Random.Range(0f, 1f);
-                return new Vector2(Random.Range(zone.xMin, zone.xMax), y);
-            case DecorPattern.OneSide:
-                float mid = zone.center.y;
-                return new Vector2(Random.Range(zone.xMin, zone.xMax),
-                                   topSide ? Random.Range(mid, zone.yMax) : Random.Range(zone.yMin, mid));
-            default:
-                return RandomPointIn(zone);
-        }
-    }
-
-    private static Vector2 RandomPointIn(Rect r) => new Vector2(Random.Range(r.xMin, r.xMax), Random.Range(r.yMin, r.yMax));
-
-    private static Vector2 ClampTo(Rect r, Vector2 p) => new Vector2(Mathf.Clamp(p.x, r.xMin, r.xMax), Mathf.Clamp(p.y, r.yMin, r.yMax));
 
     private static Rect Intersect(Rect a, Rect b)
     {

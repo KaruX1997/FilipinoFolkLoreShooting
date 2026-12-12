@@ -4,7 +4,7 @@ public class EnemyBullet : MonoBehaviour
 {
     public float speed = 6f;
     public float lifetime = 4f;
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
 
     private Vector2 direction = Vector2.up;
 

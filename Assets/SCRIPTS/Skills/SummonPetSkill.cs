@@ -32,6 +32,15 @@ public class SummonPetSkill : MonoBehaviour
         Vector3 spawnPosition = transform.position + new Vector3(summonOffset, 0f, 0f);
         currentPet = Instantiate(petPrefab, spawnPosition, Quaternion.identity);
 
+        // INT makes the pet tougher and hit harder.
+        PetBear bear = currentPet.GetComponent<PetBear>();
+        if (bear != null)
+        {
+            float power = PlayerStats.SkillPower(this);
+            bear.maxHealth = Mathf.RoundToInt(bear.maxHealth * power);
+            bear.damage = Mathf.RoundToInt(bear.damage * power);
+        }
+
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlaySkill();
     }

@@ -56,6 +56,10 @@ public class PlayerShield : MonoBehaviour
         shieldTimer = shieldDuration;
         HeroHUD.SkillUsed(KeyCode.E);
         PushEnemiesAway();
+
+        // Kalasag element: fire / ice / lightning / poison / earth burst around the hero.
+        PlayerGear gear = GetComponent<PlayerGear>();
+        if (gear != null) ElementFX.ShieldNova(this, gear.ElementOf(GearSlot.Shield));
         energy.SetRegenPaused(true);
 
         if (shieldVisual != null)

@@ -4,7 +4,7 @@ using UnityEngine;
 // them down. Babaylan (the healer) is immune, as in the design doc.
 public class PoisonSwamp : MonoBehaviour
 {
-    public int damage = 1;
+    public int damage = 10;   // player HP is on a x10 scale (heroes 100-150)
     public float tickInterval = 1f;
     [Range(0.1f, 1f)] public float slowMultiplier = 0.7f;
 
@@ -20,7 +20,7 @@ public class PoisonSwamp : MonoBehaviour
         if (tickTimer >= tickInterval)
         {
             tickTimer = 0f;
-            playerHealth.TakeDamage(damage);
+            playerHealth.TakeDamage(damage, Element.Poison);
         }
     }
 

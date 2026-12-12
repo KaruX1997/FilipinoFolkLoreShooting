@@ -34,7 +34,7 @@ public class CharacterSelectManager : MonoBehaviour
     {
         public float maxEnergy = 100f;
         public string energyLabel = "Energy";
-        public int maxHealth = 6;
+        public int maxHealth = 100;
         [Range(0f, 1f)] public float armorBlockChance = 0f;
     }
 
@@ -78,11 +78,25 @@ public class CharacterSelectManager : MonoBehaviour
 
     private bool selected;
 
+    private static bool IsPartOf(Transform t, GameObject hero) =>
+        hero != null && (t.IsChildOf(hero.transform) || hero.transform.IsChildOf(t));
+
     void Start()
     {
         if (baganiSprite != null) baganiSprite.SetActive(false);
         if (pintadosSprite != null) pintadosSprite.SetActive(false);
         if (babaylanSprite != null) babaylanSprite.SetActive(false);
+
+        // Old hero sprites still parked under the Player (e.g. the Monk the girl replaced) stay hidden,
+        // so they never stack on top of the chosen hero.
+        if (energy != null)
+        {
+            foreach (HeroSpriteAnimator old in energy.GetComponentsInChildren<HeroSpriteAnimator>(true))
+            {
+                if (!IsPartOf(old.transform, baganiSprite) && !IsPartOf(old.transform, pintadosSprite) && !IsPartOf(old.transform, babaylanSprite))
+                    old.gameObject.SetActive(false);
+            }
+        }
 
         if (heroHUD != null)
         {
@@ -317,9 +331,12 @@ public class CharacterSelectManager : MonoBehaviour
         }
     }
 
+    public int HeroNumber { get; private set; }
+
     private void ConfirmSelection(int heroNumber)
     {
         selected = true;
+        HeroNumber = heroNumber;
         if (heroHUD != null) heroHUD.Show(this, heroNumber);
 
         if (selectPanel != null)

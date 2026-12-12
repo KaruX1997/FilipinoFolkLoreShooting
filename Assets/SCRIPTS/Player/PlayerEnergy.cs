@@ -12,6 +12,9 @@ public class PlayerEnergy : MonoBehaviour
 
     private bool regenPaused;
 
+    [HideInInspector] public float costMultiplier = 1f;   // < 1 with Gaan ng Balahibo (GearPowers)
+    private float spentSinceRead;
+
     void Start()
     {
         currentEnergy = maxEnergy;
@@ -27,10 +30,20 @@ public class PlayerEnergy : MonoBehaviour
 
     public bool TrySpend(float amount)
     {
+        amount *= costMultiplier;
         if (currentEnergy < amount) return false;
 
         currentEnergy -= amount;
+        spentSinceRead += amount;
         return true;
+    }
+
+    // How much was spent since the last call (Puso ng Bulkan counts it).
+    public float TakeSpent()
+    {
+        float spent = spentSinceRead;
+        spentSinceRead = 0f;
+        return spent;
     }
 
     // Called by EnemyHealth on every kill. Always applies, even mid-skill (unlike
