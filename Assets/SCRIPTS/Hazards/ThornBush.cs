@@ -53,7 +53,7 @@ public class ThornBush : MonoBehaviour
         hurtTimer = hurtCooldown;
 
         PlayerHealth health = other.GetComponent<PlayerHealth>();
-        if (health != null) health.TakeDamage(damage, Element.Earth);
+        if (health != null) health.TakeDamage(HazardPower.Scale(damage), Element.Earth);
 
         Vector3 away = other.transform.position - transform.position;
         away.z = 0f;

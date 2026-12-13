@@ -8,8 +8,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 500000002}
   - component: {fileID: 500000099}
+  - component: {fileID: 500000002}
   - component: {fileID: 500000003}
   - component: {fileID: 500000004}
   - component: {fileID: 500000005}
@@ -1206,6 +1206,22 @@ MonoBehaviour:
   - {fileID: 792474736767102701, guid: 81c97458d15b04abe9970fb90b12fb05, type: 3}
   - {fileID: 295903584910657088, guid: 81c97458d15b04abe9970fb90b12fb05, type: 3}
   - {fileID: 184910498987013272, guid: 81c97458d15b04abe9970fb90b12fb05, type: 3}
+  hurtFrames:
+  - {fileID: 355980131595229290, guid: 0c3ae7741151b4600a016d00db348e52, type: 3}
+  - {fileID: 855264587147832369, guid: 0c3ae7741151b4600a016d00db348e52, type: 3}
+  - {fileID: 946278306007894927, guid: 0c3ae7741151b4600a016d00db348e52, type: 3}
+  - {fileID: 412039265886923526, guid: 0c3ae7741151b4600a016d00db348e52, type: 3}
+  - {fileID: 170774584272831546, guid: 0c3ae7741151b4600a016d00db348e52, type: 3}
+  - {fileID: 225304825616079346, guid: 0c3ae7741151b4600a016d00db348e52, type: 3}
+  deathFrames:
+  - {fileID: 107943785983028946, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 881830678240302928, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 154229321364006788, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 183110863843379742, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 864600734488873402, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 772470842047440771, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 289385641928282059, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
+  - {fileID: 594650509701718693, guid: d208f0f92d97143e2b9b3717c2ff8973, type: 3}
   framesPerSecond: 9
   attackDuration: 0.4
   visualScale: 4.0

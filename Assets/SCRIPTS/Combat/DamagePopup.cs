@@ -45,6 +45,17 @@ public class DamagePopup : MonoBehaviour
         popup.GetComponent<DamagePopup>().ShowText(text, color);
     }
 
+    // Floating text at a spot (a boss calling out its skill name).
+    public static void ShowAt(GameObject prefab, Vector3 position, string text, Color color)
+    {
+        if (prefab == null) return;
+        GameObject popup = Instantiate(prefab, position, Quaternion.identity);
+        DamagePopup p = popup.GetComponent<DamagePopup>();
+        if (p == null) return;
+        p.lifetime = 1.3f;
+        p.ShowText(text, color);
+    }
+
     void Update()
     {
         transform.position += Vector3.up * riseSpeed * Time.deltaTime;

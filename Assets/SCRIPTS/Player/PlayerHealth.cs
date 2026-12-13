@@ -16,6 +16,7 @@ public class PlayerHealth : MonoBehaviour
 
     // After a hit you can't be hurt again for this long (the hero blinks).
     public float invincibleTime = 0.8f;
+    [HideInInspector] public float dodgeUntil;   // Bagani's Sugod dash: no damage until then
 
     private PlayerShield shield;
     private float invincibleTimer;
@@ -60,10 +61,27 @@ public class PlayerHealth : MonoBehaviour
         TakeDamage(Mathf.Max(1, Mathf.RoundToInt(damage * ElementChart.HazardFactor(this, hazard))));
     }
 
+    // Life drain (Dracula's ultimate): can't be blocked, dodged or shielded, no blink - only potions keep you up.
+    public void Drain(int amount)
+    {
+        if (amount <= 0 || currentHealth <= 0) return;
+        currentHealth -= amount;
+        healthBar.value = currentHealth;
+        if (damagePopupPrefab != null)
+        {
+            GameObject popup = Instantiate(damagePopupPrefab, transform.position, Quaternion.identity);
+            popup.GetComponent<DamagePopup>().ShowText("-" + amount, new Color(0.9f, 0.1f, 0.2f, 1f));
+        }
+        if (currentHealth <= 0) { invincibleTimer = 0f; currentHealth = 1; TakeDamage(1); }
+    }
+
     public void TakeDamage(int damage)
     {
+        if (Time.time < dodgeUntil) return;
+
         if (shield != null && shield.IsShielded)
         {
+            shield.Absorbed();   // perfect block check
             return;
         }
 
@@ -85,6 +103,10 @@ public class PlayerHealth : MonoBehaviour
         }
 
         // Armor (shield gear): every hit is a bit smaller.
+        // Marked for death (Grave Reaper's possession): every hit is bigger for a while.
+        PlayerAilments ailing = GetComponent<PlayerAilments>();
+        if (ailing != null && ailing.Marked) damage = Mathf.RoundToInt(damage * PlayerAilments.MarkDamage);
+
         if (gear != null && gear.ArmorPct > 0f)
         {
             damage = Mathf.Max(1, Mathf.RoundToInt(damage * (1f - gear.ArmorPct / 100f)));
@@ -99,6 +121,8 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damage;
         if (powers != null) powers.AfterHurt();
+        MeleeAttack bagani = GetComponent<MeleeAttack>();
+        if (bagani != null && bagani.enabled) bagani.AddRage();   // Tapang
         healthBar.value = currentHealth;
 
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();

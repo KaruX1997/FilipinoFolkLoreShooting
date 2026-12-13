@@ -21,6 +21,7 @@ public class GameOverScreen : MonoBehaviour
         if (oldTint != null) oldTint.enabled = false;
 
         GameObject canvasObject = RoomIntro.NewScreenCanvas("GameOverCanvas", 90);
+        canvasObject.AddComponent<GraphicRaycaster>();   // RETRY / NEW RUN buttons
         CanvasGroup group = canvasObject.AddComponent<CanvasGroup>();
         group.alpha = 0f;
 
@@ -33,20 +34,25 @@ public class GameOverScreen : MonoBehaviour
         RectTransform card = cardObject.GetComponent<RectTransform>();
         RoomIntro.Place(card, Vector2.zero, new Vector2(1280f, 720f));
 
-        Image paper = RoomIntro.NewImage("Paper", card, paperSprite);
-        paper.type = Image.Type.Sliced;
-        RoomIntro.Place(paper.rectTransform, new Vector2(0f, -30f), new Vector2(660f, 460f));
+        // Dark wood card (UI/UIKit) with a blood-red gradient banner, like the other new windows.
+        UIKit.Glow(card, new Vector2(0f, -20f), new Vector2(900f, 700f), new Color(0.7f, 0.05f, 0.08f, 0.35f));
+        UIKit.Panel(card, new Vector2(0f, -30f), new Vector2(640f, 460f));
+        UIKit.GradientBox(card, new Vector2(0f, 200f), new Vector2(560f, 92f), new Color(0.85f, 0.15f, 0.12f, 1f), new Color(0.32f, 0.03f, 0.04f, 1f), false, 14f);
+        UIKit.GradientBox(card, new Vector2(0f, 228f), new Vector2(548f, 30f), new Color(1f, 1f, 1f, 0.3f), new Color(1f, 1f, 1f, 0f), false, 12f);
+        Image rim = UIKit.Sliced("BannerRim", card, UIKit.Rim, new Vector2(0f, 200f), new Vector2(566f, 98f), UIKit.Gold);
 
-        Image ribbon = RoomIntro.NewImage("Ribbon", card, ribbonSprite);
-        ribbon.type = Image.Type.Sliced;
-        ribbon.pixelsPerUnitMultiplier = 1.28f;
-        RoomIntro.Place(ribbon.rectTransform, new Vector2(0f, 200f), new Vector2(760f, 150f));
-
-        Color ink = new Color(0.25f, 0.14f, 0.1f, 1f);
         Text("RibbonText", card, "YOU DIED", Color.white, 64f, 203f, 80f);
-        Text("Where", card, WhereText(), ink, 34f, -75f, 50f);
-        Text("Luck", card, "Better luck next time!", ink, 26f, -125f, 40f);
-        Text("Restart", card, "Press R to try again", new Color(0.7f, 0.1f, 0.1f, 1f), 36f, -185f, 50f);
+        UIKit.GradientBox(card, new Vector2(0f, -75f), new Vector2(560f, 48f), new Color(0.3f, 0.22f, 0.18f, 0.9f), new Color(0.3f, 0.22f, 0.18f, 0.2f), true, 10f);
+        Text("Where", card, WhereText(), UIKit.Gold, 28f, -75f, 46f);
+        Text("Luck", card, "Learn the boss's trick and try again!", UIKit.Muted, 22f, -118f, 36f);
+        if (StageRetry.HasSnapshot)
+        {
+            UIKit.Button(card, "B   RETRY BOSS", new Vector2(-200f, -185f), new Vector2(190f, 54f), UIKit.Red, RestartOnKey.RetryBoss, 19f);
+            UIKit.Button(card, "R   BACK TO CAMP", new Vector2(0f, -185f), new Vector2(190f, 54f), UIKit.Blue, RestartOnKey.Retry, 19f);
+            UIKit.Button(card, "N   NEW RUN", new Vector2(200f, -185f), new Vector2(190f, 54f), UIKit.Stone, RestartOnKey.NewRun, 19f);
+            Text("Keep", card, "Boss and camp retries keep your gear, gold and blessings from Stage " + StageRetry.Stage + "'s camp.", UIKit.Muted, 16f, -228f, 26f);
+        }
+        else UIKit.Button(card, "R   TRY AGAIN", new Vector2(0f, -185f), new Vector2(300f, 54f), UIKit.Red, RestartOnKey.NewRun, 22f);
 
         Image hero = null;
         if (heroFrame != null)
@@ -66,7 +72,7 @@ public class GameOverScreen : MonoBehaviour
         string room = "";
         switch (roomManager.CurrentRoomType)
         {
-            case RoomType.Start: break;
+            case RoomType.Start: room = ", Camp"; break;
             case RoomType.Boss: room = ", Boss"; break;
             case RoomType.Treasure: room = ", Treasure Room"; break;
             case RoomType.Shop: room = ", Shrine"; break;

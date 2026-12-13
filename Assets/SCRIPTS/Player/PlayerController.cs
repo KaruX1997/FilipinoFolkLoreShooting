@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
 
     // Set by slowing hazards (e.g. PoisonSwamp). 1 = normal speed.
     [HideInInspector] public float speedMultiplier = 1f;
+    private float stuckFor;
     [HideInInspector] public float gearSpeedMultiplier = 1f;   // move speed from gear (PlayerGear)
     [HideInInspector] public float powerSpeedMultiplier = 1f;  // short boosts from gear powers (GearPowers)
 
@@ -37,6 +38,15 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         SpeedBoostLeft = Mathf.Max(0f, SpeedBoostLeft - Time.deltaTime);
+        // Safety net: nothing in the game holds you still for more than 3 s. If a stun / stone / snare left
+        // speedMultiplier at 0 (its owner was destroyed mid-effect), give the legs back.
+        if (speedMultiplier <= 0f) stuckFor += Time.deltaTime; else stuckFor = 0f;
+        if (stuckFor > 3f)
+        {
+            Debug.Log("[PlayerController] stuck at speed 0 for 3 s - released");
+            speedMultiplier = 1f;
+            stuckFor = 0f;
+        }
         float boost = SpeedBoostLeft > 0f ? boostMultiplier : 1f;
 
         float horizontal = Input.GetAxisRaw("Horizontal");
@@ -49,6 +59,8 @@ public class PlayerController : MonoBehaviour
 
         // Snap to full speed quickly, but still smooth enough to avoid a jarring stop.
         float rate = inputDirection.sqrMagnitude > 0f ? acceleration : deceleration;
+        // On an ice sheet (Stage 9) you slide: speeding up, turning and stopping all take a while.
+        if (IceSheet.SlipperyAt((Vector2)transform.position + Vector2.down * 0.45f)) rate *= 0.08f;
         currentVelocity = Vector2.MoveTowards(currentVelocity, targetVelocity, rate * Time.deltaTime);
 
         transform.position += (Vector3)currentVelocity * Time.deltaTime;

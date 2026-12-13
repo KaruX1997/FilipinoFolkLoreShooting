@@ -3,35 +3,26 @@ guid: 90caafe6042e24d4ab9c369d89ba868e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8910899737472627771
-    second: Attack_3_0
+      213: 729333561975932430
+    second: Boss_Yurei_attack_0
   - first:
-      213: -5464336490339650859
-    second: Attack_3_1
+      213: 552179133165870421
+    second: Boss_Yurei_attack_1
   - first:
-      213: -1132038362817505424
-    second: Attack_3_2
+      213: 763418574602977996
+    second: Boss_Yurei_attack_2
   - first:
-      213: -6574224857763752514
-    second: Attack_3_3
+      213: 690206360242177585
+    second: Boss_Yurei_attack_3
   - first:
-      213: -6827800710642968084
-    second: Attack_3_4
+      213: 51576281152228910
+    second: Boss_Yurei_attack_4
   - first:
-      213: 5388459929022106953
-    second: Attack_3_5
+      213: 535890822724859242
+    second: Boss_Yurei_attack_5
   - first:
-      213: -241614906349035404
-    second: Attack_3_6
-  - first:
-      213: -7294828852963927212
-    second: Attack_3_7
-  - first:
-      213: -6599260265685524675
-    second: Attack_3_8
-  - first:
-      213: -3510743571422996371
-    second: Attack_3_9
+      213: 33783460130570241
+    second: Boss_Yurei_attack_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -61,10 +52,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,10 +66,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -99,10 +90,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,10 +103,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -125,10 +116,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -140,223 +131,157 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Attack_3_0
+      name: Boss_Yurei_attack_0
       rect:
         serializedVersion: 2
-        x: 35
-        y: 1
-        width: 58
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5cb82d696ef165480800000000000000
-      internalID: -8910899737472627771
+      spriteID: 729f29390bde0a16ef2f4d48fef6b367
+      internalID: 729333561975932430
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_1
+      name: Boss_Yurei_attack_1
       rect:
         serializedVersion: 2
-        x: 161
-        y: 1
-        width: 66
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5d2b910d9e6ca24b0800000000000000
-      internalID: -5464336490339650859
+      spriteID: 79787630b45dead4fe061bde4261ada8
+      internalID: 552179133165870421
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_2
+      name: Boss_Yurei_attack_2
       rect:
         serializedVersion: 2
-        x: 290
-        y: 1
-        width: 67
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 077d5285b113a40f0800000000000000
-      internalID: -1132038362817505424
+      spriteID: 6b9a37e23ed7e2d97c42e478b17f0e7f
+      internalID: 763418574602977996
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_3
+      name: Boss_Yurei_attack_3
       rect:
         serializedVersion: 2
-        x: 417
-        y: 1
-        width: 74
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eb5d277d259a3c4a0800000000000000
-      internalID: -6574224857763752514
+      spriteID: 07f3168481dcb06b30f2a8ff3bbc1da2
+      internalID: 690206360242177585
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_4
+      name: Boss_Yurei_attack_4
       rect:
         serializedVersion: 2
-        x: 547
-        y: 1
-        width: 57
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ce957fccd67ce31a0800000000000000
-      internalID: -6827800710642968084
+      spriteID: 226ed605cca2d8854a14be23f12a7a2b
+      internalID: 51576281152228910
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_5
+      name: Boss_Yurei_attack_5
       rect:
         serializedVersion: 2
-        x: 600
-        y: 50
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 94d0ac391c7a7ca40800000000000000
-      internalID: 5388459929022106953
+      spriteID: 22ec308196595d041ec5db6473087472
+      internalID: 535890822724859242
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack_3_6
+      name: Boss_Yurei_attack_6
       rect:
         serializedVersion: 2
-        x: 675
-        y: 1
-        width: 63
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4531, y: 0.3047}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 47060a6d58c95acf0800000000000000
-      internalID: -241614906349035404
+      spriteID: 132b1008767b2486909a209f31aa2c9c
+      internalID: 33783460130570241
       vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attack_3_7
-      rect:
-        serializedVersion: 2
-        x: 732
-        y: 54
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 45b90d1decf83ca90800000000000000
-      internalID: -7294828852963927212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attack_3_8
-      rect:
-        serializedVersion: 2
-        x: 801
-        y: 1
-        width: 59
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d3fd673b0c7ba64a0800000000000000
-      internalID: -6599260265685524675
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attack_3_9
-      rect:
-        serializedVersion: 2
-        x: 600
-        y: 34
-        width: 10
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d6898df8255574fc0800000000000000
-      internalID: -3510743571422996371
-      vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
@@ -373,16 +298,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Attack_3_0: -8910899737472627771
-      Attack_3_1: -5464336490339650859
-      Attack_3_2: -1132038362817505424
-      Attack_3_3: -6574224857763752514
-      Attack_3_4: -6827800710642968084
-      Attack_3_5: 5388459929022106953
-      Attack_3_6: -241614906349035404
-      Attack_3_7: -7294828852963927212
-      Attack_3_8: -6599260265685524675
-      Attack_3_9: -3510743571422996371
+      Boss_Yurei_attack_0: 729333561975932430
+      Boss_Yurei_attack_1: 552179133165870421
+      Boss_Yurei_attack_2: 763418574602977996
+      Boss_Yurei_attack_3: 690206360242177585
+      Boss_Yurei_attack_4: 51576281152228910
+      Boss_Yurei_attack_5: 535890822724859242
+      Boss_Yurei_attack_6: 33783460130570241
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

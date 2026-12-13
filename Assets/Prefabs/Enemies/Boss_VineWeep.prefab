@@ -8,8 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 500000002}
   - component: {fileID: 500000099}
+  - component: {fileID: 500000098}
+  - component: {fileID: 500000002}
   - component: {fileID: 500000003}
   - component: {fileID: 500000004}
   - component: {fileID: 500000005}
@@ -1208,11 +1209,236 @@ MonoBehaviour:
   - {fileID: 78001802383733775, guid: f8f4cd2e8d8bd40539c621d856575bf1, type: 3}
   - {fileID: 437011550947241833, guid: f8f4cd2e8d8bd40539c621d856575bf1, type: 3}
   - {fileID: 292964589808327482, guid: f8f4cd2e8d8bd40539c621d856575bf1, type: 3}
+  hurtFrames:
+  - {fileID: 1143469303366363604, guid: b07fa8817a5a849f4b10f4d3b835017e, type: 3}
+  - {fileID: 318223937319287354, guid: b07fa8817a5a849f4b10f4d3b835017e, type: 3}
+  - {fileID: 259494351177444395, guid: b07fa8817a5a849f4b10f4d3b835017e, type: 3}
+  deathFrames:
+  - {fileID: 97925006543302697, guid: bff1682cccb594899814748e3b3b89e4, type: 3}
+  - {fileID: 1098877436461606421, guid: bff1682cccb594899814748e3b3b89e4, type: 3}
   framesPerSecond: 9
   attackDuration: 0.4
   visualScale: 2.6
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Ulap ng Lason
+    kind: 5
+    frames:
+    - {fileID: 179805286711845995, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 61426985900712321, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 212248116223025085, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 933449059918371371, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 85783626858817259, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 122658380893970752, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 1033268736199289741, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    fx:
+    - {fileID: 431735990357901414, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 1006090225765393546, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 313645573548652868, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 1104120228769397684, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 250092126483447115, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 967331283003526360, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 1121275460391427119, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 333712975649871259, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    - {fileID: 1113582836597305847, guid: 34c14d5cb87a81dc65c8ccb3bf52a675, type: 3}
+    effect: 
+    fxScale: 1.6
+    fxSpin: 0
+    color: {r: 0.65, g: 1.0, b: 0.45, a: 1}
+    fps: 12
+    cooldown: 7
+    range: 7
+    windup: 0.8
+    damage: 15
+    count: 1
+    spread: 30
+    radius: 1.4
+    speed: 7
+    element: 4
+    status: 4
+    control: 0
+    power: 2
+    extra: poisonBurst2,poisonBurst
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 1
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 3
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+  - name: Hagupit ng Baging
+    kind: 8
+    frames:
+    - {fileID: 888802990987788905, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 320834848575260288, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 1012499006480132620, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 123291917187536159, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 632397936729299423, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 296026534153750387, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 78185016659484469, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    - {fileID: 217488611537958277, guid: 4e5afe6ba94154ed2b5b9230d2e070ee, type: 3}
+    fx: []
+    effect: poisonSlash
+    fxScale: 0.7
+    fxSpin: 0
+    color: {r: 0.6, g: 1.0, b: 0.5, a: 1}
+    fps: 12
+    cooldown: 5
+    range: 4.5
+    windup: 0.6
+    damage: 18
+    count: 1
+    spread: 30
+    radius: 0.55
+    speed: 7
+    element: 4
+    status: 2
+    control: 1
+    power: 2.2
+    extra: poisonBurst
+    shake: 0.2
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 3
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+  - name: Tagong Ugat
+    kind: 9
+    frames:
+    - {fileID: 527949281037249720, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    - {fileID: 742939810064377390, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    - {fileID: 1067599100687782770, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    - {fileID: 269446652619396437, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    - {fileID: 1035043945492500112, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    - {fileID: 997887538888937945, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    - {fileID: 56912285696133676, guid: aedad7ec0df304840a5e1c6cbdfd716b, type: 3}
+    fx: []
+    effect: rockSpikes
+    fxScale: 1.3
+    fxSpin: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    fps: 12
+    cooldown: 10
+    range: 9
+    windup: 0.8
+    damage: 20
+    count: 1
+    spread: 30
+    radius: 1.4
+    speed: 7
+    element: 7
+    status: 1
+    control: 3
+    power: 0.9
+    extra: earthBurst,dust2,poisonBurst
+    shake: 0.35
+    flash: {r: 0.4, g: 0.8, b: 0.3, a: 0.25}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+  - name: Sumpa ng Duwende
+    kind: 10
+    frames:
+    - {fileID: 179805286711845995, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 61426985900712321, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 212248116223025085, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 933449059918371371, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 85783626858817259, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 122658380893970752, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    - {fileID: 1033268736199289741, guid: 9f1cb8238f5bd4de9af4d0df7b2a00d6, type: 3}
+    fx:
+    - {fileID: 887650251553584053, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 180343860040152971, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 153353775511927681, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 435099118179753357, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 1037773514800487749, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 642835008467827569, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 979564280306292392, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 945258203823363014, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    - {fileID: 668238514162870665, guid: 83ea2bb26cf54b6fa65b560f76bd4ada, type: 3}
+    effect: 
+    fxScale: 1.6
+    fxSpin: 0
+    color: {r: 0.6, g: 1.0, b: 0.4, a: 1}
+    fps: 12
+    cooldown: 22
+    range: 99
+    windup: 1.8
+    damage: 24
+    count: 3
+    spread: 30
+    radius: 1.8
+    speed: 7
+    element: 4
+    status: 999
+    control: 0
+    power: 2
+    extra: poisonBurst2,poisonBurst,spiritRise
+    shake: 0.6
+    flash: {r: 0.4, g: 0.9, b: 0.3, a: 0.4}
+    repeat: 0
+    trail: 0
+    ultimate: 1
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 3
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: "The curse never ends by itself - step on a glowing herb. A babaylan is immune."
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}
 --- !u!114 &500000099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1226,6 +1452,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   extraWeak:
-  - 7
+  - 4
   extraResist:
-  - 6
+  - 8

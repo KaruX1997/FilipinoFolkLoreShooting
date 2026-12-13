@@ -76,7 +76,9 @@ public class GearPowers : MonoBehaviour
         else if (!Has(GearPower.BasbasNgDiwata)) blessed = false;
 
         // Gaan ng Balahibo: cheaper skills.
-        if (energy != null) energy.costMultiplier = Has(GearPower.GaanNgBalahibo) ? 0.8f : 1f;
+        if (energy != null)
+            energy.costMultiplier = (Has(GearPower.GaanNgBalahibo) ? 0.8f : 1f)
+                                  * (gear != null ? (1f - gear.Gems.skillCostCut) * GearForge.SkillCost(gear.heroNumber) : 1f);
 
         // Bakas ng Apoy: a trail of fire.
         if (Has(GearPower.BakasNgApoy))
@@ -185,6 +187,8 @@ public class GearPowers : MonoBehaviour
     public float Modify(EnemyHealth target, float amount)
     {
         if (target == null) return amount;
+        // Light Hiyas: more damage to Elites and Bosses.
+        if (gear != null && gear.Gems.bossDamagePct > 0f && (target.IsBoss || target.isElite)) amount *= 1f + gear.Gems.bossDamagePct / 100f;
         if (Has(GearPower.PusongAswang) && health != null && health.currentHealth < health.maxHealth * 0.5f) amount *= 1.25f;
         if (!Has(GearPower.NgipinNgSawa)) return amount;
         EnemyStatus status = target.GetComponent<EnemyStatus>();
@@ -192,11 +196,12 @@ public class GearPowers : MonoBehaviour
     }
 
     // After one of your attacks hit an enemy.
-    public void OnHit(EnemyHealth target, bool crit)
+    public void OnHit(EnemyHealth target, bool crit, float amount = 0f)
     {
         if (target == null) return;
         Vector3 spot = target.transform.position;
         SkillEffects fx = WeaponSkill.Effects;
+        GemHit(target, amount);
 
         if (Has(GearPower.Kislap) && ++hitCount % 6 == 0)
         {
@@ -245,6 +250,36 @@ public class GearPowers : MonoBehaviour
                 setCooldown = 0.4f;
                 ElementFX.Burst(gear.SetElement, spot, 15f * Power, 1.6f, this);
             }
+        }
+    }
+
+    // Hiyas gems (Player/GearForge): infusion (part of the hit again in the gem's element) + each gem's on-hit buff.
+    private float gemHealCooldown;
+    private void GemHit(EnemyHealth target, float amount)
+    {
+        if (gear == null || target.currentHealth <= 0) return;
+        GearForge.Totals g = gear.Gems;
+        if (amount > 0f)
+            foreach (System.Collections.Generic.KeyValuePair<Element, float> p in g.infusion)
+            {
+                int extra = Mathf.RoundToInt(amount * p.Value);
+                if (extra >= 1 && target.currentHealth > 0) target.TakeDamage(extra, false, p.Key);
+            }
+        if (target.currentHealth <= 0) return;
+        EnemyStatus status = null;
+        if (g.burnChance > 0f && Random.value < g.burnChance) (status = EnemyStatus.On(target.gameObject)).Burn(Tick, 2.5f);
+        if (g.chillChance > 0f && Random.value < g.chillChance) (status ?? (status = EnemyStatus.On(target.gameObject))).Chill(2f, 0.6f);
+        if (g.poisonChance > 0f && Random.value < g.poisonChance) (status ?? (status = EnemyStatus.On(target.gameObject))).Poison(Tick, 3f, 0.85f);
+        if (g.curseChance > 0f && Random.value < g.curseChance) (status ?? (status = EnemyStatus.On(target.gameObject))).Curse(3f);
+        if (g.lifestealChance > 0f && gemHealCooldown <= Time.time && Random.value < g.lifestealChance && health != null && health.currentHealth < health.maxHealth)
+        {
+            gemHealCooldown = Time.time + 0.15f;
+            health.Heal(1);
+        }
+        if (g.executePct > 0f && !target.IsBoss && target.currentHealth > 0 && target.currentHealth < target.maxHealth * g.executePct)
+        {
+            EffectPlayer.Play(WeaponSkill.Effects?.spiritRise, target.transform.position, 0f, 1f, 18f, color: GearItem.ElementColor(Element.Death));
+            target.TakeDamage(target.currentHealth, true, Element.Death);
         }
     }
 

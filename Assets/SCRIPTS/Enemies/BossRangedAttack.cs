@@ -26,6 +26,8 @@ public class BossRangedAttack : MonoBehaviour
         chase = GetComponent<EnemyChase>();
         walkAnimator = GetComponent<EnemyWalkAnimator>();
         fireTimer = fireInterval;
+        // Old placeholder bolt: bosses with real skills (Enemies/MonsterSkills) don't use it any more.
+        if (GetComponent<MonsterSkills>() != null) enabled = false;
     }
 
     void Update()

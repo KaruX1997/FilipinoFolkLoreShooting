@@ -15,36 +15,39 @@ public static class ElementChart
     public const float HazardWardFactor = 0.5f;   // hazard damage when your armour matches it
 
     // Index 0 = stage 1. Two weak, two resist per stage.
+    // BALANCED (2026-12-13): every element is WEAK in exactly 2 stages and RESISTED in exactly 2 stages;
+    // every boss twist (EnemyElement) uses each element once as a weakness and once as a resistance,
+    // and never repeats its own stage's lists. So every element is the "pro" pick in 3 places.
     private static readonly Element[][] Weak =
     {
         new[] { Element.Fire, Element.Wind },          //  1 Forest Edge: plants burn and get cut
-        new[] { Element.Dark, Element.Death },         //  2 Enchanted Forest: light spirits
-        new[] { Element.Ice, Element.Water },          //  3 Old Ruins: cold-blooded lizards, crumbling stone
-        new[] { Element.Light, Element.Poison },       //  4 Cave Ruins: cave dwellers hate light
-        new[] { Element.Water, Element.Ice },          //  5 Volcano Slopes
-        new[] { Element.Ice, Element.Earth },          //  6 Lava Core: bring the dragon down
-        new[] { Element.Light, Element.Spirit },       //  7 Graveyard: ghosts
-        new[] { Element.Earth, Element.Fire },         //  8 Catacombs: smash and burn the bones
-        new[] { Element.Fire, Element.Lightning },     //  9 Snow Field
-        new[] { Element.Lightning, Element.Blood },    // 10 Frozen Cave
-        new[] { Element.Spirit, Element.Wind },        // 11 Curse Land: a cleansing wind
-        new[] { Element.Light, Element.Water },        // 12 Dracula's Castle: sunlight, holy water
+        new[] { Element.Poison, Element.Dark },        //  2 Enchanted Forest: goblins sicken, the fae wood fears the dark
+        new[] { Element.Ice, Element.Blood },          //  3 Old Ruins: cold-blooded lizards, beasts that bleed
+        new[] { Element.Poison, Element.Lightning },   //  4 Cave Ruins: orcs sicken, wet tunnels carry lightning
+        new[] { Element.Water, Element.Ice },          //  5 Volcano Slopes: put the fire out
+        new[] { Element.Earth, Element.Dark },         //  6 Lava Core: bury the flame, darkness smothers it
+        new[] { Element.Light, Element.Spirit },       //  7 Graveyard: lay the ghosts to rest
+        new[] { Element.Earth, Element.Spirit },       //  8 Catacombs: smash the bones, free the trapped souls
+        new[] { Element.Fire, Element.Death },         //  9 Snow Field: melt them; the cold already half-killed them
+        new[] { Element.Lightning, Element.Blood },    // 10 Frozen Cave: ice conducts, whelps bleed
+        new[] { Element.Light, Element.Water },        // 11 Dracula's Castle: sunlight, holy water
+        new[] { Element.Wind, Element.Death },         // 12 Curse Land: a cleansing wind, death to the curse
     };
 
     private static readonly Element[][] Resist =
     {
-        new[] { Element.Poison, Element.Water },       //  1 plants drink water, shrug off poison
-        new[] { Element.Light, Element.Spirit },       //  2
+        new[] { Element.Water, Element.Earth },        //  1 plants drink water, roots hold the earth
+        new[] { Element.Light, Element.Spirit },       //  2 fae magic
         new[] { Element.Earth, Element.Poison },       //  3 stone, snakes
-        new[] { Element.Dark, Element.Earth },         //  4
+        new[] { Element.Dark, Element.Wind },          //  4 cave dwellers, still air
         new[] { Element.Fire, Element.Wind },          //  5 wind only fans the flames
-        new[] { Element.Fire, Element.Lightning },     //  6
-        new[] { Element.Poison, Element.Death },       //  7 already dead
-        new[] { Element.Blood, Element.Death },        //  8 skeletons have no blood
+        new[] { Element.Fire, Element.Poison },        //  6 dragon blood laughs at venom
+        new[] { Element.Death, Element.Blood },        //  7 already dead, no blood
+        new[] { Element.Death, Element.Dark },         //  8 the dead in the dark
         new[] { Element.Ice, Element.Water },          //  9
-        new[] { Element.Ice, Element.Wind },           // 10
-        new[] { Element.Dark, Element.Death },         // 11
-        new[] { Element.Blood, Element.Dark },         // 12 vampires drink blood
+        new[] { Element.Ice, Element.Light },          // 10 the crystals reflect light
+        new[] { Element.Blood, Element.Lightning },    // 11 vampires drink blood, lightning rods on every tower
+        new[] { Element.Spirit, Element.Lightning },   // 12 the demon eats souls, storms rage
     };
 
     // Set by RoomManager whenever a stage starts (1-based).

@@ -214,6 +214,7 @@ public static class ElementFX
     public static void Burst(Element element, Vector3 point, float damage, float radius, MonoBehaviour host)
     {
         BurstVisual(element, point, radius, host);
+        FieldReactions.Area(element, point, radius);
 
         if (element == Element.Water && host != null)
         {

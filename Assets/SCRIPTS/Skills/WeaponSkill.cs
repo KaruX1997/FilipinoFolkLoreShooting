@@ -53,9 +53,10 @@ public class SkillEffects
 // Added to the Player at run start by RoomManager.
 public class WeaponSkill : MonoBehaviour
 {
-    public const float SwordCost = 30f, BowCost = 35f;
-    public const float LightningBowCost = 45f;   // the strongest area damage: costs more
-    public const float Cooldown = 1.2f;
+    public const float SwordCost = 10f, BowCost = 10f;   // cheap to spam (2026-12-13), damage x SkillDamage
+    public const float LightningBowCost = 15f;
+    public const float SkillDamage = 0.7f;   // the strongest area damage: costs more
+    public const float Cooldown = 1.5f;
     private const int SwordDamage = 30, ArrowDamage = 15;   // before STR/INT/gear
 
     public SkillEffects effects;
@@ -105,8 +106,11 @@ public class WeaponSkill : MonoBehaviour
 
         if (effects != null) Effects = effects;
         WeaponSpecial special = Special;
-        if (special == WeaponSpecial.None || !Input.GetKeyDown(KeyCode.Q) || cooldownLeft > 0f) return;
-        if (energy == null || !energy.TrySpend(Cost)) return;
+        // Bagani: Q is tap-or-hold (hold = dodge dash), so his sword skill fires on a short tap.
+        bool pressed = melee != null && melee.enabled ? melee.ConsumeQTap() : Input.GetKeyDown(KeyCode.Q);
+        if (special == WeaponSpecial.None || !pressed || cooldownLeft > 0f) return;
+        if (energy == null) return;
+        if (!energy.TrySpend(Cost)) { HeroHUD.SkillBlocked(KeyCode.Q, HeroHUD.Need(Cost * energy.costMultiplier)); return; }
 
         cooldownLeft = Cooldown;
         HeroHUD.SkillUsed(KeyCode.Q, SpecialName(special));
@@ -140,6 +144,7 @@ public class WeaponSkill : MonoBehaviour
             EffectPlayer.Play(SlashFrames(special), center, angle, ultimate ? 1.7f : 1.1f, 30f, flipY: i == 1,
                               color: IsNewElement(special) ? SlashTint(special) : (Color?)null);
             if (IsNewElement(special)) ElementFX.BurstVisual(SpecialElement(special), center, radius * 0.7f, this);
+            FieldReactions.Area(SpecialElement(special), center, radius);
 
             float damage = SwordDamage * Power() * (ultimate ? 1f : wind ? 0.7f : special == WeaponSpecial.WaterSlash ? 1.1f : 1f);
             foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, radius))
@@ -206,6 +211,7 @@ public class WeaponSkill : MonoBehaviour
     public void ArrowHit(WeaponSpecial special, Vector3 point, Collider2D enemy)
     {
         float damage = ArrowDamage * Power() * 1.4f;
+        FieldReactions.Area(SpecialElement(special), point, 1.6f);
 
         if (special == WeaponSpecial.LightningArrow)
         {
@@ -395,10 +401,13 @@ public class WeaponSkill : MonoBehaviour
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
         if (health == null || health.currentHealth <= 0) return false;
         bool crit = UnityEngine.Random.value < PlayerStats.CritChanceOf(this);
+        PlayerGear worn = GetComponent<PlayerGear>();
+        amount *= SkillDamage;
+        if (worn != null) amount *= GearForge.SkillBoost(worn.heroNumber);   // weapon slot +5 / +10
         GearPowers powers = GearPowers.Of(this);
         if (powers != null) amount = powers.Modify(health, amount);
         health.TakeDamage(Mathf.RoundToInt(amount * (crit ? PlayerStats.CritDamage : 1f)), crit, ElementChart.AttackElement(this));
-        if (powers != null) powers.OnHit(health, crit);
+        if (powers != null) powers.OnHit(health, crit, amount);
         return health != null && health.currentHealth > 0;
     }
 

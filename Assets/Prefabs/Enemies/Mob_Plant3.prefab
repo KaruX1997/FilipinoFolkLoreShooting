@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 500000098}
   - component: {fileID: 8173538152702532893}
   - component: {fileID: 7805359210103341082}
   - component: {fileID: -3088278899935681607}
@@ -1062,8 +1063,93 @@ MonoBehaviour:
   - {fileID: 201548234412300584, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
   - {fileID: 434236801139940195, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
   - {fileID: 429561178040992519, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+  hurtFrames:
+  - {fileID: 536493303894869549, guid: ae197c51069ca422dbb9463b2670101c, type: 3}
+  - {fileID: 745086676483341446, guid: ae197c51069ca422dbb9463b2670101c, type: 3}
+  - {fileID: 980770310022840932, guid: ae197c51069ca422dbb9463b2670101c, type: 3}
+  - {fileID: 586259387964722760, guid: ae197c51069ca422dbb9463b2670101c, type: 3}
+  - {fileID: 291004304206373354, guid: ae197c51069ca422dbb9463b2670101c, type: 3}
+  deathFrames:
+  - {fileID: 120385607254492925, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 330571704713921541, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 608225936310339957, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 106528080528434497, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 873359575662286159, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 816686155072588109, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 525626956652520734, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 11441096272951845, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 59111464268874206, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
+  - {fileID: 802476826672360556, guid: 043c7c57fb6604b2ea14ea0d97a27c6c, type: 3}
   framesPerSecond: 9
   attackDuration: 0.4
   visualScale: 2.0
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466046655860850945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Dura ng Lason
+    kind: 0
+    frames:
+    - {fileID: 516235470516373685, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    - {fileID: 929180454999772740, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    - {fileID: 787694664112866669, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    - {fileID: 654688097340900243, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    - {fileID: 201548234412300584, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    - {fileID: 434236801139940195, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    - {fileID: 429561178040992519, guid: d59c6c42165ec4fd9996fb0a1833c05f, type: 3}
+    fx: []
+    effect: poisonBurst2
+    fxScale: 0.35
+    fxSpin: 0
+    color: {r: 0.75, g: 1.0, b: 0.35, a: 1}
+    fps: 12
+    cooldown: 8
+    range: 6
+    windup: 0.6
+    damage: 6
+    count: 3
+    spread: 30
+    radius: 1.5
+    speed: 5
+    element: 4
+    status: 3
+    control: 0
+    power: 2
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 3
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}

@@ -28,12 +28,12 @@ public class DropSettings
     public float energyPerDrop = 12f;
 
     // Chance a kill drops energy instead of gold. Higher when you're nearly out of energy.
-    [Range(0f, 1f)] public float energyChance = 0.35f;
-    [Range(0f, 1f)] public float lowEnergyChance = 0.6f;
+    [Range(0f, 1f)] public float energyChance = 0.5f;
+    [Range(0f, 1f)] public float lowEnergyChance = 0.75f;
     [Range(0f, 1f)] public float lowEnergyBelow = 0.3f;
 
     // A boss drops energy each time it loses this part of its HP.
-    [Range(0.05f, 1f)] public float bossEnergyEvery = 0.34f;
+    [Range(0.05f, 1f)] public float bossEnergyEvery = 0.25f;
 
     [Header("Shop potions (sizes, amounts and prices: Items/PotionTiers.cs)")]
     [Tooltip("Mini, Greater, Large, Full")] public Sprite[] healthPotionTiers;
@@ -83,6 +83,14 @@ public class DungeonConfig
     public GameObject[] extraEnemyPrefabs;
     [Tooltip("This stage's own Elite (mini-boss). Empty = a big tinted copy of the normal enemy.")]
     public GameObject elitePrefab;
+    [Tooltip("Monsters that stand with the boss in its room (e.g. stage 1's boss as small helpers). Empty = the normal mix.")]
+    public GameObject[] bossHelperPrefabs;
+    [Tooltip("Monsters that stand with the Elite in its room. Empty = the normal mix.")]
+    public GameObject[] eliteHelperPrefabs;
+    [Tooltip("Spawned ON TOP of the normal monsters (random safe spots): every normal fight room / the Elite room / the Boss room.")]
+    public GameObject[] extraFightMonsters;
+    public GameObject[] extraEliteMonsters;
+    public GameObject[] extraBossMonsters;
 
     [Header("Map size (bigger = more walking and exploring)")]
     [Tooltip("Fight rooms are this many times bigger (1.8 = 80% wider and taller). Boss rooms grow half as much.")]
@@ -106,6 +114,9 @@ public class DungeonConfig
     public int maxSameDecoration = 0;
 
     [Header("River (fight rooms)")]
+    [Header("Hand-made rooms (Room/RoomBlueprints): which prefab for each piece. Empty = random rooms.")]
+    public RoomKit kit;
+
     [Range(0f, 1f)] public float riverChance = 0f;   // chance a fight room has a river + bridge
     public Sprite bridgeSprite;                      // Bridge_Wood / Rope / StoneBlue / StoneOrange / White
     public Color waterTint = Color.white;            // tint the water (murky, glowing, lava...)
@@ -128,6 +139,11 @@ public class DungeonConfig
     public float lanternRadius = 0f;
     public Color lanternColor = new Color(1f, 0.85f, 0.6f, 1f);
     public float lanternIntensity = 0.8f;
+
+    // Drifting fog banks over the fight rooms (Room/DriftingFog): the creepy mood without darkness.
+    // 0 = none. The colour's alpha is how thick each bank is (keep it low so monsters stay visible).
+    public int fogBanks = 0;
+    public Color fogColor = new Color(0.8f, 0.85f, 0.9f, 0.22f);
 
     public Color cameraBackground = new Color(0.19f, 0.3f, 0.47f, 1f);
 }
@@ -215,10 +231,23 @@ public class RoomManager : MonoBehaviour
 
     private Rect? currentRiver;       // room-local, so props and hazards keep out of the water
     [Tooltip("Stage 1's start room has a shopkeeper, so you can buy potions before room 1.")]
-    public bool startRoomShop = true;
+    public bool startRoomShop = false;   // camps have no shop any more: the shop is only in the SHRINE (user, 2026-12-13)
     [Tooltip("A gate in every start room: pick any stage (and its Fight / Elite / Boss room) to visit.")]
     public bool showStageGate = true;
     public Sprite stageGateSprite;
+    [Tooltip("The SHRINE side room drawn as one picture (Room/HubLayout). Empty = the old shrine + shopkeeper room.")]
+    public Sprite hubRoomSprite;
+    [Tooltip("The 9 camp pictures in CampLayout.All order (Forest Hut ... Dragon's Castle). Empty = old tiled camp.")]
+    public Sprite[] campSprites;
+    [Tooltip("One environment picture per stage (stage 1 first) for the magic book's MAPA page.")]
+    public Sprite[] stageMapSprites;
+    public Sprite storageChestSprite;
+    [Tooltip("Crystal currency icon (mineral sprite).")]
+    public Sprite crystalSprite;
+    [Tooltip("Hiyas gem icons, same order as GearForge.GemElements (Fire, Ice, Lightning, Poison, Water, Wind, Earth, Light, Dark, Death, Blood, Spirit).")]
+    public Sprite[] gemSprites;
+    [Tooltip("Castle-pack pieces: stairs out of fight rooms, treasure room dais/chest/crystals/braziers (Room/StageTheme).")]
+    public StageArt stageArt;
     public float stageGateScale = 1f;
     public int startRoomDecorationCount = 3;
     public GameObject[] shopRoomDecorations;
@@ -260,7 +289,7 @@ public class RoomManager : MonoBehaviour
 
     [Header("Treasure room (rare, full of traps)")]
     public HazardSettings hazards = new HazardSettings();
-    public Vector2 treasureRoomSize = new Vector2(26f, 9f);
+    public Vector2 treasureRoomSize = new Vector2(16f, 18f);
     // Treasure rewards apply their buff this many times (better than a boss box).
     public int treasureBuffAmount = 2;
 
@@ -296,9 +325,17 @@ public class RoomManager : MonoBehaviour
     public int CurrentDungeonNumber { get; private set; } = 1;
     public int CurrentDepth => currentDepth;
     public RoomType CurrentRoomType { get; private set; } = RoomType.Start;
-    public int RoomsBeforeBoss => CurrentStage != null ? CurrentStage.roomsBeforeBoss : 0;
+    public int RoomsBeforeBoss => CurrentStage != null ? FightsThisStage : 0;
+
+    // Hand-made rooms: a stage with blueprints (and a wired kit) plays them in order.
+    private bool UsesBlueprints =>
+        CurrentStage != null && CurrentStage.kit != null && CurrentStage.kit.rocks != null && CurrentStage.kit.rocks.Length > 0
+        && RoomBlueprints.Has(CurrentDungeonNumber);
+    private int FightsThisStage => UsesBlueprints ? RoomBlueprints.Fights(CurrentDungeonNumber).Count : CurrentStage.roomsBeforeBoss;
+    private RoomBlueprint currentBlueprint;   // the room we're in, if it is hand-made
+    private RoomBlueprint pendingBlueprint;   // the next room MoveToNewRoom builds
     public string CurrentStageName => CurrentStage != null ? CurrentStage.dungeonName : "";
-    public string PathHistoryText => pathHistory.Count == 0 ? "(start)" : string.Join(" > ", pathHistory);
+    public string PathHistoryText => pathHistory.Count == 0 ? "(camp)" : string.Join(" > ", pathHistory);
 
     private DungeonConfig CurrentStage =>
         dungeons != null && dungeons.Length > 0 ? dungeons[Mathf.Clamp(CurrentDungeonNumber - 1, 0, dungeons.Length - 1)] : null;
@@ -317,10 +354,13 @@ public class RoomManager : MonoBehaviour
     private PotionBar.Slot spiritSlot;
     private PotionBar.Slot speedSlot;
     private PotionBar.Slot lunasSlot;
-    private int statPotionsBought;   // each one makes the next stat potion dearer
 
     // No enemies left: the bag (I) can be opened.
     public bool IsRoomSafe => roomAlreadyCleared;
+
+    // Gear can only be swapped in the stage's camp (Start room) and in the Shrine hub - never in a fight room,
+    // not even after it's cleared (user's rule, 2026-12-13).
+    public bool CanSwapGear => CurrentRoomType == RoomType.Start || CurrentRoomType == RoomType.Shop;
     private int roomSlot;
 
     // Everything belonging to the room the player is in (walls, floor, props, loot boxes,
@@ -341,6 +381,8 @@ public class RoomManager : MonoBehaviour
 
     void Start()
     {
+        CrystalBank.Mineral = crystalSprite;
+        GearForge.SetGemSprites(gemSprites);
         templateWallTop = wallTop;
         templateWallBottom = wallBottom;
         templateWallLeft = wallLeft;
@@ -362,10 +404,49 @@ public class RoomManager : MonoBehaviour
     // Called by CharacterSelectManager once the player has picked a character.
     public void BeginRun()
     {
+        runStartTime = Time.time;
+        CrystalBank.RefundPermaStats();
         CurrentDungeonNumber = 1;
         roomSlot = 0;
         SetupPotionBar();
+
+        // Retry after dying: back to that stage's camp with what you had there (Room/StageRetry).
+        if (StageRetry.Pending && StageRetry.HasSnapshot && dungeons != null && dungeons.Length > 0)
+        {
+            StageRetry.Pending = false;
+            CurrentDungeonNumber = Mathf.Clamp(StageRetry.Stage, 1, dungeons.Length);
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            StageRetry.RestoreItems(player, PotionSlots);
+            StartCoroutine(RestoreBodySoon(player));
+        }
+        else { StageRetry.Clear(); GearForge.ResetRun(); AnitoRoster.ResetRun(); BossBlessing.RememberBase(GameObject.FindGameObjectWithTag("Player"), true); }   // a NEW run: no crystals, slot levels or gems
+
+        // RETRY BOSS (YOU DIED screen): straight into this stage's boss room with the camp's gear.
+        if (StageRetry.ToBoss)
+        {
+            StageRetry.ToBoss = false;
+            JumpToStage(CurrentDungeonNumber, RoomType.Boss);
+            return;
+        }
         WithLoadingScreen(() => StartStage(true), true);
+    }
+
+    private PotionBar.Slot[] PotionSlots => new[] { hpSlot, spiritSlot, speedSlot, lunasSlot };
+
+    // Two frames later, after PlayerStats.Start has added its permanent INT energy.
+    private System.Collections.IEnumerator RestoreBodySoon(GameObject player)
+    {
+        yield return null;
+        yield return null;
+        StageRetry.RestoreBody(player);
+    }
+
+    // What StageRetry brings back if you die in this stage.
+    private void CaptureRetry()
+    {
+        CharacterSelectManager select = FindAnyObjectByType<CharacterSelectManager>();
+        StageRetry.Capture(select != null ? select.HeroNumber : 1, CurrentDungeonNumber,
+            GameObject.FindGameObjectWithTag("Player"), PotionSlots);
     }
 
     // ---------------------------------------------------------------- stage flow
@@ -377,7 +458,12 @@ public class RoomManager : MonoBehaviour
         shopOfferedThisStage = false;
         treasureUsedThisStage = false;
         secretFoundThisStage = false;
-        pathRules.PlanStage(stage.roomsBeforeBoss);
+        if (UsesBlueprints)
+        {
+            List<RoomBlueprint> rooms = RoomBlueprints.Fights(CurrentDungeonNumber);
+            pathRules.PlanStage(FightsThisStage, depth => depth >= 1 && depth <= rooms.Count && rooms[depth - 1].HasFight);
+        }
+        else pathRules.PlanStage(FightsThisStage);
         pathHistory.Clear();
         CurrentRoomType = RoomType.Start;
         ApplyStageLighting(stage);
@@ -389,6 +475,21 @@ public class RoomManager : MonoBehaviour
         DungeonConfig stage = CurrentStage;
         ResetStageState(stage);
 
+        // The camp as one of the user's pictures (Room/CampLayout).
+        int campIndex = CampLayout.IndexForStage(CurrentDungeonNumber);
+        Sprite campSprite = campSprites != null && campIndex < campSprites.Length ? campSprites[campIndex] : null;
+        if (campSprite != null)
+        {
+            CampLayout camp = CampLayout.All[campIndex];
+            Vector3 campOffset = MoveToNewRoom(camp.RoomSize);
+            BuildCampPicture(camp, campSprite, campOffset, stage);
+            enemiesRemaining = 0;
+            roomAlreadyCleared = true;
+            OfferPortals();
+            CaptureRetry();
+            return;
+        }
+
         Vector3 offset = MoveToNewRoom(baseRoomSize);
 
         // The first room of the run: the player starts in the middle, not at the edge.
@@ -398,7 +499,7 @@ public class RoomManager : MonoBehaviour
 
         // Stage 1 only: a shopkeeper in the start camp, so you can browse/buy before room 1.
         Rect keepClear = new Rect(0f, 0f, 0f, 0f);
-        if (CurrentDungeonNumber == 1 && startRoomShop)
+        if (startRoomShop)   // every stage's camp (user, 2026-12-13: buy potions + permanent stats before a stage)
         {
             Vector3 keeperSpot = offset + new Vector3(-2.5f, 1.6f, 0f);
             SpawnShopkeeper(keeperSpot, null);
@@ -433,6 +534,88 @@ public class RoomManager : MonoBehaviour
         enemiesRemaining = 0;
         roomAlreadyCleared = true;
         OfferPortals();
+        CaptureRetry();
+    }
+
+    // The camp picture: walls + furniture are solid, the middle piece (crystal / flame / throne / table)
+    // is the Stage Gate, the battle portals open in front of it, and a storage chest swaps gear.
+    private void BuildCampPicture(CampLayout camp, Sprite sprite, Vector3 offset, DungeonConfig stage)
+    {
+        foreach (Transform t in new[] { wallTop, wallBottom, wallLeft, wallRight, ground != null ? ground.transform : null })
+            if (t != null) foreach (SpriteRenderer sr in t.GetComponentsInChildren<SpriteRenderer>()) sr.enabled = false;
+
+        GameObject picture = new GameObject("Camp_" + camp.name);
+        picture.transform.position = offset;
+        SpriteRenderer art = picture.AddComponent<SpriteRenderer>();
+        art.sprite = sprite;
+        art.sortingOrder = -10;
+        if (glowMaterial != null) art.sharedMaterial = glowMaterial;
+        currentRoomObjects.Add(picture);
+
+        Rect? gateBlock = null;
+        foreach (Vector4 block in camp.blocks)
+        {
+            Rect r = camp.WorldRect(block, offset);
+            GameObject wall = new GameObject("CampBlock");
+            wall.transform.position = r.center;
+            wall.AddComponent<BoxCollider2D>().size = r.size;
+            currentRoomObjects.Add(wall);
+            RoomArea.AddObstacle(r);
+            // The gate sits inside its own block: its trigger reaches past the block's edge.
+            if (block.x <= camp.gate.x && camp.gate.x <= block.z && block.y <= camp.gate.y && camp.gate.y <= block.w)
+                gateBlock = r;
+        }
+
+        Vector3 gatePos = camp.World(camp.gate, offset);
+        // Walk up to any side of the gate's block (a box trigger 0.4u bigger all round).
+        GameObject gate = new GameObject("Camp_StageGate");
+        Rect zone = gateBlock ?? new Rect(gatePos.x - 0.5f, gatePos.y - 0.5f, 1f, 1f);
+        gate.transform.position = zone.center;
+        BoxCollider2D gateTrigger = gate.AddComponent<BoxCollider2D>();
+        gateTrigger.isTrigger = true;
+        gateTrigger.size = zone.size + new Vector2(0.8f, 0.8f);
+        currentRoomObjects.Add(gate);
+        gate.AddComponent<ShopCounter>().onPlayerArrived = player =>
+            StageGateScreen.Open(this, roomIntro != null ? roomIntro.ribbonSprite : null, roomIntro != null ? roomIntro.paperSprite : null);
+        CreateWorldLabel(new Vector3(zone.center.x, zone.yMax + 0.5f, 0f), "STAGE GATE", new Color(0.75f, 0.85f, 1f, 1f));
+
+        // Storage chest (gear swap: CanSwapGear is true in the camp).
+        Vector3 chestPos = camp.World(camp.storage, offset);
+        GameObject chest = CampStation("Storage", chestPos, 0.8f);
+        if (storageChestSprite != null)
+        {
+            SpriteRenderer chestArt = chest.AddComponent<SpriteRenderer>();
+            chestArt.sprite = storageChestSprite;
+            chestArt.sortingOrder = 1;
+            if (glowMaterial != null) chestArt.sharedMaterial = glowMaterial;
+        }
+        chest.AddComponent<ShopCounter>().onPlayerArrived = player =>
+        {
+            PlayerGear gear = player.GetComponent<PlayerGear>();
+            if (gear != null) GearScreen.Open(gear);
+        };
+        CreateWorldLabel(chestPos + new Vector3(0f, 0.9f, 0f), "STORAGE", new Color(1f, 0.85f, 0.45f, 1f));
+
+        // The picture has its own light.
+        if (globalLight != null) { globalLight.color = Color.white; globalLight.intensity = 1f; }
+        hubLit = true;
+
+        SpawnAmbient(stage, offset, camp.RoomSize, 0.5f);
+
+        TeleportPlayer(camp.World(camp.entry, offset));
+        hubPortalSpots = new List<Vector3>();
+        foreach (Vector2 p in camp.portals) hubPortalSpots.Add(camp.World(p, offset));
+    }
+
+    private GameObject CampStation(string name, Vector3 position, float radius)
+    {
+        GameObject station = new GameObject("Camp_" + name);
+        station.transform.position = position;
+        CircleCollider2D trigger = station.AddComponent<CircleCollider2D>();
+        trigger.isTrigger = true;
+        trigger.radius = radius;
+        currentRoomObjects.Add(station);
+        return station;
     }
 
     // ---------------------------------------------------------------- life in the rooms
@@ -472,6 +655,11 @@ public class RoomManager : MonoBehaviour
         Rect area = new Rect(offset.x - roomSize.x / 2f, offset.y - roomSize.y / 2f, roomSize.x, roomSize.y);
         AmbientLife life = AmbientLife.Create(stage.ambient, count, area, stage.ambientColor, ambientSprite, leafSprite, glowMaterial);
         if (life != null) currentRoomObjects.Add(life.gameObject);
+        if (stage.fogBanks > 0)
+        {
+            DriftingFog fog = DriftingFog.Create(area, Mathf.Max(1, Mathf.RoundToInt(stage.fogBanks * amount)), stage.fogColor);
+            currentRoomObjects.Add(fog.gameObject);
+        }
     }
 
     // Villagers strolling (and working) in the start camp, in its lower half.
@@ -525,16 +713,21 @@ public class RoomManager : MonoBehaviour
             DungeonConfig stage = CurrentStage;
             ResetStageState(stage);
             pathHistory.Add(room);
+            CaptureRetry();   // dying after a Stage Gate jump retries THIS stage's camp
 
             switch (room)
             {
                 case RoomType.Boss:
-                    currentDepth = stage.roomsBeforeBoss + 1;
+                    currentDepth = FightsThisStage + 1;
                     BuildBossRoom(stage);
                     break;
                 case RoomType.Elite:
                     currentDepth = 2;
                     BuildFightRoom(true);
+                    break;
+                case RoomType.Shop:   // the Shrine hub (Stage Gate SHRINE button)
+                    currentDepth = 1;
+                    BuildShopRoom();
                     break;
                 default:
                     currentDepth = 1;
@@ -550,17 +743,27 @@ public class RoomManager : MonoBehaviour
         if (roomIntro == null)
         {
             buildRoom();
+            DressWalls();
             return;
         }
 
         roomIntro.Play(() =>
         {
             buildRoom();
+            DressWalls();
             return DescribeRoom();
         }, startCovered);
     }
 
     // What the loading screen says about the room that was just built.
+    // Semi-high, stage-styled walls over the plain wall colliders (camps / shrine keep their pictures).
+    private void DressWalls()
+    {
+        try { WallDressing.Dress(wallPieces, currentRoomOffset, currentRoomSize, CurrentDungeonNumber, glowMaterial, currentRoomObjects, portalRoomRect); }
+        catch (System.Exception e) { Debug.LogException(e); }
+        wallPieces.Clear();
+    }
+
     private RoomIntro.Info DescribeRoom()
     {
         DungeonConfig stage = CurrentStage;
@@ -575,8 +778,8 @@ public class RoomManager : MonoBehaviour
         switch (type)
         {
             case RoomType.Start:
-                info.title = "STAGE " + CurrentDungeonNumber;
-                info.subtitle = "Get ready, then step into a portal";
+                info.title = "STAGE " + CurrentDungeonNumber + " · CAMP";
+                info.subtitle = "Swap gear, visit the Stage Gate, then step into a portal";
                 break;
             case RoomType.Elite:
                 info.title = "ROOM " + currentDepth;
@@ -584,7 +787,7 @@ public class RoomManager : MonoBehaviour
                 break;
             case RoomType.Shop:
                 info.title = "SHRINE";
-                info.subtitle = "Rest OR shop - you can only pick one!";
+                info.subtitle = "Rest, shop, swap gear and enhance";
                 break;
             case RoomType.Treasure:
                 info.title = "TREASURE ROOM";
@@ -602,13 +805,42 @@ public class RoomManager : MonoBehaviour
 
         // One icon per fight room, then the boss. The hero runs to the current one;
         // side rooms (Shop, Treasure) don't move along the path.
-        info.path = new Sprite[stage.roomsBeforeBoss + 1];
+        info.path = new Sprite[FightsThisStage + 1];
         for (int i = 0; i < info.path.Length; i++) info.path[i] = combatIcon;
         info.path[info.path.Length - 1] = bossIcon;
+
+        if (currentBlueprint != null)
+        {
+            info.subtitle = currentBlueprint.name.ToUpper() + " (" + currentBlueprint.tag + ")\n" + currentBlueprint.hint;
+        }
 
         info.step = Mathf.Min(currentDepth, info.path.Length) - 1;
         info.walk = type != RoomType.Shop && type != RoomType.Treasure;
         if (type == RoomType.Elite) info.path[info.step] = eliteIcon;
+
+        // Card look: painted stage map, theme colour, room chip, the boss's face in boss rooms.
+        int n = CurrentDungeonNumber;
+        info.stage = n;
+        info.theme = StageTheme.Glow(n);
+        info.picture = stageMapSprites != null && n - 1 < stageMapSprites.Length ? stageMapSprites[n - 1] : null;
+        switch (type)
+        {
+            case RoomType.Start: info.kind = "CAMP"; info.kindColor = UIKit.Blue; break;
+            case RoomType.Elite: info.kind = "ELITE"; info.kindColor = new Color(0.85f, 0.45f, 0.12f, 1f); break;
+            case RoomType.Shop: info.kind = "SHRINE"; info.kindColor = new Color(0.2f, 0.6f, 0.55f, 1f); break;
+            case RoomType.Treasure: info.kind = "TREASURE"; info.kindColor = new Color(0.85f, 0.68f, 0.15f, 1f); break;
+            case RoomType.Boss: info.kind = stage.isChapterBoss ? "FINAL BOSS" : "BOSS"; info.kindColor = UIKit.Red; break;
+            default: info.kind = "FIGHT " + Mathf.Max(1, currentDepth) + "/" + FightsThisStage; info.kindColor = UIKit.Stone; break;
+        }
+        if (type == RoomType.Boss)
+        {
+            GameObject boss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
+            info.face = HeroHUD.AnitoFace(boss);
+            SpriteRenderer look = boss != null ? boss.GetComponentInChildren<SpriteRenderer>(true) : null;
+            if (look != null) info.faceColor = look.color;
+            MonsterLore.Entry lore = boss != null ? MonsterLore.Of(boss.name) : null;
+            if (lore != null) info.title = lore.name.ToUpper();
+        }
 
         return info;
     }
@@ -650,6 +882,20 @@ public class RoomManager : MonoBehaviour
         }
     }
 
+    private int AliveInRoom()
+    {
+        int n = 0;
+        Rect inside = RoomArea.Inside;
+        foreach (EnemyHealth e in FindObjectsByType<EnemyHealth>())
+        {
+            if (e == null || e.currentHealth <= 0 || !e.isActiveAndEnabled) continue;
+            Vector2 p = e.transform.position;
+            if (inside.width < 1000f && !inside.Contains(p)) continue;   // another room's leftovers
+            n++;
+        }
+        return n;
+    }
+
     public void EnemyDefeated()
     {
         enemiesRemaining--;
@@ -657,6 +903,16 @@ public class RoomManager : MonoBehaviour
         // Guards against a straggler enemy (still alive when the room's kill count is
         // already hit) re-triggering the clear a second time.
         if (enemiesRemaining > 0 || roomAlreadyCleared) return;
+
+        // Safety: the count says 0 but monsters are still alive in this room (a spawn that wasn't counted) -
+        // don't open the portals mid-fight; wait for them instead.
+        int alive = AliveInRoom();
+        if (alive > 0)
+        {
+            Debug.Log("[RoomManager] kill count hit 0 with " + alive + " monster(s) still alive - waiting for them");
+            enemiesRemaining = alive;
+            return;
+        }
 
         roomAlreadyCleared = true;
 
@@ -666,7 +922,7 @@ public class RoomManager : MonoBehaviour
 
             if (lastStage)
             {
-                if (runCompletePanel != null) runCompletePanel.SetActive(true);
+                ShowChampion();
                 return;
             }
 
@@ -674,13 +930,18 @@ public class RoomManager : MonoBehaviour
             // and the portal to the next stage in the middle of the arena.
             HealPlayer(bossHealPercent);
             RefillEnergy(bigFightEnergyPercent);
-            ShowStageClear();
+            // The hero's growth: pick a blessing card (HP / energy-mana / walk speed), then the STAGE CLEAR banner.
+            BossBlessing.Open(GameObject.FindGameObjectWithTag("Player"), this, ShowStageClear);
 
-            DropGear(currentRoomOffset + new Vector3(-1.5f, -2.5f, 0f), GearFactory.BossOdds);
+            DropGear(currentRoomOffset + new Vector3(-1.5f, -2.5f, 0f), GearFactory.DropKind.NotWeapon, 0.3f);
+            DropGear(currentRoomOffset + new Vector3(-2.6f, -1.6f, 0f), GearFactory.DropKind.Weapon, 0.4f);   // + a weapon
+            DropGem(currentRoomOffset + new Vector3(0f, -3.2f, 0f), 0.5f);
+            DropGem(currentRoomOffset + new Vector3(0.8f, -3.2f, 0f), 0.5f);
             DropGoldPile(currentRoomOffset + new Vector3(1.5f, -2.5f, 0f));
 
             ClearPortals();
-            activePortals.Add(CreatePortal(RoomType.NextStage, currentRoomOffset + new Vector3(0f, 2.5f, 0f)));
+            if (currentBlueprint != null) SpawnPortals(new List<RoomType> { RoomType.NextStage });   // clamped inside
+            else activePortals.Add(CreatePortal(RoomType.NextStage, currentRoomOffset + new Vector3(0f, 2.5f, 0f)));
             return;
         }
 
@@ -688,7 +949,8 @@ public class RoomManager : MonoBehaviour
         if (CurrentRoomType == RoomType.Elite)
         {
             DropEliteGold();
-            DropGear(currentRoomOffset + new Vector3(1.5f, 0f, 0f), GearFactory.EliteOdds);
+            DropGear(currentRoomOffset + new Vector3(1.5f, 0f, 0f), GearFactory.DropKind.Weapon, 0.5f, true);
+            DropGem(currentRoomOffset + new Vector3(2.4f, -0.6f, 0f), 0.5f);
             HealPlayer(bossHealPercent);
             RefillEnergy(bigFightEnergyPercent);
             PlayerHealth hero = FindAnyObjectByType<PlayerHealth>();
@@ -722,7 +984,7 @@ public class RoomManager : MonoBehaviour
     private GameObject CreateItem(string itemName, Sprite sprite, Vector3 position, float scale, float radius)
     {
         GameObject item = new GameObject(itemName);
-        item.transform.position = position;
+        item.transform.position = RoomArea.SafeSpot(position);   // never in lava, a pit, water or on a trap
         item.transform.localScale = Vector3.one * scale;
         currentRoomObjects.Add(item);
 
@@ -758,6 +1020,7 @@ public class RoomManager : MonoBehaviour
         if (player.GetComponent<HeroAura>() == null) player.AddComponent<HeroAura>();
         if (player.GetComponent<GearPowers>() == null) player.AddComponent<GearPowers>();
         if (player.GetComponent<MagicBook>() == null) player.AddComponent<MagicBook>().Setup(this);
+        if (player.GetComponent<PauseMenu>() == null) player.AddComponent<PauseMenu>();
 
         potionBar = gameObject.AddComponent<PotionBar>();
         potionBar.Setup(health, roomIntro != null ? roomIntro.paperSprite : null);
@@ -807,20 +1070,71 @@ public class RoomManager : MonoBehaviour
         });
     }
 
-    // Drops a random piece of gear for the current hero (rarity from the odds, stronger in later stages).
-    private void DropGear(Vector3 position, float[] odds)
+    // Drops one UNIQUE piece of gear for the current hero (GearFactory.RollUnique). preferChance = how
+    // often it leans toward the stage's weak elements + the boss's own weakness. Elite (elitePity): always a
+    // weapon, and the 3rd Elite kill without a weapon of those elements always gives one. When every item of
+    // that kind was already found this run, it drops gold + crystals instead.
+
+    public const int TreasureGoldPiles = 8;
+
+    // A room chest: a pair of gear (weapon + amulet, or amulet + belt) and gold. Gear only comes from chests,
+    // Elites and Bosses (normal monsters drop gold and energy).
+    private void ChestLoot(Vector3 at)
+    {
+        bool weaponPair = Random.value < 0.5f;
+        DropGear(at + new Vector3(-0.9f, 0f, 0f), weaponPair ? GearFactory.DropKind.Weapon : GearFactory.DropKind.Belt, 0.2f);
+        DropGear(at + new Vector3(0.9f, 0f, 0f), GearFactory.DropKind.Amulet, 0.2f);
+        DropGoldPile(at + new Vector3(0f, -0.9f, 0f));
+        DropGoldPile(at + new Vector3(1.2f, -0.6f, 0f));
+    }
+    private void DropGear(Vector3 position, GearFactory.DropKind kind, float preferChance, bool elitePity = false)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         PlayerGear gear = player != null ? player.GetComponent<PlayerGear>() : null;
         if (gear == null) return;
 
-        GearItem item = GearFactory.Roll(gear.heroNumber, GearFactory.RollRarity(odds), CurrentDungeonNumber, gearIcons, gear);
+        Element[] prefer = ProElements();
+        int stageNumber = CurrentDungeonNumber;
+        bool hasPro = OwnsWeaponOf(gear, prefer);
+        if (elitePity && !hasPro && StageRetry.ElitePity(stageNumber) >= 2) preferChance = 1f;
+
+        GearItem item = GearFactory.RollUnique(gear.heroNumber, kind, prefer, preferChance, gearIcons, gear);
+        if (elitePity)
+        {
+            bool gotPro = item != null && System.Array.IndexOf(prefer, item.element) >= 0;
+            StageRetry.SetElitePity(stageNumber, hasPro || gotPro ? 0 : StageRetry.ElitePity(stageNumber) + 1);
+        }
+        if (item == null)
+        {
+            DropGoldPile(position);
+            DropCrystals(position + new Vector3(0.8f, 0f, 0f), 2);
+            return;
+        }
+        position = RoomArea.SafeSpot(position, 0.75f);
         GameObject drop = CreateItem("Gear_" + item.name, item.icon, position, 1.6f, 0.4f);
         drop.GetComponent<SpriteRenderer>().sortingOrder = 3;
 
         GearPickup pickup = drop.AddComponent<GearPickup>();
         pickup.item = item;
-        pickup.label = CreateWorldLabel(position + new Vector3(0f, 0.9f, 0f), item.name, item.DisplayColor);
+        bool pro = System.Array.IndexOf(prefer, item.element) >= 0;
+        pickup.label = CreateWorldLabel(position + new Vector3(0f, 0.9f, 0f), item.name + (pro ? "  - PRO!" : ""), item.DisplayColor);
+    }
+
+    // The elements that are strong here: the stage's WEAK list + the boss's own weakness.
+    public Element[] ProElements()
+    {
+        List<Element> list = new List<Element>(ElementChart.WeakOf(CurrentDungeonNumber));
+        DungeonConfig stage = CurrentStage;
+        EnemyElement twist = stage != null && stage.bossPrefab != null ? stage.bossPrefab.GetComponent<EnemyElement>() : null;
+        if (twist != null && twist.extraWeak != null) foreach (Element e in twist.extraWeak) if (!list.Contains(e)) list.Add(e);
+        return list.ToArray();
+    }
+
+    private static bool OwnsWeaponOf(PlayerGear gear, Element[] elements)
+    {
+        foreach (GearItem item in gear.equipped.Values) if (item != null && item.slot == GearSlot.Weapon && System.Array.IndexOf(elements, item.element) >= 0) return true;
+        foreach (GearItem item in gear.bag) if (item != null && item.slot == GearSlot.Weapon && System.Array.IndexOf(elements, item.element) >= 0) return true;
+        return false;
     }
 
     // A beaten Elite leaves a big pile of gold (the same one the stage's boss drops).
@@ -831,7 +1145,7 @@ public class RoomManager : MonoBehaviour
         EnemyHealth bossHealth = boss != null ? boss.GetComponent<EnemyHealth>() : null;
         if (bossHealth == null || bossHealth.relicDropPrefab == null) return;
 
-        currentRoomObjects.Add(Instantiate(bossHealth.relicDropPrefab, currentRoomOffset, Quaternion.identity));
+        currentRoomObjects.Add(Instantiate(bossHealth.relicDropPrefab, RoomArea.SafeSpot(currentRoomOffset), Quaternion.identity));
     }
 
     // Called by SecretSpot when the player finds it.
@@ -913,7 +1227,7 @@ public class RoomManager : MonoBehaviour
     private void OfferPortals()
     {
         DungeonConfig stage = CurrentStage;
-        List<RoomType> offer = pathRules.GenerateOffer(currentDepth + 1, stage.roomsBeforeBoss, shopOfferedThisStage);
+        List<RoomType> offer = pathRules.GenerateOffer(currentDepth + 1, FightsThisStage, shopOfferedThisStage);
 
         // Found this stage's secret and haven't been to the treasure yet: offer it.
         if (secretFoundThisStage && !treasureUsedThisStage) offer.Add(RoomType.Treasure);
@@ -924,6 +1238,40 @@ public class RoomManager : MonoBehaviour
     private void SpawnPortals(List<RoomType> types)
     {
         ClearPortals();
+
+        // Hand-made room: the portals open in a row at its exit, the whole row kept inside the walls
+        // (an exit in a corner used to push portals through the wall).
+        if (currentBlueprint != null)
+        {
+            // Dry, clear, reachable floor near the design's exit (BlueprintBuilder.PortalSpots): never over a pit,
+            // lava, ichor or water, never on a prop, never outside the walls.
+            Vector3 exit = currentBlueprint.World(currentBlueprint.exit, currentRoomOffset);
+            Vector3 entry = currentBlueprint.World(currentBlueprint.entry, currentRoomOffset);
+            // The room's safe portal pads (reserved when it was built) light up and the portals rise on them;
+            // only if there are more portals than pads do the extra ones look for their own spot.
+            List<PortalPad> pads = PortalPad.Current.FindAll(p => p != null);
+            int onPads = Mathf.Min(pads.Count, types.Count);
+            int first = onPads == 1 && pads.Count == 3 ? 1 : 0;   // a single portal takes the middle pad
+            for (int i = 0; i < onPads; i++)
+            {
+                PortalPad pad = pads[first + i];
+                pad.LightUp(PortalColor(types[i]));
+                activePortals.Add(CreatePortal(types[i], pad.transform.position));
+            }
+            if (types.Count > onPads)
+            {
+                List<Vector3> spots = BlueprintBuilder.PortalSpots(entry, exit, types.Count - onPads, RoomArea.Inside);
+                for (int i = onPads; i < types.Count; i++) activePortals.Add(CreatePortal(types[i], spots[i - onPads]));
+            }
+            return;
+        }
+
+        if (hubPortalSpots != null && hubPortalSpots.Count > 0)
+        {
+            for (int i = 0; i < types.Count; i++)
+                activePortals.Add(CreatePortal(types[i], i < hubPortalSpots.Count ? hubPortalSpots[i] : RoomArea.SafeSpot(hubPortalSpots[0] + Vector3.up * 2f)));
+            return;
+        }
 
         float x = currentRoomOffset.x + currentRoomSize.x / 2f - 1.3f;
         float usableHeight = currentRoomSize.y - 2.4f;
@@ -979,6 +1327,27 @@ public class RoomManager : MonoBehaviour
             iconRenderer.sprite = icon;
             iconRenderer.sortingOrder = 3;
             if (glowMaterial != null) iconRenderer.sharedMaterial = glowMaterial;
+        }
+
+        // The boss portal shows THIS stage's boss on its red badge (its first idle frame, in its own colours).
+        if (type == RoomType.Boss && CurrentStage != null && CurrentStage.bossPrefab != null)
+        {
+            EnemySpriteAnimator look = CurrentStage.bossPrefab.GetComponentInChildren<EnemySpriteAnimator>(true);
+            Sprite face = look != null && look.idleFrames != null && look.idleFrames.Length > 0 ? look.idleFrames[0] : null;
+            if (face != null)
+            {
+                GameObject faceObject = new GameObject("BossFace");
+                faceObject.transform.SetParent(root.transform, false);
+                faceObject.transform.localPosition = new Vector3(0f, -0.05f, 0f);
+                float size = Mathf.Max(face.bounds.size.x, face.bounds.size.y);
+                faceObject.transform.localScale = Vector3.one * (size > 0f ? 0.8f / size : 0.8f);
+                SpriteRenderer faceRenderer = faceObject.AddComponent<SpriteRenderer>();
+                faceRenderer.sprite = face;
+                SpriteRenderer original = look.GetComponent<SpriteRenderer>();
+                faceRenderer.color = original != null ? original.color : Color.white;
+                faceRenderer.sortingOrder = 4;
+                if (glowMaterial != null) faceRenderer.sharedMaterial = glowMaterial;
+            }
         }
 
         GameObject label = new GameObject("Label");
@@ -1054,6 +1423,8 @@ public class RoomManager : MonoBehaviour
 
     private void BuildFightRoom(bool elite)
     {
+        if (UsesBlueprints) { BuildBlueprintRoom(elite ? RoomType.Elite : RoomType.Combat); return; }
+
         DungeonConfig stage = CurrentStage;
         RoomConfig config = PickRoomConfig();
         float size = Mathf.Max(0.5f, stage.roomSizeMultiplier);
@@ -1103,22 +1474,23 @@ public class RoomManager : MonoBehaviour
     }
 
     // One big, tinted, extra-tough copy of the stage's normal enemy.
-    private void SpawnEliteEnemy(DungeonConfig stage, Vector2 areaMin, Vector2 areaMax)
+    private GameObject SpawnEliteEnemy(DungeonConfig stage, Vector2 areaMin, Vector2 areaMax)
     {
         // The stage's own Elite monster if it has one, else a big tinted normal enemy.
         bool ownElite = stage.elitePrefab != null;
         GameObject prefab = ownElite ? stage.elitePrefab
                           : stage.enemyPrefab != null ? stage.enemyPrefab : (spawner != null ? spawner.itemPrefab : null);
-        if (prefab == null) return;
+        if (prefab == null) return null;
 
         Vector3 position = new Vector3((areaMin.x + areaMax.x) / 2f, (areaMin.y + areaMax.y) / 2f, 0f);
         GameObject elite = Instantiate(prefab, position, Quaternion.identity);
         elite.name = "Elite_" + prefab.name;
 
         ApplyDifficulty(elite, stage.enemyHealthMultiplier * eliteHealthMultiplier, stage.enemyDamageMultiplier * eliteDamageMultiplier);
+        Balance.SetHealth(elite, Balance.EliteHP(CurrentDungeonNumber));   // the curve lives in Combat/Balance
 
         EnemyHealth eliteHealth = elite.GetComponent<EnemyHealth>();
-        if (eliteHealth != null) eliteHealth.SetBarColor(EnemyHealth.EliteBar);
+        if (eliteHealth != null) { eliteHealth.SetBarColor(EnemyHealth.EliteBar); eliteHealth.isElite = true; }
 
         EnemySpriteAnimator look = elite.GetComponentInChildren<EnemySpriteAnimator>();
         if (look != null)
@@ -1126,6 +1498,7 @@ public class RoomManager : MonoBehaviour
             look.visualScale *= eliteSizeMultiplier;
             if (!ownElite) look.SetTint(eliteTint);   // a unique Elite keeps its own colours
         }
+        return elite;
     }
 
     // Shrine room (side room, once per stage). You pick ONE:
@@ -1133,6 +1506,7 @@ public class RoomManager : MonoBehaviour
     //  - SHOP: step up to the shopkeeper to open the shop window (buying closes the shrine).
     private void BuildShopRoom()
     {
+        if (hubRoomSprite != null) { BuildHubRoom(); return; }
         DungeonConfig stage = CurrentStage;
         RoomConfig config = PickRoomConfig();
         Vector3 offset = EnterNewRoom(config.roomSize, RoomType.Shop);
@@ -1159,6 +1533,115 @@ public class RoomManager : MonoBehaviour
         enemiesRemaining = 0;
         roomAlreadyCleared = true;
         OfferPortals();
+    }
+
+    // ---------------------------------------------------------------- Rest & Upgrade Hub
+    // The SHRINE side room as the user's picture (Room/HubLayout): walk up to
+    //   REST (beds: full HP + energy, once), the CRYSTAL (Stage Gate), the SHOP (potions; STATS tab = permanent
+    //   stats for crystals), STORAGE (the chest: swap / drop gear) and ENHANCE (the forge: gear +1..+5 for crystals).
+    // Everything works in one visit. Portals open on the big rug by the stairs.
+    private List<Vector3> hubPortalSpots;
+    private bool hubLit;
+
+    private void BuildHubRoom()
+    {
+        Vector2 size = HubLayout.RoomSize;
+        Vector3 offset = EnterNewRoom(size, RoomType.Shop);
+        shopOfferedThisStage = true;
+
+        // The picture has its own floor and walls: hide the tiled ones (their colliders stay).
+        foreach (Transform t in new[] { wallTop, wallBottom, wallLeft, wallRight, ground != null ? ground.transform : null })
+            if (t != null) foreach (SpriteRenderer sr in t.GetComponentsInChildren<SpriteRenderer>()) sr.enabled = false;
+
+        GameObject picture = new GameObject("HubRoom");
+        picture.transform.position = offset;
+        SpriteRenderer art = picture.AddComponent<SpriteRenderer>();
+        art.sprite = hubRoomSprite;
+        art.sortingOrder = -10;
+        if (glowMaterial != null) art.sharedMaterial = glowMaterial;   // its own warm lighting, not the stage's
+        currentRoomObjects.Add(picture);
+
+        foreach (Vector4 block in HubLayout.Blocks)
+        {
+            Rect r = HubLayout.WorldRect(block, offset);
+            GameObject wall = new GameObject("HubBlock");
+            wall.transform.position = r.center;
+            wall.AddComponent<BoxCollider2D>().size = r.size;
+            currentRoomObjects.Add(wall);
+            RoomArea.AddObstacle(r);
+        }
+
+        // REST: the beds.
+        GameObject rest = HubStation("Rest", HubLayout.Rest, offset, 0.9f);
+        Shrine beds = rest.AddComponent<Shrine>();
+        beds.onUsed = () =>
+        {
+            PlayerHealth hero = FindAnyObjectByType<PlayerHealth>();
+            if (hero != null) DamagePopup.ShowAbove(hero, "RESTED!  Full HP + energy", new Color(0.6f, 0.9f, 1f, 1f));
+        };
+
+        // The crystal = the Stage Gate.
+        HubStation("StageGate", HubLayout.Gate, offset, 0.8f).AddComponent<ShopCounter>().onPlayerArrived = player =>
+            StageGateScreen.Open(this, roomIntro != null ? roomIntro.ribbonSprite : null, roomIntro != null ? roomIntro.paperSprite : null);
+        CreateWorldLabel(HubLayout.World(HubLayout.GateLabel, offset), "STAGE GATE", new Color(0.7f, 0.9f, 1f, 1f));
+
+        HubStation("Shop", HubLayout.Shop, offset, 0.9f).AddComponent<ShopCounter>().onPlayerArrived = player => OpenShop(player, null);
+
+        HubStation("Storage", HubLayout.Storage, offset, 0.8f).AddComponent<ShopCounter>().onPlayerArrived = player =>
+        {
+            PlayerGear gear = player.GetComponent<PlayerGear>();
+            if (gear != null) GearScreen.Open(gear);
+        };
+
+        HubStation("Enhance", HubLayout.Enhance, offset, 0.8f).AddComponent<ShopCounter>().onPlayerArrived = player =>
+        {
+            PlayerGear gear = player.GetComponent<PlayerGear>();
+            if (gear != null) EnhanceScreen.Open(gear, roomIntro != null ? roomIntro.ribbonSprite : null, roomIntro != null ? roomIntro.paperSprite : null);
+        };
+
+        // The hub's own warm light (put back when you leave: MoveToNewRoom).
+        if (globalLight != null) { globalLight.color = Color.white; globalLight.intensity = 1f; }
+        hubLit = true;
+
+        TeleportPlayer(HubLayout.World(HubLayout.Entry, offset));
+        hubPortalSpots = new List<Vector3>();
+        foreach (Vector2 p in HubLayout.Portals) hubPortalSpots.Add(HubLayout.World(p, offset));
+
+        enemiesRemaining = 0;
+        roomAlreadyCleared = true;
+        OfferPortals();
+    }
+
+    private GameObject HubStation(string name, Vector2 px, Vector3 offset, float radius)
+    {
+        GameObject station = new GameObject("Hub_" + name);
+        station.transform.position = HubLayout.World(px, offset);
+        CircleCollider2D trigger = station.AddComponent<CircleCollider2D>();
+        trigger.isTrigger = true;
+        trigger.radius = radius;
+        currentRoomObjects.Add(station);
+        return station;
+    }
+
+    // Monsters drop crystals (the saved currency, Items/CrystalBank).
+    // A Hiyas gem (tier 1). proChance: how often it is one of this stage's PRO elements.
+    public void DropGem(Vector3 position, float proChance)
+    {
+        Element[] pro = ProElements();
+        Element element = pro.Length > 0 && Random.value < proChance ? pro[Random.Range(0, pro.Length)]
+                        : GearForge.GemElements[Random.Range(0, GearForge.GemElements.Length)];
+        position = RoomArea.SafeSpot(position + (Vector3)(Random.insideUnitCircle * 0.5f), 0.5f);
+        GameObject gem = CreateItem("Gem_" + element, GearForge.Icon(element), position, 1.2f, 0.35f);
+        GemPickup pickup = gem.AddComponent<GemPickup>();
+        pickup.element = element;
+        pickup.tier = 1;
+    }
+
+    public void DropCrystals(Vector3 position, int amount)
+    {
+        if (amount <= 0) return;
+        GameObject crystal = CreateItem("Crystal", CrystalBank.Icon, position + (Vector3)(Random.insideUnitCircle * 0.4f), 1.4f, 0.35f);
+        crystal.AddComponent<CrystalPickup>().value = amount;
     }
 
     private GameObject SpawnShopkeeper(Vector3 position, Shrine shrine)
@@ -1196,7 +1679,7 @@ public class RoomManager : MonoBehaviour
         }
         AddPotionRow(offers, 3, "SPEED", speedSlot, drops.speedPotionTiers, null, PotionTiers.SpeedPrice, "", stage, speedText);
 
-        // STATS tab: permanent STR / INT / DEX for this run.
+        // STATS tab: STR / INT / DEX potions for this run, paid with gold.
         PlayerStats stats = player.GetComponent<PlayerStats>();
         if (stats != null)
         {
@@ -1235,31 +1718,35 @@ public class RoomManager : MonoBehaviour
         }
     }
 
-    // One STATS row: the Small, Medium and Large potion of a stat. Drunk at once when bought.
+    // One STATS row: Small / Medium / Large potion = +1 / +2 / +3 points of a stat for THIS RUN, paid with gold
+    // (Items/PotionTiers.Stat*; every stat potion bought makes the next one StatPriceStep gold dearer).
+    // Crystals no longer buy stats: they go into slot Enhance + Hiyas gems (Shrine).
+    private int statPotionsBought;
+
     private void AddStatRow(List<ShopOffer> offers, int row, PlayerStats.Stat stat, string what, Sprite[] icons,
                             PlayerStats stats, GameObject player)
     {
         PlayerHealth health = player.GetComponent<PlayerHealth>();
-        for (int size = 0; size < PotionTiers.StatPoints.Length; size++)
+        for (int size = 0; size < 3; size++)
         {
-            int points = PotionTiers.StatPoints[size];
-            int basePrice = PotionTiers.StatPrice[size];
+            int tier = size;
+            int points = PotionTiers.StatPoints[tier];
             offers.Add(new ShopOffer
             {
-                page = 1, row = row, column = size, rowLabel = stat.ToString(),
-                columnTitle = PotionTiers.StatNames[size].ToUpper(),
-                name = PotionTiers.StatNames[size] + " " + stat,
-                effect = "+" + points + " " + stat + ", " + what,
-                icon = icons != null && size < icons.Length ? icons[size] : null,
-                price = basePrice,
-                priceNow = () => basePrice + statPotionsBought * PotionTiers.StatPriceStep,
+                page = 1, row = row, column = tier, rowLabel = stat.ToString(),
+                columnTitle = PotionTiers.StatNames[tier].ToUpper(),
+                name = PotionTiers.StatNames[tier] + " " + stat + " potion",
+                effect = "+" + points + " " + stat + " this run, " + what,
+                icon = icons != null && tier < icons.Length ? icons[tier] : null,
+                price = PotionTiers.StatPrice[tier],
+                priceNow = () => PotionTiers.StatPrice[tier] + PotionTiers.StatPriceStep * statPotionsBought,
                 give = () =>
                 {
                     stats.Add(stat, points);
                     statPotionsBought++;
-                    if (health != null) DamagePopup.ShowAbove(health, "+" + points + " " + stat, new Color(1f, 0.85f, 0.35f, 1f));
+                    if (health != null) DamagePopup.ShowAbove(health, "+" + points + " " + stat, new Color(0.8f, 0.6f, 1f, 1f));
                 },
-                owned = () => "now " + stats.Get(stat)
+                owned = () => "now " + stats.Base(stat)
             });
         }
     }
@@ -1322,36 +1809,68 @@ public class RoomManager : MonoBehaviour
 
     // Treasure (rare side room): get past the traps from left to right, then pick 1 of 3
     // stronger rewards. The fight choice comes back after you take one.
+    // The treasure room (2026-12-13, user's treasure-room sheet): a tall themed vault. You come in at the
+    // bottom, climb past rows of traps, walk up the carpeted dais and step on the chest at the top.
+    // The loot spills onto the steps and the portals open around the dais. Theme per stage: Room/StageTheme.
     private void BuildTreasureRoom()
     {
         DungeonConfig stage = CurrentStage;
-        Vector3 offset = EnterNewRoom(treasureRoomSize, RoomType.Treasure);
+        Vector2 size = treasureRoomSize;
+        Vector3 offset = EnterNewRoom(size, RoomType.Treasure);
         treasureUsedThisStage = true;
+        int number = CurrentDungeonNumber;
 
         SetGroundLook(stage, null, Color.white, false);
+        float halfW = size.x / 2f, halfH = size.y / 2f;
+        float top = offset.y + halfH, bottom = offset.y - halfH;
+        Color glow = StageTheme.Glow(number), stone = StageTheme.Stone(number);
 
-        float halfWidth = treasureRoomSize.x / 2f;
-        float zoneStart = offset.x - halfWidth + 3f;    // a safe spot to land in
-        float zoneEnd = offset.x + halfWidth - 9.5f;    // the treasure area stays clear
-        TreasureRoomBuilder.Build(hazards, offset, treasureRoomSize, zoneStart, zoneEnd, CurrentDungeonNumber, currentRoomObjects);
+        // The dais + chest at the top.
+        Vector3 daisFeet = new Vector3(offset.x, top - 4.4f, 0f);
+        Vector3 chestFeet = daisFeet + new Vector3(0f, 2.1f, 0f);
+        if (stageArt != null && stageArt.dais != null) StageTheme.Place("Dais", stageArt.dais, daisFeet, 4.4f, stone, -2, currentRoomObjects);
+        GameObject chestObject = StageTheme.Place("TreasureChest", stageArt != null && stageArt.chest != null ? stageArt.chest : treasureIcon,
+            chestFeet, 1.7f, Color.white, 1, currentRoomObjects);
+        Bounds look = chestObject.GetComponent<SpriteRenderer>().bounds;
+        LootChest chest = LootChest.Setup(chestObject, look);
+        CreateWorldLabel(chestFeet + new Vector3(0f, 2.1f, 0f), StageTheme.Name(number).ToUpper(), new Color(1f, 0.85f, 0.3f, 1f));
 
-        // Glittering gold piles around the treasure (never on the trap path).
-        SpawnDecorations(treasureRoomSize, offset, treasureRoomDecorationCount, treasureRoomDecorations,
-            new Rect(halfWidth - 9.5f, -treasureRoomSize.y / 2f, 9.5f, treasureRoomSize.y),
-            new Rect(halfWidth - 10f, -1.8f, 8f, 4.6f), false);
+        // Themed crystals, braziers and candles around the vault (like the sheet).
+        if (stageArt != null)
+        {
+            foreach (float side in new[] { -1f, 1f })
+            {
+                if (stageArt.brazier != null) StageTheme.Place("Brazier", stageArt.brazier, daisFeet + new Vector3(side * 3.1f, 0.4f, 0f), 1.1f, glow, 0, currentRoomObjects, glowMaterial);
+                if (stageArt.crystal != null)
+                {
+                    StageTheme.Place("Crystal", stageArt.crystal, new Vector3(offset.x + side * (halfW - 1.2f), top - 1.6f, 0f), 1.2f, glow, 0, currentRoomObjects, glowMaterial);
+                    StageTheme.Place("Crystal", stageArt.crystal, new Vector3(offset.x + side * (halfW - 1.0f), bottom + 2.2f, 0f), 1.0f, glow, 0, currentRoomObjects, glowMaterial);
+                }
+                if (stageArt.candles != null) StageTheme.Place("Candles", stageArt.candles, new Vector3(offset.x + side * 1.6f, bottom + 0.5f, 0f), 0.7f, Color.white, 0, currentRoomObjects, glowMaterial);
+            }
+        }
 
-        CreateWorldLabel(new Vector3(offset.x + halfWidth - 6f, offset.y + 3f, 0f), "TREASURE", new Color(1f, 0.8f, 0.2f, 1f));
+        // Rows of traps between the entrance and the dais.
+        TreasureRoomBuilder.BuildRows(hazards, offset, size, bottom + 3f, daisFeet.y - 1.2f, number, currentRoomObjects);
 
         enemiesRemaining = 0;
         roomAlreadyCleared = true;
 
-        // The treasure: gear + piles of gold (no buff boxes any more: buffs are potions now).
-        DropGear(new Vector3(offset.x + halfWidth - 6f, offset.y + 1.5f, 0f), GearFactory.TreasureOdds);
-        for (int i = 0; i < treasureBuffAmount; i++)
+        chest.onOpened = spill =>
         {
-            DropGoldPile(new Vector3(offset.x + halfWidth - 7f + i * 2f, offset.y - 1.2f, 0f));
-        }
-        OfferPortals();
+            DropGear(spill, GearFactory.DropKind.Any, 0.3f);
+            DropGem(spill + new Vector3(0f, -0.8f, 0f), 0.3f);
+            int piles = Mathf.Max(treasureBuffAmount, TreasureGoldPiles);   // a LOT of gold
+            for (int i = 0; i < piles; i++) DropGoldPile(spill + new Vector3((i % 4 - 1.5f) * 0.9f, -0.5f - 0.45f * (i / 4), 0f));
+            DropCrystals(spill, 2);
+            hubPortalSpots = new List<Vector3>
+            {
+                daisFeet + new Vector3(-3.2f, -0.9f, 0f),
+                daisFeet + new Vector3(3.2f, -0.9f, 0f),
+                daisFeet + new Vector3(0f, -1.6f, 0f)
+            };
+            OfferPortals();
+        };
     }
 
     private string RewardLabel(LootBox.Reward reward)
@@ -1389,7 +1908,41 @@ public class RoomManager : MonoBehaviour
         GameObject boss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
         EnemyHealth bossHealth = boss != null ? boss.GetComponent<EnemyHealth>() : null;
         if (bossHealth == null || bossHealth.relicDropPrefab == null) return;
-        currentRoomObjects.Add(Instantiate(bossHealth.relicDropPrefab, position, Quaternion.identity));
+        currentRoomObjects.Add(Instantiate(bossHealth.relicDropPrefab, RoomArea.SafeSpot(position), Quaternion.identity));
+    }
+
+    private float runStartTime;
+
+    // Beating the last stage's boss: the CHAMPION card (UI/ChampionScreen). Old RunCompletePanel = fallback.
+    private void ShowChampion()
+    {
+        CharacterSelectManager select = FindAnyObjectByType<CharacterSelectManager>();
+        HeroHUD hud = FindAnyObjectByType<HeroHUD>();
+        HeroInfo hero = hud != null && select != null ? hud.Info(select.HeroNumber) : null;
+        PlayerCurrency purse = FindAnyObjectByType<PlayerCurrency>();
+        DungeonConfig stage = CurrentStage;
+        GameObject boss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
+        EnemySpriteAnimator bossLook = boss != null ? boss.GetComponentInChildren<EnemySpriteAnimator>() : null;
+        try
+        {
+            ChampionScreen.Show(new ChampionScreen.Look
+            {
+                heroName = hero != null && !string.IsNullOrEmpty(hero.heroName) ? hero.heroName : "Champion",
+                portrait = hero != null ? hero.portrait : null,
+                ribbon = stageClearRibbons != null && stageClearRibbons.Length > 0 ? stageClearRibbons[0] : null,
+                coin = treasureIcon,
+                boss = bossLook != null && bossLook.idleFrames != null && bossLook.idleFrames.Length > 0 ? bossLook.idleFrames[0] : null,
+                bossName = boss == null ? "The last boss" : MonsterLore.Of(boss.name) != null ? MonsterLore.Of(boss.name).name : boss.name.Replace("Boss_", ""),
+                gold = purse != null ? purse.relics : 0,
+                runSeconds = Time.time - runStartTime,
+                stages = dungeons.Length
+            });
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogException(e);
+            if (runCompletePanel != null) runCompletePanel.SetActive(true);
+        }
     }
 
     // The STAGE CLEAR banner, made from this stage's own ribbon, props and boss.
@@ -1467,6 +2020,8 @@ public class RoomManager : MonoBehaviour
 
     private void BuildBossRoom(DungeonConfig stage)
     {
+        if (UsesBlueprints && RoomBlueprints.Boss(CurrentDungeonNumber) != null) { BuildBlueprintRoom(RoomType.Boss); return; }
+
         float size = 1f + (Mathf.Max(0.5f, stage.roomSizeMultiplier) - 1f) * 0.5f;
         Vector2 arena = bossRoomSize * size;
         Vector3 offset = EnterNewRoom(arena, RoomType.Boss);
@@ -1480,6 +2035,264 @@ public class RoomManager : MonoBehaviour
         GameObject stageBoss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
         GameObject bossInstance = Instantiate(stageBoss, offset + bossSpawnOffset, Quaternion.identity);
         ApplyDifficulty(bossInstance, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier);
+        Balance.SetHealth(bossInstance, Balance.BossHP(CurrentDungeonNumber));
+        BossTipsCard.ShowFor(bossInstance, CurrentDungeonNumber, roomIntro);   // how-to-beat-it card after the loading screen
+    }
+
+    // A hand-made room from Room/RoomBlueprints: fights in order (room 1, 2, 3...), then the boss clearing.
+    // The stage's Elite (PathRules picks which fight) stands on the blueprint's elite mark; in the other
+    // rooms a normal monster stands there.
+    private void BuildBlueprintRoom(RoomType type)
+    {
+        DungeonConfig stage = CurrentStage;
+        bool boss = type == RoomType.Boss;
+        List<RoomBlueprint> fights = RoomBlueprints.Fights(CurrentDungeonNumber);
+        RoomBlueprint bp = boss ? RoomBlueprints.Boss(CurrentDungeonNumber)
+                                : fights[Mathf.Clamp(currentDepth - 1, 0, fights.Count - 1)];
+
+        pendingBlueprint = bp;
+        Vector3 offset = EnterNewRoom(bp.size, type);
+
+        SetGroundLook(stage, bossRoomGroundSprite, bossRoomColor, false);
+        if (ground != null) ground.sortingOrder = -5;     // under the painted dirt (-4) and water (-3)
+        PressurePlate.DartSprite = hazards != null ? hazards.trapArrow : null;
+        PressurePlate.DartMaterial = hazards != null ? hazards.glowMaterial : null;
+        LightShaft.GlowMaterial = glowMaterial;
+        if (hazards != null) { SpikeFloor.DownSprite = hazards.spikesDown; SpikeFloor.WarnSprite = hazards.spikesWarn; SpikeFloor.UpSprite = hazards.spikesUp; }
+        BlueprintBuilder.Art = stageArt;
+        BlueprintBuilder.Stage = CurrentDungeonNumber;
+        BlueprintBuilder.Glow = glowMaterial;
+        BlueprintBuilder.RoomWallThickness = wallThickness;
+        BlueprintBuilder.BonusChests = type == RoomType.Combat || type == RoomType.Elite ? Random.Range(1, 3) : 0;   // 1-2 far-corner loot chests
+        BlueprintBuilder.Build(bp, offset, stage.kit, stage.decorationTint, stage.waterTint, stage.bridgeSprite, currentRoomObjects);
+        if (BlueprintBuilder.LandingTopCenter.HasValue) OpenTopWall(BlueprintBuilder.LandingTopCenter.Value);
+
+        // Loot chests spill gear + gold.
+        foreach (GameObject obj in currentRoomObjects)
+        {
+            LootChest chest = obj != null ? obj.GetComponent<LootChest>() : null;
+            if (chest == null) continue;
+            if (chest.goldOnly || chest.mimic) chest.onOpened = at => DropGoldPile(at);
+            else chest.onOpened = ChestLoot;
+        }
+
+        foreach (GameObject obj in currentRoomObjects)
+        {
+            if (obj == null) continue;
+            SpiderEggs eggs = obj.GetComponent<SpiderEggs>();
+            if (eggs != null) eggs.onHatch = at => SpawnHatchlings(at, 2);
+            Sarcophagus tomb = obj.GetComponent<Sarcophagus>();
+            if (tomb != null) tomb.onOpen = at => SpawnHatchlings(at, 1);
+            OpenGrave grave = obj.GetComponent<OpenGrave>();
+            if (grave != null) grave.onRise = at => SpawnHatchlings(at, 1);
+            FreshGrave fresh = obj.GetComponent<FreshGrave>();
+            if (fresh != null) fresh.onDug = (at, ghoul) => { if (ghoul) SpawnHatchlings(at, 1, true); else DropGoldPile(at); };
+            SummoningCircle circle = obj.GetComponent<SummoningCircle>();
+            if (circle != null) circle.onSummon = at => SpawnHatchlings(at, 1);
+            OreVein ore = obj.GetComponent<OreVein>();
+            if (ore != null) ore.onMined = at => DropGoldPile(at);
+            if (obj.GetComponent<AlchemistStall>() != null)
+                obj.AddComponent<ShopCounter>().onPlayerArrived = player => OpenShop(player, null);
+        }
+
+        SpawnAmbient(stage, offset, bp.size, 1f);
+        if (!boss && !secretFoundThisStage && !treasureUsedThisStage) SpawnSecret(bp.size, offset, stage);
+
+        // Monsters on their marks, the stage's monster kinds taking turns.
+        List<GameObject> mobs = new List<GameObject>();
+        if (stage.enemyPrefab != null) mobs.Add(stage.enemyPrefab);
+        else if (spawner != null && spawner.itemPrefab != null) mobs.Add(spawner.itemPrefab);
+        if (stage.extraEnemyPrefabs != null) foreach (GameObject extra in stage.extraEnemyPrefabs) if (extra != null) mobs.Add(extra);
+        // Boss / Elite room: their own helpers if the stage has some.
+        GameObject[] helpers = boss ? stage.bossHelperPrefabs : type == RoomType.Elite ? stage.eliteHelperPrefabs : null;
+        bool exactHelpers = helpers != null && System.Array.Exists(helpers, h => h != null);
+        if (exactHelpers)
+        {
+            mobs.Clear();
+            foreach (GameObject helper in helpers) if (helper != null) mobs.Add(helper);
+        }
+
+        List<Vector2> marks = new List<Vector2>(bp.mobs);
+        if (!boss && type != RoomType.Elite && bp.elite.HasValue) marks.Add(bp.elite.Value);
+        // No elite mark in this room but it's the Elite room: the Elite takes the first monster's mark.
+        Vector2? eliteMark = bp.elite;
+        if (type == RoomType.Elite && !eliteMark.HasValue && marks.Count > 0) { eliteMark = marks[0]; marks.RemoveAt(0); }
+        bool anyWater = !bp.lava && !bp.poisonWater && (bp.ponds.Count > 0 || bp.rivers.Count > 0);
+        enemiesRemaining = 0;
+        // Every kind shows up about as often, but scattered at random over the marks.
+        List<GameObject> order = new List<GameObject>();
+        // Helper lists are exact (list a monster 3 times = 3 of it); the normal mix repeats to fill every mark.
+        for (int i = 0; i < marks.Count && mobs.Count > 0 && (!exactHelpers || i < mobs.Count); i++) order.Add(mobs[i % mobs.Count]);
+        for (int i = order.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (order[i], order[j]) = (order[j], order[i]); }
+        for (int i = 0; i < order.Count; i++)
+        {
+            GameObject enemy = Instantiate(order[i], DrySpot(bp.World(marks[i], offset)), Quaternion.identity);
+            ApplyDifficulty(enemy, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier);
+            if (bp.springWater || (anyWater && PlantRegen.IsPlant(enemy))) enemy.AddComponent<PlantRegen>();
+            if (bp.fog) enemy.AddComponent<GhostFog>();
+            enemiesRemaining++;
+        }
+
+        // Bigger rooms, more monsters: normal fight rooms get a few more of the stage's own monsters.
+        if (!boss && type == RoomType.Combat && mobs.Count > 0)
+        {
+            Vector3 door = bp.World(bp.entry, offset);
+            for (int i = 0; i < Balance.ExtraMobsPerFightRoom; i++)
+            {
+                GameObject enemy = Instantiate(mobs[Random.Range(0, mobs.Count)], ExtraSpot(door), Quaternion.identity);
+                ApplyDifficulty(enemy, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier);
+                if (bp.springWater || (anyWater && PlantRegen.IsPlant(enemy))) enemy.AddComponent<PlantRegen>();
+                if (bp.fog) enemy.AddComponent<GhostFog>();
+                enemiesRemaining++;
+            }
+        }
+
+        // Extra monsters on top of the marks (they never replace anyone).
+        GameObject[] extras = boss ? stage.extraBossMonsters : type == RoomType.Elite ? stage.extraEliteMonsters : stage.extraFightMonsters;
+        if (extras != null)
+        {
+            Vector3 entry = bp.World(bp.entry, offset);
+            foreach (GameObject extra in extras)
+            {
+                if (extra == null) continue;
+                Vector3 at = ExtraSpot(entry);
+                GameObject enemy = Instantiate(extra, at, Quaternion.identity);
+                ApplyDifficulty(enemy, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier);
+                if (bp.springWater || (anyWater && PlantRegen.IsPlant(enemy))) enemy.AddComponent<PlantRegen>();
+                if (bp.fog) enemy.AddComponent<GhostFog>();
+                enemiesRemaining++;
+            }
+        }
+
+        if (type == RoomType.Elite && eliteMark.HasValue)
+        {
+            Vector3 at = DrySpot(bp.World(eliteMark.Value, offset));
+            GameObject elite = SpawnEliteEnemy(stage, at, at);
+            if (bp.fog && elite != null) elite.AddComponent<GhostFog>();
+            enemiesRemaining++;
+        }
+
+        if (boss)
+        {
+            GameObject stageBoss = stage.bossPrefab != null ? stage.bossPrefab : bossPrefab;
+            Vector3 at = DrySpot(bp.boss.HasValue ? bp.World(bp.boss.Value, offset) : offset);
+            GameObject bossInstance = Instantiate(stageBoss, at, Quaternion.identity);
+            ApplyDifficulty(bossInstance, stage.enemyHealthMultiplier, stage.enemyDamageMultiplier);
+            Balance.SetHealth(bossInstance, Balance.BossHP(CurrentDungeonNumber));
+            BossTipsCard.ShowFor(bossInstance, CurrentDungeonNumber, roomIntro);   // how-to-beat-it card after the loading screen
+            if (bp.springWater) bossInstance.AddComponent<PlantRegen>();
+            enemiesRemaining++;
+        }
+
+        // A room with nothing to fight (shop, shrine) is cleared at once.
+        if (enemiesRemaining == 0)
+        {
+            roomAlreadyCleared = true;
+            OfferPortals();
+        }
+    }
+
+    // A monster mark that landed in water, lava, a pit or on a prop base (design sheets vs. wobbly pond edges)
+    // moves to the nearest dry, open floor within 5u - monsters used to start inside the lava / pit.
+    private static Vector3 DrySpot(Vector3 at)
+    {
+        bool Good(Vector2 p) => !RoomArea.InWater(p) && RoomArea.DeadlyAt(p) == RoomArea.Floor.Safe
+                                && !RoomArea.Blocked(p + Vector2.down * 0.3f, 0.3f) && RoomArea.Inside.Contains(p);
+        if (Good(at)) return at;
+        for (float r = 0.4f; r <= 5f; r += 0.4f)
+            for (int k = 0; k < 16; k++)
+            {
+                Vector2 q = (Vector2)at + new Vector2(Mathf.Cos(k * Mathf.PI / 8f), Mathf.Sin(k * Mathf.PI / 8f)) * r;
+                if (Good(q)) return new Vector3(q.x, q.y, at.z);
+            }
+        return at;
+    }
+
+    // A random dry spot inside the room, away from the entrance (extra monsters).
+    private Vector3 ExtraSpot(Vector3 entry)
+    {
+        Rect inside = RoomArea.Inside;
+        Vector3 best = inside.center;
+        for (int tries = 0; tries < 30; tries++)
+        {
+            Vector3 p = new Vector3(Random.Range(inside.xMin + 1f, inside.xMax - 1f), Random.Range(inside.yMin + 1f, inside.yMax - 1f), 0f);
+            p = RoomArea.SafeSpot(p);
+            best = p;
+            if (Vector2.Distance(p, entry) >= entrySafeDistance + 1.5f && RoomArea.DeadlyAt(p) == RoomArea.Floor.Safe) return p;
+        }
+        return best;
+    }
+
+    // Spider eggs hatching: small, weak copies of the stage's normal monster (they count for the room clear).
+    // A boss calls helpers (MonsterSkills Summon): small, weak copies of `prefab` that hold the room like any monster
+    // and die with their master (Summoned). Returns how many came.
+    // A curse's cure (Nuno sa Punso): a small glowing bush at `at` that heals the curse once, then withers.
+    public void GrowCureSprout(Vector2 at)
+    {
+        RoomKit kit = dungeons != null && dungeons.Length > 0 ? dungeons[0].kit : null;
+        GameObject[] pick = kit == null ? null
+            : kit.berryBushes != null && kit.berryBushes.Length > 0 ? kit.berryBushes
+            : kit.bushes != null && kit.bushes.Length > 0 ? kit.bushes : kit.lightTrees;
+        if (pick == null || pick.Length == 0 || pick[0] == null) return;
+        GameObject bush = Instantiate(pick[Random.Range(0, pick.Length)], new Vector3(at.x, at.y, 0f), Quaternion.identity);
+        bush.name = "CureSprout";
+        currentRoomObjects.Add(bush);
+        Bounds b = new Bounds(bush.transform.position, Vector3.zero);
+        bool first = true;
+        foreach (SpriteRenderer r in bush.GetComponentsInChildren<SpriteRenderer>())
+        {
+            if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds);
+        }
+        // feet on the spot
+        bush.transform.position += new Vector3(0f, at.y - b.min.y, 0f);
+        b.center += new Vector3(0f, at.y - b.min.y, 0f);
+        HealingHerb.Setup(bush, b);
+        bush.GetComponent<HealingHerb>().sprout = true;
+        if (WeaponSkill.Effects != null)
+            EffectPlayer.Play(WeaponSkill.Effects.spiritRise, at, 0f, 1.2f, 14f, color: new Color(0.6f, 1f, 0.5f, 1f));
+    }
+
+    public int SpawnSummons(GameObject prefab, Vector3 at, int count, EnemyHealth master)
+    {
+        if (prefab == null || roomAlreadyCleared) return 0;
+        DungeonConfig stage = CurrentStage;
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 spot = (Vector2)at + Random.insideUnitCircle.normalized * Random.Range(1.5f, 2.5f);
+            Vector3 p = RoomArea.PushOut(RoomArea.SafeSpot(RoomArea.Clamp(spot)), -0.3f);
+            GameObject ghost = Instantiate(prefab, p, Quaternion.identity);
+            ghost.name = "Summon_" + prefab.name;
+            ApplyDifficulty(ghost, stage.enemyHealthMultiplier * 0.35f, stage.enemyDamageMultiplier * 0.6f);
+            EnemySpriteAnimator look = ghost.GetComponentInChildren<EnemySpriteAnimator>();
+            if (look != null) look.visualScale *= 0.6f;
+            EnemyChase chase = ghost.GetComponent<EnemyChase>();
+            if (chase != null) chase.AlertGroup();
+            MonsterSkills skills = ghost.GetComponent<MonsterSkills>();
+            if (skills != null) skills.enabled = false;   // helpers don't cast (keeps the boss readable)
+            ghost.AddComponent<Summoned>().master = master;
+            enemiesRemaining++;
+        }
+        return count;
+    }
+
+    private void SpawnHatchlings(Vector3 at, int count, bool evenIfCleared = false)
+    {
+        if (roomAlreadyCleared && !evenIfCleared) return;
+        bool counts = !roomAlreadyCleared;   // after the clear (a ghoul from a dug grave) it doesn't hold the room
+        DungeonConfig stage = CurrentStage;
+        GameObject prefab = stage.enemyPrefab != null ? stage.enemyPrefab : (spawner != null ? spawner.itemPrefab : null);
+        if (prefab == null) return;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 p = RoomArea.PushOut(RoomArea.Clamp((Vector2)at + Random.insideUnitCircle * 0.8f), -0.3f);
+            GameObject baby = Instantiate(prefab, p, Quaternion.identity);
+            baby.name = "Hatchling_" + prefab.name;
+            ApplyDifficulty(baby, stage.enemyHealthMultiplier * 0.4f, stage.enemyDamageMultiplier * 0.6f);
+            EnemySpriteAnimator look = baby.GetComponentInChildren<EnemySpriteAnimator>();
+            if (look != null) look.visualScale *= 0.65f;
+            if (currentBlueprint != null && currentBlueprint.fog) baby.AddComponent<GhostFog>();
+            if (counts) enemiesRemaining++;
+        }
     }
 
     // Creates the next room's walls/floor to the right of the current one and makes it current.
@@ -1505,11 +2318,15 @@ public class RoomManager : MonoBehaviour
 
         Vector3 offset = new Vector3(roomSlot * roomSpacing, 0f, 0f);
         roomSlot++;
+        hubPortalSpots = null;
+        if (hubLit) { hubLit = false; ApplyStageLighting(CurrentStage); }
 
         CreateRoomGeometry(size, offset);
         currentRoomOffset = offset;
         currentRoomSize = size;
         currentRiver = null;
+        currentBlueprint = pendingBlueprint;
+        pendingBlueprint = null;
         // Enemies stay inside the walls; no river yet (RoomArea).
         RoomArea.Reset(new Rect(offset.x - size.x / 2f + 0.6f, offset.y - size.y / 2f + 0.6f, size.x - 1.2f, size.y - 1.2f));
 
@@ -1520,6 +2337,8 @@ public class RoomManager : MonoBehaviour
     // Where the player appears in the current room: just inside the left wall.
     private Vector3 EntryPoint()
     {
+        if (currentBlueprint != null) return currentBlueprint.World(currentBlueprint.entry, currentRoomOffset);
+        if (CurrentRoomType == RoomType.Treasure) return currentRoomOffset + new Vector3(0f, -currentRoomSize.y / 2f + 1.4f, 0f);
         return currentRoomOffset + new Vector3(-currentRoomSize.x / 2f + 1.5f, 0f, 0f);
     }
 
@@ -1542,6 +2361,7 @@ public class RoomManager : MonoBehaviour
         {
             pet.transform.position = position + new Vector3(1f, 0.5f, 0f);
         }
+        if (AnitoAlly.Current != null) AnitoAlly.Current.transform.position = position + new Vector3(1f, 0.5f, 0f);
 
         Camera cam = Camera.main;
         if (cam != null)
@@ -1606,6 +2426,8 @@ public class RoomManager : MonoBehaviour
     // at the given world offset. Every room is a closed box (4 walls).
     private void CreateRoomGeometry(Vector2 roomSize, Vector3 offset)
     {
+        wallPieces.Clear();
+        portalRoomRect = null;
         wallTop = CloneTemplate(templateWallTop);
         wallBottom = CloneTemplate(templateWallBottom);
         wallLeft = CloneTemplate(templateWallLeft);
@@ -1619,11 +2441,16 @@ public class RoomManager : MonoBehaviour
         TintWalls(CurrentStage != null ? CurrentStage.wallTint : Color.white);
     }
 
+    private readonly List<Transform> wallPieces = new List<Transform>();   // dressed by Room/WallDressing
+    private Rect? portalRoomRect;   // set by OpenTopWall: the back wall stays low under it
+
     private Transform CloneTemplate(Transform template)
     {
         Transform clone = Instantiate(template);
         clone.gameObject.SetActive(true);
         currentRoomObjects.Add(clone.gameObject);
+        if (template == templateWallTop || template == templateWallBottom || template == templateWallLeft || template == templateWallRight)
+            wallPieces.Add(clone);
         return clone;
     }
 
@@ -1660,6 +2487,42 @@ public class RoomManager : MonoBehaviour
     // Places and sizes a wall or floor. A plain sprite is stretched with its scale (the
     // old look); a sprite set to Draw Mode "Tiled" repeats its tile across the area
     // instead, so pixel-art tiles don't get smeared. The collider is resized to match.
+    // The portal room above a hand-made room's top-wall exit (Room/PortalLanding): the top wall is cut in two
+    // around the stairs, and the little room behind it gets its own walls (same look as the room's walls).
+    private void OpenTopWall(Vector2 topCenter)
+    {
+        if (wallTop == null) return;
+        float t = wallThickness;
+        float inner = currentRoomOffset.y + currentRoomSize.y / 2f;
+        float wallY = inner + t / 2f;
+        float left = currentRoomOffset.x - currentRoomSize.x / 2f - t, right = currentRoomOffset.x + currentRoomSize.x / 2f + t;
+        float gapL = topCenter.x - PortalLanding.StairsHalfWidth, gapR = topCenter.x + PortalLanding.StairsHalfWidth;
+        Color tint = CurrentStage != null ? CurrentStage.wallTint : Color.white;
+
+        SetBlock(wallTop, new Vector3((left + gapL) / 2f, wallY, 0f), new Vector2(gapL - left, t));
+        WallPiece(templateWallTop, new Vector3((gapR + right) / 2f, wallY, 0f), new Vector2(right - gapR, t), tint);
+
+        // The portal room's walls: left, right and back.
+        float floor = inner + t, roomTop = floor + PortalLanding.Depth;
+        float hw = PortalLanding.HalfWidth;
+        portalRoomRect = new Rect(topCenter.x - hw - t, floor, (hw + t) * 2f, PortalLanding.Depth + t);
+        WallPiece(templateWallLeft, new Vector3(topCenter.x - hw - t / 2f, (floor + roomTop + t) / 2f, 0f), new Vector2(t, PortalLanding.Depth + t), tint);
+        WallPiece(templateWallRight, new Vector3(topCenter.x + hw + t / 2f, (floor + roomTop + t) / 2f, 0f), new Vector2(t, PortalLanding.Depth + t), tint);
+        WallPiece(templateWallTop, new Vector3(topCenter.x, roomTop + t / 2f, 0f), new Vector2(hw * 2f + t * 2f, t), tint);
+    }
+
+    private void WallPiece(Transform template, Vector3 center, Vector2 size, Color tint, bool visible = true)
+    {
+        if (template == null || size.x <= 0f || size.y <= 0f) return;
+        Transform piece = CloneTemplate(template);
+        SetBlock(piece, center, size);
+        foreach (SpriteRenderer sr in piece.GetComponentsInChildren<SpriteRenderer>())
+        {
+            sr.color = tint;
+            if (!visible) sr.enabled = false;
+        }
+    }
+
     private void SetBlock(Transform block, Vector3 position, Vector2 size)
     {
         if (block == null) return;
@@ -1836,15 +2699,27 @@ public class RoomManager : MonoBehaviour
 
         if (health != null)
         {
-            health.maxHealth = Mathf.RoundToInt(health.maxHealth * healthMultiplier);
+            // (bosses and elites get their HP from Combat/Balance right after this)
+            health.maxHealth = Mathf.RoundToInt(health.maxHealth * healthMultiplier * Balance.MonsterHPBoost);
             health.currentHealth = health.maxHealth;
         }
 
+        // Every monster hits harder each stage (Combat/Balance): contact damage, skills and auras.
+        float stageHit = Balance.MonsterDamage(CurrentDungeonNumber);
         EnemyDamage damage = enemy.GetComponent<EnemyDamage>();
 
         if (damage != null)
         {
-            damage.damage = Mathf.RoundToInt(damage.damage * damageMultiplier);
+            damage.damage = Mathf.RoundToInt(damage.damage * damageMultiplier * stageHit);
+        }
+
+        MonsterSkills skills = enemy.GetComponent<MonsterSkills>();
+        if (skills != null && stageHit > 1.001f)
+        {
+            if (skills.skills != null)
+                foreach (MonsterSkill s in skills.skills)
+                    if (s != null && s.damage > 0) s.damage = Mathf.Max(1, Mathf.RoundToInt(s.damage * stageHit));
+            if (skills.auraDamage > 0) skills.auraDamage = Mathf.Max(1, Mathf.RoundToInt(skills.auraDamage * stageHit));
         }
     }
 }

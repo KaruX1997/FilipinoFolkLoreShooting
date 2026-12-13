@@ -24,7 +24,7 @@ public class TrapArrow : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         PlayerHealth health = other.GetComponent<PlayerHealth>();
-        if (health != null) health.TakeDamage(damage, Element.Wind);
+        if (health != null) health.TakeDamage(HazardPower.Scale(damage), Element.Wind);
 
         Destroy(gameObject);
     }

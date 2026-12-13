@@ -44,6 +44,8 @@ public class GearItem
     public float moveSpeedPct;     // faster walking
     public GearPower power;        // belts and amulets: their passive power (Player/GearPowers)
     public int catalogId = -1;     // which GearCatalog entry it is
+    public int enhance;            // old per-item Enhance level (unused since slot enhance, kept for old saves)
+    public string baseName;        // the name without the "+N" (set on the first enhance)
     public string lore;
 
     // The colour this item shows in (its element; plain gold for belts and amulets).
@@ -158,10 +160,15 @@ public static class GearFactory
     private static readonly float[] RarityPower = { 1f, 1.5f, 2.2f, 3f };
     private const float StagePower = 0.15f;
 
-    // No rarities any more: every item is equally strong (1.6x the old Common), just different.
-    // Stronger in later stages. (Rarity is kept in the data only so old code still compiles.)
+    // No rarities: every item is equally strong (1.6x the old Common), just different (element, skill, stats).
+    // FLAT since 2026-12-13: a weapon found in stage 1 is as strong as one found in stage 12. The hero grows
+    // through slot Enhance (crystals), Hiyas gems and stat potions instead. Every weapon's damage bonus is
+    // exactly the same, and every item's numbers are FIXED (no random roll, 2026-12-13 user): the magic book
+    // shows the exact stats of every item.
     private const float ItemPower = 1.6f;
-    public static float Scale(Rarity rarity, int stage) => ItemPower * (1f + StagePower * Mathf.Max(0, stage - 1));
+    public static float Scale(Rarity rarity, int stage) => ItemPower;
+
+    public enum DropKind { Any, Weapon, NotWeapon, Belt, Amulet }
 
     // Drop chances: Common, Rare, Epic, Legendary.
     public static readonly float[] EliteOdds = { 0.6f, 0.35f, 0.05f, 0f };
@@ -197,31 +204,90 @@ public static class GearFactory
     // Picks a named item from GearCatalog this hero can use (ones not found yet this run first)
     // and rolls its numbers. gear (optional) remembers what was found.
     public static GearItem Roll(int hero, Rarity rarity, int stage, GearIcons icons, PlayerGear gear = null)
+        => RollUnique(hero, DropKind.Any, null, 0f, icons, gear);
+
+    // UNIQUE drops: an item drops at most once per run (gear.foundIds; a stage retry restores the list
+    // from the camp snapshot, so items lost on death can drop again). Returns null when nothing of that
+    // kind is left. prefer + preferChance: lean toward these elements (the stage's / boss's weaknesses).
+    public static GearItem RollUnique(int hero, DropKind kind, Element[] prefer, float preferChance, GearIcons icons, PlayerGear gear)
     {
-        List<CatalogEntry> options = GearCatalog.ForHero(hero);
         List<CatalogEntry> fresh = new List<CatalogEntry>();
-        foreach (CatalogEntry option in options) if (gear == null || !gear.foundIds.Contains(option.id)) fresh.Add(option);
-        if (fresh.Count == 0) fresh = options;
-        CatalogEntry entry = fresh[UnityEngine.Random.Range(0, fresh.Count)];
-        return Make(entry, stage, icons, gear);
+        foreach (CatalogEntry option in GearCatalog.ForHero(hero))
+        {
+            if (kind == DropKind.Weapon && option.slot != GearSlot.Weapon) continue;
+            if (kind == DropKind.NotWeapon && option.slot == GearSlot.Weapon) continue;
+            if (kind == DropKind.Belt && option.slot != GearSlot.Belt) continue;
+            if (kind == DropKind.Amulet && option.slot != GearSlot.Amulet) continue;
+            if (gear != null && gear.foundIds.Contains(option.id)) continue;
+            fresh.Add(option);
+        }
+        if (fresh.Count == 0) return null;
+        if (prefer != null && prefer.Length > 0 && UnityEngine.Random.value < preferChance)
+        {
+            List<CatalogEntry> fit = fresh.FindAll(e => System.Array.IndexOf(prefer, e.element) >= 0);
+            if (fit.Count > 0) fresh = fit;
+        }
+        return Make(fresh[UnityEngine.Random.Range(0, fresh.Count)], 1, icons, gear);
+    }
+
+    // The exact (fixed) numbers of a catalog item, for the magic book - nothing is marked as found.
+    public static GearItem Preview(CatalogEntry entry)
+    {
+        GearItem item = new GearItem { name = entry.name, slot = entry.slot, kind = entry.kind, element = entry.element };
+        foreach (StatKind stat in entry.stats) GearCatalog.Apply(item, stat, ItemPower);
+        if (entry.slot == GearSlot.Weapon && item.damagePct > 0f) item.damagePct = 10f * ItemPower;
+        AddBaseRegen(item);
+        return item;
     }
 
     public static GearItem Make(CatalogEntry entry, int stage, GearIcons icons, PlayerGear gear = null)
     {
-        // A little random spread, so two copies of the same item are never exactly the same.
-        float k = Scale(Rarity.Common, stage) * UnityEngine.Random.Range(0.85f, 1.15f);
+        float k = Scale(Rarity.Common, stage);   // fixed numbers
         GearItem item = new GearItem
         {
             name = entry.name, slot = entry.slot, kind = entry.kind, element = entry.element, special = entry.special,
             power = entry.power, catalogId = entry.id, lore = entry.lore, icon = entry.Icon(icons)
         };
         foreach (StatKind stat in entry.stats) GearCatalog.Apply(item, stat, k);
+        // Same damage on every weapon: the difference is the element and the skill, not the number.
+        if (entry.slot == GearSlot.Weapon && item.damagePct > 0f) item.damagePct = 10f * ItemPower;
+        RollBonus(item, entry);
+        AddBaseRegen(item);
         if (gear != null)
         {
             gear.foundIds.Add(entry.id);
             if (item.icon != null) gear.seenIcons.Add(item.icon);
         }
         return item;
+    }
+
+    // Every dropped item also gets BonusStats random extra stats from this pool (any hero can roll any of
+    // them: a mage wants DEX too). Never one the item already has. Shown like the item's other stats.
+    // Skills cost little (Q 10, E 5) and energy/mana never regenerates by itself, so every belt and amulet
+    // also refills it (per second, on top of any regen stat). The forge's slot Enhance raises it (+8% a level).
+    public const float BeltEnergyRegen = 1.0f, AmuletEnergyRegen = 1.6f;
+    private static void AddBaseRegen(GearItem item)
+    {
+        if (item.slot == GearSlot.Belt) item.energyRegen += BeltEnergyRegen;
+        else if (item.slot == GearSlot.Amulet) item.energyRegen += AmuletEnergyRegen;
+    }
+
+    public const int BonusStats = 2;
+    private static readonly StatKind[] BonusPool =
+        { StatKind.Str, StatKind.Int, StatKind.Dex, StatKind.AttackSpeed, StatKind.Crit, StatKind.Armor, StatKind.MoveSpeed, StatKind.HpRegen };
+
+    private static void RollBonus(GearItem item, CatalogEntry entry)
+    {
+        List<StatKind> pool = new List<StatKind>();
+        foreach (StatKind stat in BonusPool) if (entry.stats == null || System.Array.IndexOf(entry.stats, stat) < 0) pool.Add(stat);
+        for (int i = 0; i < BonusStats && pool.Count > 0; i++)
+        {
+            StatKind pick = pool[UnityEngine.Random.Range(0, pool.Count)];
+            pool.Remove(pick);
+            // Stat points: 1-3; percent stats: 50-100% of a normal roll.
+            bool points = pick == StatKind.Str || pick == StatKind.Int || pick == StatKind.Dex;
+            GearCatalog.Apply(item, pick, points ? UnityEngine.Random.Range(1, 4) / 0.7f * 0.999f : ItemPower * UnityEngine.Random.Range(0.5f, 1f));
+        }
     }
 
     public static string SlotName(GearSlot slot)

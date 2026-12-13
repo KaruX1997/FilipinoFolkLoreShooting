@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// The card that flies across the screen when a skill is used: a sword, the hero's face and
+// The card that flies across the screen when a skill is used: a sword (Bagani only), the hero's face and
 // the skill's name. It never pauses the game and can't be clicked.
 public class SkillSplash : MonoBehaviour
 {
@@ -32,6 +32,7 @@ public class SkillSplash : MonoBehaviour
         RoomIntro.Place(back.rectTransform, Vector2.zero, new Vector2(560f, 130f));
 
         Image blade = RoomIntro.NewImage("Sword", card, swordSprite);
+        blade.enabled = swordSprite != null;   // no sword for heroes that don't use one
         sword = blade.rectTransform;
         RoomIntro.Place(sword, new Vector2(70f, 0f), new Vector2(480f, 192f));
 

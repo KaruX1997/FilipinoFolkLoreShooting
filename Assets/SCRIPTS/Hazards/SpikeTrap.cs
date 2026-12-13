@@ -40,7 +40,7 @@ public class SpikeTrap : MonoBehaviour
         if (phase == 2 && playerInside != null && !hitThisCycle)
         {
             hitThisCycle = true;
-            playerInside.TakeDamage(damage, Element.Earth);
+            playerInside.TakeDamage(HazardPower.Scale(damage), Element.Earth);
         }
     }
 

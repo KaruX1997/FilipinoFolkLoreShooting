@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 500000098}
   - component: {fileID: 8173538152702532893}
   - component: {fileID: 7805359210103341082}
   - component: {fileID: -3088278899935681607}
@@ -1063,8 +1064,193 @@ MonoBehaviour:
   - {fileID: 1136782353903156267, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
   - {fileID: 527744584171242506, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
   - {fileID: 580686290387098385, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+  hurtFrames:
+  - {fileID: 624812844416756130, guid: 4af153970160c4d108b4ef76bc938e5b, type: 3}
+  - {fileID: 234244852438464310, guid: 4af153970160c4d108b4ef76bc938e5b, type: 3}
+  - {fileID: 67106649527532467, guid: 4af153970160c4d108b4ef76bc938e5b, type: 3}
+  - {fileID: 318415508914701787, guid: 4af153970160c4d108b4ef76bc938e5b, type: 3}
+  - {fileID: 684406033533914025, guid: 4af153970160c4d108b4ef76bc938e5b, type: 3}
+  - {fileID: 522602887072182783, guid: 4af153970160c4d108b4ef76bc938e5b, type: 3}
+  deathFrames:
+  - {fileID: 853252358363739836, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 95199527272130191, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 413180961120129222, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 354081819552485671, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 54570449914918745, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 574704192680474156, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 306499454409768910, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
+  - {fileID: 43312360410825267, guid: e9993f926c1b24eada94b058128da2ce, type: 3}
   framesPerSecond: 10
   attackDuration: 0.4
   visualScale: 2.0
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466046655860850945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Saksak
+    kind: 2
+    frames:
+    - {fileID: 102198168451230068, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 1035556373948368047, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 582485656328283124, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 245022001554582761, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 1092105679627238119, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 956765837250667349, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 327603241645092898, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    - {fileID: 410518133886035414, guid: 112c7fdccadf34f039af3b6aa8111dd8, type: 3}
+    fx: []
+    effect: 
+    fxScale: 1
+    fxSpin: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    fps: 12
+    cooldown: 7
+    range: 4
+    windup: 0.6
+    damage: 8
+    count: 1
+    spread: 30
+    radius: 0.6
+    speed: 10
+    element: 0
+    status: 0
+    control: 0
+    power: 2
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  - name: Sabog ng Lupa
+    kind: 0
+    frames:
+    - {fileID: 758993540061479008, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 456128611269394668, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 57412301786687691, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 762598122504905404, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 64497634672144791, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 1136782353903156267, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 527744584171242506, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 580686290387098385, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    fx: []
+    effect: dust2
+    fxScale: 0.6
+    fxSpin: 0
+    color: {r: 0.75, g: 0.6, b: 0.4, a: 1}
+    fps: 12
+    cooldown: 7
+    range: 7
+    windup: 0.6
+    damage: 10
+    count: 3
+    spread: 40
+    radius: 1.5
+    speed: 6
+    element: 7
+    status: 2
+    control: 0
+    power: 2
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 1
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  - name: Tabi-tabi Po
+    kind: 10
+    frames:
+    - {fileID: 758993540061479008, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 456128611269394668, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 57412301786687691, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 762598122504905404, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 64497634672144791, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 1136782353903156267, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 527744584171242506, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    - {fileID: 580686290387098385, guid: 8b363a457d1c840eeb602c8ac2135980, type: 3}
+    fx: []
+    effect: spiritRise
+    fxScale: 1.2
+    fxSpin: 0
+    color: {r: 0.6, g: 1.0, b: 0.45, a: 1}
+    fps: 12
+    cooldown: 18
+    range: 9
+    windup: 0.6
+    damage: 12
+    count: 3
+    spread: 30
+    radius: 1.5
+    speed: 7
+    element: 4
+    status: 999
+    control: 0
+    power: 2
+    extra: poisonBurst
+    shake: 0.25
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 1
+    signature: 1
+    onDeath: 0
+    cureSprout: 1
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}

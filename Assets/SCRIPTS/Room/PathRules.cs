@@ -29,12 +29,18 @@ public class PathRules
     private int shopDepth = -1;
 
     // Call when a stage starts. fights = number of fight rooms before the boss.
-    public void PlanStage(int fights)
+    public void PlanStage(int fights) => PlanStage(fights, null);
+
+    // canBeElite: which fight depths may hold the Elite (hand-made rooms without monsters can't).
+    public void PlanStage(int fights, System.Predicate<int> canBeElite)
     {
         eliteDepths.Clear();
 
         List<int> candidates = new List<int>();
-        for (int depth = Mathf.Max(1, eliteMinDepth); depth <= fights; depth++) candidates.Add(depth);
+        for (int depth = Mathf.Max(1, eliteMinDepth); depth <= fights; depth++)
+            if (canBeElite == null || canBeElite(depth)) candidates.Add(depth);
+        if (candidates.Count == 0 && canBeElite != null)
+            for (int depth = 1; depth <= fights; depth++) if (canBeElite(depth)) candidates.Add(depth);
 
         int eliteCount = Mathf.Min(candidates.Count, Random.Range(minElitesPerStage, maxElitesPerStage + 1));
         for (int i = 0; i < eliteCount; i++)

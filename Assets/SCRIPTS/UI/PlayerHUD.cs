@@ -45,7 +45,7 @@ public class PlayerHUD : MonoBehaviour
             }
             else if (pintadosSkill != null && pintadosSkill.enabled)
             {
-                skillStatusText.text = pintadosSkill.IsDualWielding ? "Power Shot: ACTIVE" : "Power Shot: Ready";
+                skillStatusText.text = pintadosSkill.IsDualWielding ? "Twin Shot: ACTIVE" : "Twin Shot: Ready";
             }
             else if (babaylanSkill != null && babaylanSkill.enabled)
             {
@@ -87,9 +87,9 @@ public class PlayerHUD : MonoBehaviour
 
         if (roomManager != null && roomText != null)
         {
-            // e.g. "Room 2/4 · Elite", "Start", "BOSS"
+            // e.g. "Room 2/4 · Elite", "Camp", "BOSS"
             RoomType type = roomManager.CurrentRoomType;
-            if (type == RoomType.Start) roomText.text = "Start room";
+            if (type == RoomType.Start) roomText.text = "Camp";
             else if (type == RoomType.Boss) roomText.text = "BOSS";
             else if (type == RoomType.Shop) roomText.text = "Shrine";
             else roomText.text = "Room " + roomManager.CurrentRoomNumber + "/" + roomManager.RoomsBeforeBoss + " - " + type;

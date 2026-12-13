@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 500000098}
   - component: {fileID: 8173538152702532893}
   - component: {fileID: 7805359210103341082}
   - component: {fileID: -3088278899935681607}
@@ -1062,8 +1063,93 @@ MonoBehaviour:
   - {fileID: 1039740479102298083, guid: f0b752429b43e4b45b10820435099606, type: 3}
   - {fileID: 955470608847142297, guid: f0b752429b43e4b45b10820435099606, type: 3}
   - {fileID: 490906279386205609, guid: f0b752429b43e4b45b10820435099606, type: 3}
+  hurtFrames:
+  - {fileID: 1075809955973288152, guid: 422ff5708a58647afa9b160447757891, type: 3}
+  - {fileID: 478766860903015676, guid: 422ff5708a58647afa9b160447757891, type: 3}
+  - {fileID: 639667811462751918, guid: 422ff5708a58647afa9b160447757891, type: 3}
+  - {fileID: 650930009791528130, guid: 422ff5708a58647afa9b160447757891, type: 3}
+  - {fileID: 1010560253131617156, guid: 422ff5708a58647afa9b160447757891, type: 3}
+  deathFrames:
+  - {fileID: 978371451065440136, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 138163910981036698, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 806793573563481304, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 743724631955011853, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 1038411600246468598, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 266687986424453174, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 542244102133195171, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 60359456892320786, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 225259229863025193, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
+  - {fileID: 666885430002504337, guid: db62f3ca12fa742d7bf8562c8b0e23d6, type: 3}
   framesPerSecond: 9
   attackDuration: 0.4
   visualScale: 2.0
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466046655860850945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Binhing Lason
+    kind: 0
+    frames:
+    - {fileID: 1003223126252676346, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    - {fileID: 407458254775979081, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    - {fileID: 937305946562205064, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    - {fileID: 378661271712857372, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    - {fileID: 1039740479102298083, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    - {fileID: 955470608847142297, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    - {fileID: 490906279386205609, guid: f0b752429b43e4b45b10820435099606, type: 3}
+    fx: []
+    effect: poisonBurst
+    fxScale: 0.35
+    fxSpin: 0
+    color: {r: 0.6, g: 1.0, b: 0.45, a: 1}
+    fps: 12
+    cooldown: 7
+    range: 6
+    windup: 0.6
+    damage: 7
+    count: 1
+    spread: 30
+    radius: 1.5
+    speed: 5
+    element: 4
+    status: 3
+    control: 0
+    power: 2
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 3
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}

@@ -15,6 +15,35 @@ public class PlayerShooter : MonoBehaviour
     private PlayerWalkAnimator walkAnimator;
     private float fireTimer;
 
+    // Babaylan: every SplitEvery-th fire bolt also lets out 3 spirits that chase enemies.
+    public const int SplitEvery = 3;
+    public const float SpiritDamageShare = 0.5f;   // each spirit = this much of a bolt's damage
+    private int boltCount;
+
+    // Pintados: every PierceEvery-th arrow is a golden piercing arrow (x1.5 damage, through 3 more enemies).
+    public const int PierceEvery = 4;
+    public const float TwinArrowDamage = 0.6f;
+    private int arrowCount;
+    private bool powerShotVolley;
+    public int ArrowsUntilPierce => PierceEvery - arrowCount % PierceEvery;
+    private bool IsPintados => pintadosSkill != null && pintadosSkill.enabled;
+
+    // Twin Shot opens with a fan of arrows at once (so the press always does something you can see).
+    public void Volley(int count, float spread)
+    {
+        if (weapons.Length == 0) return;
+        HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
+        if (hero != null) hero.PlayAttack();
+        powerShotVolley = true;
+        for (int i = 0; i < count; i++)
+        {
+            float turn = count == 1 ? 0f : -spread / 2f + spread * i / (count - 1);
+            FireBullet(true, Vector2.zero, turn);
+        }
+        powerShotVolley = false;
+    }
+    public int BoltsUntilSplit => SplitEvery - boltCount % SplitEvery;
+
     public string CurrentWeaponName => weapons.Length > 0 ? weapons[currentWeaponIndex].displayName : "None";
     public Vector2 AimDirection => lastDirection;
 
@@ -97,25 +126,35 @@ public class PlayerShooter : MonoBehaviour
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlayAttack();
 
-        // Pintados' skill: one bigger arrow that hits a single enemy for double damage.
+        // Pintados' default Q (no special bow yet): Twin Shot - every shot is 2 arrows side by side.
         bool powerShot = pintadosSkill != null && pintadosSkill.enabled && pintadosSkill.IsDualWielding;
-        FireBullet(powerShot);
+        if (!powerShot)
+        {
+            FireBullet(false);
+            SpiritSplit();
+            return;
+        }
+        arrowCount++;   // twin arrows count once toward the piercing arrow
+        Vector2 side = new Vector2(-lastDirection.y, lastDirection.x) * 0.22f;
+        FireBullet(true, side, 4f);
+        FireBullet(true, -side, -4f);
     }
 
-    private void FireBullet(bool powerShot)
+    private void FireBullet(bool powerShot, Vector2 sideOffset = default, float turn = 0f)
     {
         Vector3 spawnPosition =
-            transform.position + (Vector3)(lastDirection * bulletOffset);
+            transform.position + (Vector3)(lastDirection * bulletOffset + sideOffset);
 
         GameObject newBullet = weapons[currentWeaponIndex].GetBullet();
         newBullet.transform.SetPositionAndRotation(spawnPosition, Quaternion.identity);
 
         Bullet bulletComponent = newBullet.GetComponent<Bullet>();
-        bulletComponent.SetDirection(lastDirection);
+        bulletComponent.SetDirection(Quaternion.Euler(0f, 0f, turn) * lastDirection);
         bulletComponent.bonusDamage = damageBonus;
         // Babaylan's fire bolt is magic (INT); Power Shot is a skill (also INT).
         bool magic = GetComponent<BabaylanSkill>() != null && GetComponent<BabaylanSkill>().enabled;
-        bulletComponent.statMultiplier = PlayerStats.AttackMultiplier(this, magic) * (powerShot ? PlayerStats.SkillPower(this) : 1f);
+        // Twin Shot / volley arrows hit softer (x0.6): Q is cheap now, it's for spamming, not one-shotting.
+        bulletComponent.statMultiplier = PlayerStats.AttackMultiplier(this, magic) * (powerShot ? PlayerStats.SkillPower(this) * TwinArrowDamage : 1f);
         bulletComponent.critChance = PlayerStats.CritChanceOf(this);
 
         // Babaylan's staff element (Tungkod ng Apoy, Yelo, ...): coloured bolt + elemental hit.
@@ -128,6 +167,41 @@ public class PlayerShooter : MonoBehaviour
 
         // Bullets are reused, so set the size on every shot.
         bulletComponent.damageMultiplier = powerShot ? pintadosSkill.damageMultiplier : 1;
-        newBullet.transform.localScale = weapons[currentWeaponIndex].bulletPrefab.transform.localScale * (powerShot ? 1.5f : 1f);
+        newBullet.transform.localScale = weapons[currentWeaponIndex].bulletPrefab.transform.localScale * (powerShot ? 1.2f : 1f);
+
+        if (IsPintados)
+        {
+            bulletComponent.hawkEye = true;   // Mata ng Lawin
+            if (!powerShot || turn >= 0f)
+            {
+                if (!powerShot) arrowCount++;
+                if (arrowCount % PierceEvery == 0 && arrowCount > 0 && !powerShotVolley)
+                {
+                    bulletComponent.pierce = 3;
+                    bulletComponent.statMultiplier *= 1.5f;
+                    newBullet.transform.localScale *= 1.3f;
+                    if (look != null) look.color = new Color(1f, 0.85f, 0.35f, 1f);
+                }
+            }
+        }
+    }
+
+    private void SpiritSplit()
+    {
+        BabaylanSkill babaylan = GetComponent<BabaylanSkill>();
+        if (babaylan == null || !babaylan.enabled) return;
+        boltCount++;
+        if (boltCount % SplitEvery != 0) return;
+
+        Bullet bolt = weapons[currentWeaponIndex].bulletPrefab != null ? weapons[currentWeaponIndex].bulletPrefab.GetComponent<Bullet>() : null;
+        float damage = (bolt != null ? bolt.damage : 10) * PlayerStats.AttackMultiplier(this, true) * SpiritDamageShare;
+        Vector3 from = transform.position + (Vector3)(lastDirection * bulletOffset);
+        Color[] colours = { new Color(0.55f, 1f, 0.85f, 1f), new Color(0.75f, 0.6f, 1f, 1f), new Color(1f, 0.85f, 0.5f, 1f) };
+        for (int i = 0; i < 3; i++)
+        {
+            Vector2 spread = Quaternion.Euler(0f, 0f, (i - 1) * 35f) * lastDirection * 0.35f;
+            SpiritWisp.Send(from + (Vector3)spread, damage, colours[i]);
+        }
+        if (WeaponSkill.Effects != null) EffectPlayer.Play(WeaponSkill.Effects.spiritRise, from, 0f, 0.9f, 20f, color: new Color(0.7f, 1f, 0.9f, 1f));
     }
 }

@@ -5,17 +5,25 @@ using UnityEngine;
 //
 // - Idle vs Run comes from EnemyChase.IsAware (an enemy that hasn't noticed you stands still).
 // - EnemyDamage (contact hit) and BossRangedAttack (shot) call PlayAttack().
-// - EnemyHealth calls PlayHurt() — the pack has no hurt animation, so it flashes red.
+// - EnemyHealth calls PlayHurt() (hurt frames, at most every hurtCooldown s, + red flash) and, on the
+//   killing blow, SpawnCorpse() (a separate object plays the death frames, then fades out).
+//   Monsters without hurt/death frames just flash / fade.
 public class EnemySpriteAnimator : MonoBehaviour
 {
     public Sprite[] idleFrames;
     public Sprite[] runFrames;
     public Sprite[] attackFrames;
+    public Sprite[] hurtFrames;    // from the sheets' Hurt animation (Tools/monster_import.py)
+    public Sprite[] deathFrames;   // from the sheets' Death / Dead animation
     public float framesPerSecond = 10f;
+    [Tooltip("Hurt frames play at most this often, so a boss under fire isn't stun-locked in its hurt pose.")]
+    public float hurtCooldown = 0.9f;
     public float attackDuration = 0.4f;
 
     [Header("Size in the world (ignores the enemy's own stretched scale)")]
     public float visualScale = 1f;
+    // Babaylan's Anito (AnitoAlly) has no EnemyChase: it says itself whether it's walking.
+    [HideInInspector] public bool allyMode, allyMoving;
 
     [Header("Hurt flash (placeholder)")]
     public Color hurtColor = new Color(1f, 0.35f, 0.35f, 1f);
@@ -82,9 +90,13 @@ public class EnemySpriteAnimator : MonoBehaviour
         else if (movedX > 0.001f) facingLeft = false;
 
         if (attackTimer > 0f) attackTimer -= Time.deltaTime;
+        if (skillTimer > 0f) skillTimer -= Time.deltaTime;
+        if (hurtAnimTimer > 0f) hurtAnimTimer -= Time.deltaTime;
 
-        bool isMoving = chase != null && chase.enabled && (chase.IsAware || chase.IsWandering);
-        Sprite[] wanted = attackTimer > 0f && HasFrames(attackFrames) ? attackFrames
+        bool isMoving = allyMode ? allyMoving : chase != null && chase.enabled && (chase.IsAware || chase.IsWandering);
+        Sprite[] wanted = skillTimer > 0f && HasFrames(skillFrames) ? skillFrames
+                        : hurtAnimTimer > 0f && HasFrames(hurtFrames) ? hurtFrames
+                        : attackTimer > 0f && HasFrames(attackFrames) ? attackFrames
                         : isMoving && HasFrames(runFrames) ? runFrames
                         : idleFrames;
 
@@ -113,6 +125,30 @@ public class EnemySpriteAnimator : MonoBehaviour
         transform.localScale = new Vector3(facingLeft ? -scaleX : scaleX, scaleY, 1f);
     }
 
+    // A monster skill's cast pose (MonsterSkills): plays `frames` (or the attack frames) for `seconds`, over
+    // everything else, at its own speed.
+    public void PlaySkill(Sprite[] frames, float seconds, float fps, float faceX = 0f)
+    {
+        if (faceX < 0f) facingLeft = true;
+        else if (faceX > 0f) facingLeft = false;
+        skillFrames = HasFrames(frames) ? frames : attackFrames;
+        skillTimer = seconds;
+        skillFps = fps > 0f ? fps : framesPerSecond;
+        currentFrames = null;
+    }
+
+    // Jump height for Leap skills (the picture rises, the feet / shadow stay).
+    public void Hop(float height)
+    {
+        if (float.IsNaN(hopBaseY)) hopBaseY = transform.localPosition.y;
+        Vector3 p = transform.localPosition;
+        transform.localPosition = new Vector3(p.x, hopBaseY + height, p.z);
+    }
+
+    private Sprite[] skillFrames;
+    private float skillTimer, skillFps;
+    private float hopBaseY = float.NaN;
+
     // faceX: optional horizontal direction of the target, so the attack faces it.
     public void PlayAttack(float faceX = 0f)
     {
@@ -133,12 +169,53 @@ public class EnemySpriteAnimator : MonoBehaviour
         if (spriteRenderer != null && hurtTimer <= 0f) spriteRenderer.color = tint;
     }
 
+    private float hurtAnimTimer, nextHurtAnim;
+
     public void PlayHurt()
     {
         if (spriteRenderer == null) return;
 
         hurtTimer = hurtFlashDuration;
         spriteRenderer.color = hurtColor;
+
+        // The real hurt pose, now and then (not on every hit).
+        if (HasFrames(hurtFrames) && Time.time >= nextHurtAnim && framesPerSecond > 0f)
+        {
+            hurtAnimTimer = Mathf.Min(hurtFrames.Length / framesPerSecond, 0.4f);
+            nextHurtAnim = Time.time + hurtCooldown;
+            currentFrames = null;   // restart from the first hurt frame
+        }
+    }
+
+    // The killing blow: leave a corpse that plays the death frames once, rests a moment and fades out.
+    // It's a separate object (no Enemy tag, no collider), so the real enemy can be destroyed at once.
+    public void SpawnCorpse()
+    {
+        if (spriteRenderer == null) return;
+        GameObject corpse = new GameObject(transform.root.name + "_Corpse");
+        corpse.transform.position = transform.position;
+        corpse.transform.rotation = transform.rotation;
+        corpse.transform.localScale = transform.lossyScale;
+        SpriteRenderer sr = corpse.AddComponent<SpriteRenderer>();
+        sr.sprite = spriteRenderer.sprite;
+        sr.sharedMaterial = spriteRenderer.sharedMaterial;
+        sr.sortingLayerID = spriteRenderer.sortingLayerID;
+        sr.sortingOrder = 0;
+        sr.color = normalColor;
+        if (shadow != null)
+        {
+            SpriteRenderer sh = new GameObject("Shadow").AddComponent<SpriteRenderer>();
+            sh.transform.SetParent(corpse.transform, true);
+            sh.transform.position = shadow.transform.position;
+            sh.transform.localScale = Vector3.Scale(shadow.transform.lossyScale, new Vector3(1f / corpse.transform.localScale.x, 1f / corpse.transform.localScale.y, 1f));
+            sh.sprite = shadow.sprite;
+            sh.sharedMaterial = shadow.sharedMaterial;
+            sh.sortingOrder = -1;
+            sh.color = shadow.color;
+        }
+        EnemyCorpse c = corpse.AddComponent<EnemyCorpse>();
+        c.frames = deathFrames;
+        c.fps = framesPerSecond;
     }
 
     private void SetFrames(Sprite[] frames)
@@ -156,11 +233,14 @@ public class EnemySpriteAnimator : MonoBehaviour
         if (!HasFrames(currentFrames) || framesPerSecond <= 0f) return;
 
         frameTimer += Time.deltaTime;
+        bool casting = skillTimer > 0f && currentFrames == skillFrames;
+        float fps = casting ? skillFps : framesPerSecond;
 
-        if (frameTimer >= 1f / framesPerSecond)
+        if (frameTimer >= 1f / fps)
         {
             frameTimer = 0f;
-            frameIndex = (frameIndex + 1) % currentFrames.Length;
+            // a cast pose holds its last frame instead of looping
+            frameIndex = casting ? Mathf.Min(frameIndex + 1, currentFrames.Length - 1) : (frameIndex + 1) % currentFrames.Length;
             ShowFrame();
         }
     }

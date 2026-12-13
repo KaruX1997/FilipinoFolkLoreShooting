@@ -57,6 +57,7 @@ public class EnemyStatus : MonoBehaviour
         lookRenderer = look != null ? look.GetComponent<SpriteRenderer>() : null;
     }
 
+    public bool IsBurning => burnLeft > 0f;
     public bool IsPoisoned => poisonLeft > 0f && poisonDamage > 0;
 
     public void Burn(int damagePerTick, float seconds)

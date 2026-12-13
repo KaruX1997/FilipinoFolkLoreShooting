@@ -15,13 +15,10 @@ public class StageGateScreen : MonoBehaviour
     {
         "Forest Edge", "Enchanted Forest", "Old Ruins", "Cave Ruins",
         "Volcano Slopes", "Lava Core", "Graveyard", "Catacombs",
-        "Snow Field", "Frozen Cave", "Curse Land", "Dracula's Castle"
+        "Snow Field", "Frozen Cave", "Aswang's Castle", "Curse Land"
     };
 
-    private static readonly Color Ink = new Color(0.25f, 0.14f, 0.1f, 1f);
-    private static readonly Color Faded = new Color(0.45f, 0.4f, 0.36f, 1f);
-
-    private static readonly string[] ButtonNames = { "START", "FIGHT", "ELITE", "BOSS" };
+    private static readonly string[] ButtonNames = { "CAMP", "FIGHT", "ELITE", "BOSS" };
     private static readonly RoomType[] ButtonRooms = { RoomType.Start, RoomType.Combat, RoomType.Elite, RoomType.Boss };
 
     private RoomManager manager;
@@ -69,83 +66,128 @@ public class StageGateScreen : MonoBehaviour
         canvasObject.AddComponent<GraphicRaycaster>();
         Transform root = canvasObject.transform;
 
-        Image shade = RoomIntro.NewImage("Shade", root, null);
-        RoomIntro.Stretch(shade.rectTransform);
-        shade.color = new Color(0f, 0f, 0f, 0.65f);
-
-        Box("Board", root, paper, 0f, -20f, 1220f, 640f);
-        Image ribbon = Box("Ribbon", root, ribbonSprite, 0f, 300f, 600f, 115f);
-        ribbon.pixelsPerUnitMultiplier = 1.4f;
-        Text("Title", root, "STAGE GATE", Color.white, 46f, 0f, 302f, 420f, 64f);
-        Text("Hint", root, "Visit any stage to look at its map and monsters", Ink, 22f, 0f, 232f, 900f, 30f);
+        UIKit.Shade(root);
+        UIKit.Panel(root, new Vector2(0f, -14f), new Vector2(1230f, 660f));
+        UIKit.Title(root, "STAGE GATE", 306f, 380f);
+        UIKit.Text(root, "Jump to any stage: its camp, a fight, the Elite or the Boss.", UIKit.Muted, 15f, new Vector2(0f, 258f), new Vector2(900f, 22f)).fontStyle = FontStyles.Italic;
 
         int built = manager.dungeons != null ? manager.dungeons.Length : 0;
         int total = Mathf.Max(PlannedStages.Length, built);
+        int perColumn = (total + 1) / 2;
+        int current = manager.CurrentDungeonNumber;
 
         for (int i = 0; i < total; i++)
         {
-            int column = i < (total + 1) / 2 ? 0 : 1;
-            int row = column == 0 ? i : i - (total + 1) / 2;
-            float x = column == 0 ? -300f : 300f;
-            float y = 185f - row * 76f;
-
+            int column = i < perColumn ? 0 : 1;
+            int row = column == 0 ? i : i - perColumn;
+            Vector2 at = new Vector2(column == 0 ? -298f : 298f, 205f - row * 82f);
             bool isBuilt = i < built;
-            string name = isBuilt ? manager.dungeons[i].dungeonName : PlannedStages[i];
-            if (isBuilt)
-            {
-                // Built: name on the left half of the line, weak/resist chart on the right half.
-                Text("Stage" + (i + 1), root, (i + 1) + ". " + name, Ink, 22f, x - 150f, y + 16f, 220f, 28f).alignment = TextAlignmentOptions.Left;
-            }
-            else Text("Stage" + (i + 1), root, (i + 1) + ". " + name, Faded, 22f, x, y + 16f, 520f, 28f);
-
-            if (!isBuilt)
-            {
-                Text("Soon" + (i + 1), root, "coming soon", Faded, 18f, x, y - 14f, 520f, 26f);
-                continue;
-            }
-
-            // Weak / resist elements, on the right of the stage name, so you can pick your gear first.
-            {
-                TextMeshProUGUI chart = Text("Elements" + (i + 1), root, ElementChart.Describe(i + 1), Ink, 15f, x + 110f, y + 16f, 300f, 26f);
-                chart.alignment = TextAlignmentOptions.Right;
-            }
-
-            for (int b = 0; b < ButtonNames.Length; b++)
-            {
-                int stageNumber = i + 1;
-                RoomType room = ButtonRooms[b];
-                Image button = Box(ButtonNames[b], root, paper, x - 186f + b * 124f, y - 16f, 114f, 32f);
-                button.pixelsPerUnitMultiplier = 3f;
-                button.color = b == 3 ? new Color(1f, 0.75f, 0.7f, 1f) : b == 2 ? new Color(1f, 0.88f, 0.65f, 1f) : new Color(1f, 0.95f, 0.85f, 1f);
-                button.raycastTarget = true;
-                Button click = button.gameObject.AddComponent<Button>();
-                click.navigation = new Navigation { mode = Navigation.Mode.None };
-                click.onClick.AddListener(() => Go(stageNumber, room));
-                Text("Label", button.transform, ButtonNames[b], Ink, 16f, 0f, 1f, 104f, 26f);
-            }
+            DungeonConfig stage = isBuilt ? manager.dungeons[i] : null;
+            StageCard(root, i + 1, stage, at, i + 1 == current);
         }
 
-        Image leave = Box("Leave", root, ribbonSprite, 0f, -312f, 300f, 66f);
-        leave.pixelsPerUnitMultiplier = 2.4f;
-        leave.raycastTarget = true;
-        leave.gameObject.AddComponent<Button>().onClick.AddListener(() => Destroy(gameObject));
-        Text("LeaveText", leave.transform, "CLOSE (Esc)", Color.white, 22f, 0f, 2f, 180f, 36f);
+        // ONE shrine (the Rest & Upgrade Hub of the stage you're on), not one per stage.
+        UIKit.Button(root, "SHRINE  (rest + shop)", new Vector2(-150f, -300f), new Vector2(270f, 46f), UIKit.Purple,
+                     () => Go(manager.CurrentDungeonNumber, RoomType.Shop), 17f);
+        UIKit.Button(root, "CLOSE  (Esc)", new Vector2(150f, -300f), new Vector2(270f, 46f), UIKit.Stone, () => Destroy(gameObject), 17f);
     }
 
-    private static Image Box(string name, Transform parent, Sprite sprite, float x, float y, float width, float height)
+    private static readonly Color[] ButtonColours =
     {
-        Image image = RoomIntro.NewImage(name, parent, sprite);
-        image.type = Image.Type.Sliced;
-        RoomIntro.Place(image.rectTransform, new Vector2(x, y), new Vector2(width, height));
-        return image;
+        new Color(0.3f, 0.52f, 0.32f, 1f), new Color(0.45f, 0.4f, 0.36f, 1f), new Color(0.46f, 0.24f, 0.66f, 1f), new Color(0.66f, 0.16f, 0.12f, 1f)
+    };
+
+    // One stage: theme strip, number, its boss on a glow, name, WEAK / RESIST medallions, CAMP / FIGHT / ELITE / BOSS.
+    private void StageCard(Transform root, int number, DungeonConfig stage, Vector2 at, bool here)
+    {
+        const float w = 572f, h = 76f;
+        Color theme = StageTheme.Glow(number);
+        Image back = UIKit.Slot(root, at, new Vector2(w, h), stage != null ? Color.Lerp(new Color(0.45f, 0.38f, 0.34f, 1f), theme, 0.12f) : new Color(0.3f, 0.27f, 0.25f, 1f));
+        Transform t = back.transform;
+        if (here) UIKit.Sliced("Rim", t, UIKit.Rim, Vector2.zero, new Vector2(w + 6f, h + 6f), UIKit.Gold);
+        UIKit.Sliced("Strip", t, null, new Vector2(-w / 2f + 6f, 0f), new Vector2(5f, h - 12f), stage != null ? theme : UIKit.Stone);
+
+        Image badge = UIKit.Sliced("Badge", t, UIKit.Pill, new Vector2(-w / 2f + 30f, 0f), new Vector2(32f, 30f), here ? UIKit.Red : new Color(0.3f, 0.22f, 0.16f, 1f));
+        UIKit.Text(badge.transform, number.ToString(), UIKit.Gold, 16f, new Vector2(0f, 1f), new Vector2(30f, 26f));
+
+        string name = stage != null ? stage.dungeonName : PlannedStages[number - 1];
+        if (stage == null)
+        {
+            UIKit.Text(t, name, UIKit.Muted, 18f, new Vector2(-60f, 8f), new Vector2(300f, 24f)).alignment = TextAlignmentOptions.MidlineLeft;
+            UIKit.Text(t, "coming soon", UIKit.Muted, 13f, new Vector2(-60f, -14f), new Vector2(300f, 18f)).alignment = TextAlignmentOptions.MidlineLeft;
+            return;
+        }
+
+        // The stage's boss, small, on a glow in the theme colour.
+        UIKit.Glow(t, new Vector2(-w / 2f + 82f, -2f), new Vector2(70f, 60f), new Color(theme.r, theme.g, theme.b, 0.45f));
+        Image face = UIKit.Picture(t, BossSprite(stage.bossPrefab), new Vector2(-w / 2f + 82f, 0f), new Vector2(54f, 54f));
+        face.color = BossTint(stage.bossPrefab);
+
+        TextMeshProUGUI title = UIKit.Text(t, name, Color.Lerp(theme, Color.white, 0.45f), 18f, new Vector2(-w / 2f + 230f, 18f), new Vector2(240f, 24f));
+        title.alignment = TextAlignmentOptions.MidlineLeft;
+        if (here) UIKit.Chip(t, "YOU", new Vector2(w / 2f - 38f, -16f), new Vector2(60f, 18f), new Color(0.25f, 0.5f, 0.22f, 1f), 10f);
+
+        // WEAK / RESIST medallions, top right.
+        ElementMarks(t, "WEAK", ElementChart.WeakOf(number), new Vector2(w / 2f - 150f, 18f), UIKit.Red);
+        ElementMarks(t, "RES", ElementChart.ResistOf(number), new Vector2(w / 2f - 56f, 18f), UIKit.Stone);
+
+        for (int b = 0; b < ButtonNames.Length; b++)
+        {
+            int stageNumber = number;
+            RoomType room = ButtonRooms[b];
+            UIKit.Button(t, ButtonNames[b], new Vector2(-w / 2f + 172f + b * 92f, -16f), new Vector2(86f, 28f), ButtonColours[b],
+                         () => Go(stageNumber, room), 13f);
+        }
     }
 
-    private static TextMeshProUGUI Text(string name, Transform parent, string content, Color color, float size,
-                                        float x, float y, float width, float height)
+    private void ElementMarks(Transform parent, string caption, Element[] elements, Vector2 at, Color colour)
     {
-        TextMeshProUGUI text = RoomIntro.NewText(name, parent, color, size);
-        text.text = content;
-        RoomIntro.Place(text.rectTransform, new Vector2(x, y), new Vector2(width, height));
-        return text;
+        UIKit.Chip(parent, caption, at + new Vector2(-34f, 0f), new Vector2(38f, 16f), colour, 9f);
+        if (elements == null) return;
+        for (int k = 0; k < elements.Length && k < 2; k++)
+        {
+            Sprite emblem = EmblemOf(elements[k]);
+            UIKit.Picture(parent, emblem != null ? emblem : GearForge.Icon(elements[k]), at + new Vector2(-2f + k * 22f, 0f), new Vector2(20f, 20f));
+        }
+    }
+
+    // The magic book's element medallions (RoomManager.bookSprites.emblems), same order as MagicBook.Emblem.
+    private Sprite EmblemOf(Element element)
+    {
+        int index;
+        switch (element)
+        {
+            case Element.Fire: index = 0; break;
+            case Element.Water: index = 1; break;
+            case Element.Earth: index = 2; break;
+            case Element.Wind: index = 3; break;
+            case Element.Ice: index = 8; break;
+            case Element.Lightning: index = 9; break;
+            case Element.Poison: index = 10; break;
+            case Element.Light: index = 11; break;
+            case Element.Dark: index = 12; break;
+            case Element.Death: index = 13; break;
+            case Element.Blood: index = 14; break;
+            case Element.Spirit: index = 15; break;
+            default: return null;
+        }
+        Sprite[] emblems = manager.bookSprites != null ? manager.bookSprites.emblems : null;
+        return emblems != null && index < emblems.Length ? emblems[index] : null;
+    }
+
+    private static Sprite BossSprite(GameObject prefab)
+    {
+        if (prefab == null) return null;
+        EnemySpriteAnimator animator = prefab.GetComponentInChildren<EnemySpriteAnimator>(true);
+        if (animator != null && animator.idleFrames != null && animator.idleFrames.Length > 0) return animator.idleFrames[0];
+        SpriteRenderer r = prefab.GetComponentInChildren<SpriteRenderer>(true);
+        return r != null ? r.sprite : null;
+    }
+
+    private static Color BossTint(GameObject prefab)
+    {
+        EnemySpriteAnimator animator = prefab != null ? prefab.GetComponentInChildren<EnemySpriteAnimator>(true) : null;
+        SpriteRenderer renderer = animator != null ? animator.GetComponent<SpriteRenderer>() : null;
+        return renderer != null ? renderer.color : Color.white;
     }
 }

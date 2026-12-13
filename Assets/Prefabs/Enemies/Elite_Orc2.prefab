@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 500000098}
   - component: {fileID: 8173538152702532893}
   - component: {fileID: 7805359210103341082}
   - component: {fileID: -3088278899935681607}
@@ -1063,8 +1064,193 @@ MonoBehaviour:
   - {fileID: 203177524040074501, guid: 7169e2445a009411ab7668d87065d373, type: 3}
   - {fileID: 277805402162261553, guid: 7169e2445a009411ab7668d87065d373, type: 3}
   - {fileID: 1033212584375497304, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+  hurtFrames:
+  - {fileID: 499171205395268716, guid: e9b883e2f5cfe4472984a9e84f304646, type: 3}
+  - {fileID: 138768441321633184, guid: e9b883e2f5cfe4472984a9e84f304646, type: 3}
+  - {fileID: 451965362159305555, guid: e9b883e2f5cfe4472984a9e84f304646, type: 3}
+  - {fileID: 43899433946044755, guid: e9b883e2f5cfe4472984a9e84f304646, type: 3}
+  - {fileID: 727308581739494641, guid: e9b883e2f5cfe4472984a9e84f304646, type: 3}
+  - {fileID: 624234193741992724, guid: e9b883e2f5cfe4472984a9e84f304646, type: 3}
+  deathFrames:
+  - {fileID: 277161121594133020, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 1118418664249949714, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 569779337848965366, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 1088310376599171959, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 474024150699188619, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 749620201403051827, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 246469251344662085, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
+  - {fileID: 25115673244579230, guid: a48898ebe449e4f9687a5e56b48895da, type: 3}
   framesPerSecond: 10
   attackDuration: 0.4
   visualScale: 2.0
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466046655860850945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Dobleng Sugod
+    kind: 2
+    frames:
+    - {fileID: 77155946518958635, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 133271395747635087, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 143565227350481223, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 1147744115286694939, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 542635536294229359, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 1072627397225974872, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 1115525081710721673, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    - {fileID: 820657968149082548, guid: eef449c1cc28d41ac863a9da761abae6, type: 3}
+    fx: []
+    effect: 
+    fxScale: 1
+    fxSpin: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    fps: 12
+    cooldown: 8
+    range: 6
+    windup: 0.8
+    damage: 14
+    count: 1
+    spread: 30
+    radius: 0.7
+    speed: 11
+    element: 0
+    status: 0
+    control: 1
+    power: 1.5
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 1
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  - name: Sigaw ng Digmaan
+    kind: 17
+    frames:
+    - {fileID: 1015168293218807760, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 419268635630019170, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 535350762736876272, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 400630071169597279, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 392285225714869281, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 203177524040074501, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 277805402162261553, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 1033212584375497304, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    fx: []
+    effect: fireBurst2
+    fxScale: 1.4
+    fxSpin: 0
+    color: {r: 1.0, g: 0.6, b: 0.3, a: 1}
+    fps: 12
+    cooldown: 14
+    range: 9
+    windup: 0.7
+    damage: 0
+    count: 1
+    spread: 30
+    radius: 6
+    speed: 7
+    element: 0
+    status: 5
+    control: 0
+    power: 1.4
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 1
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  - name: Bagsak ng Kapitan
+    kind: 3
+    frames:
+    - {fileID: 1015168293218807760, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 419268635630019170, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 535350762736876272, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 400630071169597279, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 392285225714869281, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 203177524040074501, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 277805402162261553, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    - {fileID: 1033212584375497304, guid: 7169e2445a009411ab7668d87065d373, type: 3}
+    fx: []
+    effect: rockSpikes
+    fxScale: 1.2
+    fxSpin: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    fps: 12
+    cooldown: 11
+    range: 7
+    windup: 0.9
+    damage: 18
+    count: 1
+    spread: 30
+    radius: 1.6
+    speed: 7
+    element: 7
+    status: 0
+    control: 1
+    power: 2.5
+    extra: dust2
+    shake: 0.35
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 1
+    signature: 1
+    onDeath: 0
+    cureSprout: 0
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}

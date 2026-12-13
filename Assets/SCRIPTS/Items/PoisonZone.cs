@@ -17,11 +17,21 @@ public class PoisonZone : MonoBehaviour
     private static PoisonZone newest;
     public static float TimeLeft => newest != null ? Mathf.Max(0f, newest.durationTimer) : 0f;
 
+    public float rootSeconds = 0.6f;   // the net pins every enemy it lands on (bosses shorter, EnemyStatus)
+
     void Start()
     {
         durationTimer = zoneDuration;
         newest = this;
         tickTimer = tickInterval;
+
+        // Lambat lands: everything under it is caught for a moment, then stays slowed.
+        Collider2D zone = GetComponent<Collider2D>();
+        float radius = zone != null ? Mathf.Max(zone.bounds.extents.x, zone.bounds.extents.y) : 1.5f;
+        if (rootSeconds > 0f)
+            foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, radius))
+                if (hit.CompareTag("Enemy") && hit.GetComponent<EnemyHealth>() != null)
+                    EnemyStatus.On(hit.gameObject).Stun(rootSeconds);
     }
 
     void Update()

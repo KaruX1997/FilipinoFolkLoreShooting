@@ -83,6 +83,15 @@ public class CharacterSelectManager : MonoBehaviour
 
     void Start()
     {
+        // Hero card lines from HeroTexts (the scene's copy can be stale).
+        string[] cards = { "HeroCard_Bagani", "HeroCard_Pintados", "HeroCard_Babaylan" };
+        for (int i = 0; i < cards.Length; i++)
+        {
+            GameObject card = GameObject.Find(cards[i]);
+            Transform desc = card != null ? card.transform.Find("Description") : null;
+            TMPro.TextMeshProUGUI text = desc != null ? desc.GetComponent<TMPro.TextMeshProUGUI>() : null;
+            if (text != null) text.text = HeroTexts.All[i].card;
+        }
         if (baganiSprite != null) baganiSprite.SetActive(false);
         if (pintadosSprite != null) pintadosSprite.SetActive(false);
         if (babaylanSprite != null) babaylanSprite.SetActive(false);
@@ -130,6 +139,8 @@ public class CharacterSelectManager : MonoBehaviour
 
     void Update()
     {
+        // Retry after dying (Room/StageRetry): pick the same hero again by itself.
+        if (!selected && StageRetry.Pending) { SelectHero(StageRetry.Hero); return; }
         if (selected || HeroInfoPopup.IsOpen) return;
 
         if (Input.GetKeyDown(KeyCode.Alpha1))

@@ -60,10 +60,20 @@ public class HeroHUD : MonoBehaviour
         public RectTransform box;
         public Image back, icon, dark;
         public TextMeshProUGUI status;
+        public Image chip;                    // coloured pill behind the READY / NEED text
         public float longest;                 // the timer's starting value
+        public float blockedUntil;            // red flash after a press that couldn't fire
     }
 
     private CharacterSelectManager select;
+    private string anitoShown;
+
+    public static Sprite AnitoFace(GameObject prefab)
+    {
+        if (prefab == null) return null;
+        EnemySpriteAnimator a = prefab.GetComponentInChildren<EnemySpriteAnimator>(true);
+        return a != null && a.idleFrames != null && a.idleFrames.Length > 0 ? a.idleFrames[0] : null;
+    }
     private HeroInfo hero;
     private PlayerHealth health;
     private PlayerEnergy energy;
@@ -73,6 +83,11 @@ public class HeroHUD : MonoBehaviour
     private SkillSplash splash;
     private Image hpFill, energyFill;
     private TextMeshProUGUI hpText, energyText, goldText, placeText, statsText;
+    // Stage / room strip under the panel (gradient in the stage's theme colour).
+    private Image stripBack, stripShine, stageChip, roomChip;
+    private TextMeshProUGUI stageNumberText, roomChipText;
+    private Image[] pips;
+    private string placeShown;
     private PlayerStats stats;
     private SkillSlot slotQ, slotE;
 
@@ -81,6 +96,7 @@ public class HeroHUD : MonoBehaviour
     void Awake()
     {
         instance = this;
+        HeroTexts.Apply(heroes);   // names / texts come from code, not the scene
     }
 
     public HeroInfo Info(int heroNumber)
@@ -126,6 +142,25 @@ public class HeroHUD : MonoBehaviour
         slot.box.localScale = Vector3.one * 1.25f;
     }
 
+    // A skill key was pressed but the skill can't go off (not enough energy, already on, HP full...).
+    // Before this the press did nothing at all, which looked like a broken key.
+    private float lastBlocked;
+    public static void SkillBlocked(KeyCode key, string why)
+    {
+        if (instance == null || instance.health == null) return;
+        if (Time.unscaledTime - instance.lastBlocked < 0.35f) return;
+        instance.lastBlocked = Time.unscaledTime;
+        DamagePopup.ShowAbove(instance.health, why, new Color(1f, 0.55f, 0.45f, 1f));
+        SkillSlot slot = key == KeyCode.Q ? instance.slotQ : instance.slotE;
+        if (slot != null && slot.box != null)
+        {
+            slot.box.localScale = Vector3.one * 0.85f;   // a small "no" bump (UpdateSlot eases it back)
+            slot.blockedUntil = Time.unscaledTime + 0.3f;
+        }
+    }
+
+    public static string Need(float cost) => "NEED " + Mathf.CeilToInt(cost) + " " + (instance != null && instance.oldHud != null ? instance.oldHud.energyLabel.ToUpper() : "ENERGY");
+
     // With a special sword/bow on, the Q slot shows the weapon's skill (icon, cost, cooldown).
     private WeaponSkill weaponSkill;
     private float defaultQCost;
@@ -166,7 +201,7 @@ public class HeroHUD : MonoBehaviour
         {
             case 1: return q ? m.meleeAttack.specialEnergyCost : m.shield.shieldEnergyCost;
             case 2: return q ? m.pintadosSkill.skillEnergyCost : m.poisonThrow.skillEnergyCost;
-            default: return q ? m.babaylanSkill.skillManaCost : m.summonPet.skillManaCost;
+            default: return q ? m.babaylanSkill.skillManaCost : m.summonPet.CurrentCost;
         }
     }
 
@@ -187,12 +222,73 @@ public class HeroHUD : MonoBehaviour
 
         if (currency != null) goldText.text = currency.relics.ToString();
         if (stats == null) stats = health.GetComponent<PlayerStats>();
-        if (stats != null) statsText.text = "STR " + stats.strength + "  INT " + stats.intelligence + "  DEX " + stats.dexterity;
-        placeText.text = oldHud.dungeonText.text + "   |   " + oldHud.roomText.text + "";
+        if (stats != null) statsText.text = "<color=#FF8A70>STR</color> " + stats.Base(PlayerStats.Stat.STR) + "  <color=#7FB2FF>INT</color> " + stats.Base(PlayerStats.Stat.INT)
+            + "  <color=#8FE07A>DEX</color> " + stats.Base(PlayerStats.Stat.DEX) + "   <color=#C9A2FF>KRISTAL " + CrystalBank.Count + "</color>";
+        UpdatePlace();
+
+        // Babaylan: the E slot follows the Anito picked in the book (its cost and its face).
+        if (select != null && select.summonPet != null && select.summonPet.enabled && slotE != null)
+        {
+            slotE.cost = select.summonPet.CurrentCost;
+            if (anitoShown != AnitoRoster.Chosen)
+            {
+                anitoShown = AnitoRoster.Chosen;
+                Sprite face = AnitoFace(AnitoRoster.Find(anitoShown));
+                if (face != null && slotE.icon != null) { slotE.icon.sprite = face; slotE.icon.preserveAspect = true; slotE.icon.color = AnitoAlly.SpiritTint; }
+            }
+        }
 
         UpdateWeaponQ();
         UpdateSlot(slotQ);
         UpdateSlot(slotE);
+    }
+
+    // The stage strip: theme colour, number, name, path pips (camp - fights - boss) and a chip for this room.
+    private void UpdatePlace()
+    {
+        RoomManager rooms = GetComponent<RoomManager>();
+        if (rooms == null || stripBack == null) return;
+        int stage = rooms.CurrentDungeonNumber;
+        RoomType type = rooms.CurrentRoomType;
+        string key = stage + "|" + type + "|" + rooms.CurrentRoomNumber + "|" + rooms.RoomsBeforeBoss;
+        if (key == placeShown) return;
+        placeShown = key;
+
+        Color theme = StageTheme.Glow(stage);
+        Color deep = UIKit.Dim(theme, 0.32f);
+        stripBack.sprite = UIKit.Gradient(UIKit.Alpha(deep, 0.95f), UIKit.Alpha(deep, 0.35f), true, 8f);
+        stageChip.color = UIKit.Dim(theme, 0.6f);
+        stageNumberText.text = "STAGE " + stage;
+        placeText.text = rooms.CurrentStageName;
+        placeText.color = Color.Lerp(theme, Color.white, 0.55f);
+
+        string label; Color chip;
+        switch (type)
+        {
+            case RoomType.Start: label = "CAMP"; chip = new Color(0.25f, 0.5f, 0.75f, 1f); break;
+            case RoomType.Boss: label = "BOSS"; chip = new Color(0.75f, 0.12f, 0.1f, 1f); break;
+            case RoomType.Elite: label = "ELITE"; chip = new Color(0.5f, 0.22f, 0.7f, 1f); break;
+            case RoomType.Shop: label = "SHRINE"; chip = new Color(0.75f, 0.55f, 0.15f, 1f); break;
+            case RoomType.Treasure: label = "TREASURE"; chip = new Color(0.8f, 0.62f, 0.12f, 1f); break;
+            default: label = "FIGHT " + rooms.CurrentRoomNumber + "/" + rooms.RoomsBeforeBoss; chip = new Color(0.42f, 0.4f, 0.38f, 1f); break;
+        }
+        roomChip.color = chip;
+        roomChipText.text = label;
+
+        // Pips: one per fight room + the boss; lit up to where you are.
+        int fights = Mathf.Max(1, rooms.RoomsBeforeBoss);
+        int at = type == RoomType.Start ? 0 : type == RoomType.Boss ? fights + 1 : Mathf.Clamp(rooms.CurrentRoomNumber, 0, fights);
+        int count = Mathf.Min(pips.Length, fights + 1);
+        for (int i = 0; i < pips.Length; i++)
+        {
+            pips[i].gameObject.SetActive(i < count);
+            bool boss = i == count - 1;
+            bool done = i + 1 < at || (type == RoomType.Boss && !boss);
+            bool here = i + 1 == at;
+            pips[i].color = here ? (boss ? new Color(1f, 0.35f, 0.3f, 1f) : Color.Lerp(theme, Color.white, 0.4f))
+                          : done ? UIKit.Alpha(theme, 0.85f) : new Color(1f, 1f, 1f, boss ? 0.35f : 0.2f);
+            pips[i].rectTransform.sizeDelta = Vector2.one * (here ? 13f : boss ? 11f : 9f);
+        }
     }
 
     // Slides smoothly to the new value.
@@ -215,9 +311,12 @@ public class HeroHUD : MonoBehaviour
 
         bool active = left > 0f || on;
         slot.back.color = active ? new Color(1f, 0.9f, 0.4f, 1f) : canCast ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f);
+        if (Time.unscaledTime < slot.blockedUntil) slot.back.color = new Color(1f, 0.4f, 0.35f, 1f);
         slot.icon.color = active || canCast ? Color.white : new Color(1f, 1f, 1f, 0.45f);
         slot.status.text = left > 0f ? left.ToString("0.0") + "s" : on ? "ACTIVE" : canCast ? "READY" : "NEED " + slot.cost;
-        slot.status.color = active ? new Color(1f, 0.9f, 0.4f, 1f) : canCast ? new Color(0.7f, 1f, 0.7f, 1f) : new Color(1f, 0.6f, 0.6f, 1f);
+        slot.status.color = Color.white;
+        if (slot.chip != null)
+            slot.chip.color = active ? new Color(0.78f, 0.58f, 0.12f, 0.95f) : canCast ? new Color(0.22f, 0.55f, 0.25f, 0.95f) : new Color(0.6f, 0.18f, 0.15f, 0.95f);
     }
 
     // ---------------------------------------------------------------- building the panel
@@ -253,10 +352,23 @@ public class HeroHUD : MonoBehaviour
         statsText = Text("Stats", root, 17f, new Color(0.85f, 0.85f, 0.95f, 1f), 122f, -51f, 170f, 24f);
         statsText.alignment = TextAlignmentOptions.Left;
 
-        // Stage and room, on a dark strip under the panel.
-        Image strip = Box("Strip", root, null, 0f, -92f, 400f, 30f, Image.Type.Simple);
-        strip.color = new Color(0.1f, 0.1f, 0.14f, 0.75f);
-        placeText = Text("Place", root, 18f, Color.white, 0f, -92f, 390f, 26f);
+        // Stage and room: a gradient strip in the stage's colour, STAGE badge, name, path pips, room chip.
+        stripBack = Box("Strip", root, UIKit.Gradient(Color.white, Color.white, true, 8f), 0f, -94f, 410f, 34f, Image.Type.Simple);
+        stripShine = Box("StripShine", root, UIKit.Gradient(new Color(1f, 1f, 1f, 0.28f), new Color(1f, 1f, 1f, 0f), false, 6f), 0f, -86f, 404f, 14f, Image.Type.Simple);
+        Image rim = Box("StripRim", root, UIKit.Rim, 0f, -94f, 412f, 36f, Image.Type.Sliced);
+        rim.color = UIKit.Alpha(UIKit.Gold, 0.55f);
+        stageChip = Box("StageChip", root, UIKit.Pill, -160f, -94f, 82f, 26f, Image.Type.Sliced);
+        stageNumberText = Text("StageNo", stageChip.transform, 14f, Color.white, 0f, 1f, 76f, 22f);
+        stageNumberText.fontStyle = FontStyles.Bold;
+        placeText = Text("Place", root, 16f, Color.white, -38f, -94f, 160f, 26f);
+        placeText.alignment = TextAlignmentOptions.MidlineLeft;
+        placeText.fontStyle = FontStyles.Bold;
+        pips = new Image[4];
+        for (int i = 0; i < pips.Length; i++)
+            pips[i] = Box("Pip" + i, root, MonsterSkillFX.Disc(), 62f + i * 15f, -94f, 10f, 10f, Image.Type.Simple);
+        roomChip = Box("RoomChip", root, UIKit.Pill, 160f, -94f, 84f, 26f, Image.Type.Sliced);
+        roomChipText = Text("RoomChip", roomChip.transform, 13f, Color.white, 0f, 1f, 78f, 22f);
+        roomChipText.fontStyle = FontStyles.Bold;
 
         // BAYONG (bag) button just right of the panel: click it or press I (cleared rooms only).
         RoomManager rooms = GetComponent<RoomManager>();
@@ -299,11 +411,14 @@ public class HeroHUD : MonoBehaviour
         }
         else
         {
+            slotQ.timeLeft = () => select.babaylanSkill != null ? select.babaylanSkill.TimeLeft : 0f;
             slotE.isOn = () => select.summonPet.HasPet;
+            slotE.timeLeft = () => AnitoAlly.Current != null ? AnitoAlly.Current.UltimateLeft : 0f;   // ultimate cooldown
         }
 
         splash = canvasObject.AddComponent<SkillSplash>();
-        splash.Setup(panelSprite, ribbonSprite, swordSprite);
+        // The flying sword only suits Bagani; on Pintados / Babaylan it read as a big arrow behind the face.
+        splash.Setup(panelSprite, ribbonSprite, heroNumber == 1 ? swordSprite : null);
     }
 
     private Image Bar(RectTransform root, float y, Color color, out TextMeshProUGUI label)
@@ -340,7 +455,9 @@ public class HeroHUD : MonoBehaviour
         TextMeshProUGUI keyText = Text("Key", slot.box, 24f, Color.white, -24f, 26f, 28f, 28f);
         keyText.text = key;
 
-        slot.status = Text("Status", root, 17f, Color.white, x, PotionBar.RowY - 55f, 96f, 24f);
+        slot.chip = Box("StatusChip", root, UIKit.Pill, x, PotionBar.RowY - 55f, 88f, 22f, Image.Type.Sliced);
+        slot.status = Text("Status", root, 14f, Color.white, x, PotionBar.RowY - 54f, 84f, 20f);
+        slot.status.fontStyle = FontStyles.Bold;
         return slot;
     }
 

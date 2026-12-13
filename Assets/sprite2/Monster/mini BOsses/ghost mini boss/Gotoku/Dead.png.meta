@@ -3,56 +3,20 @@ guid: fafeccd6e9a0e45fdb4dafc3b63ac983
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2649847697073447219
-    second: Dead_0
+      213: 1083139424783123737
+    second: Elite_Gotoku_death_0
   - first:
-      213: -8293461521501190705
-    second: Dead_1
+      213: 1037534050329160686
+    second: Elite_Gotoku_death_1
   - first:
-      213: -1631342717326862633
-    second: Dead_2
+      213: 912079472691508757
+    second: Elite_Gotoku_death_2
   - first:
-      213: -3927913518680497933
-    second: Dead_3
+      213: 297514533658904132
+    second: Elite_Gotoku_death_3
   - first:
-      213: -1057675302478342458
-    second: Dead_4
-  - first:
-      213: -7954960911384535938
-    second: Dead_5
-  - first:
-      213: -1451345828014226549
-    second: Dead_6
-  - first:
-      213: -2214552090018719568
-    second: Dead_7
-  - first:
-      213: -8629073497498026496
-    second: Dead_8
-  - first:
-      213: 7690500479702966033
-    second: Dead_9
-  - first:
-      213: 1563200991656865400
-    second: Dead_10
-  - first:
-      213: 8237937431785053145
-    second: Dead_11
-  - first:
-      213: 2997290389361952000
-    second: Dead_12
-  - first:
-      213: 4942476526513585314
-    second: Dead_13
-  - first:
-      213: 2881778980199032837
-    second: Dead_14
-  - first:
-      213: 5058045045001801558
-    second: Dead_15
-  - first:
-      213: 4040790378147729158
-    second: Dead_16
+      213: 1043613852084817551
+    second: Elite_Gotoku_death_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -82,10 +46,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -96,10 +60,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -120,10 +84,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -133,10 +97,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -146,10 +110,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -161,377 +125,113 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dead_0
+      name: Elite_Gotoku_death_0
       rect:
         serializedVersion: 2
-        x: 26
+        x: 0
         y: 0
-        width: 58
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4961, y: 0.2891}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 33123f4e07626c420800000000000000
-      internalID: 2649847697073447219
+      spriteID: 8587a6ccb7a2268991fe1009baa6107f
+      internalID: 1083139424783123737
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dead_1
+      name: Elite_Gotoku_death_1
       rect:
         serializedVersion: 2
-        x: 152
+        x: 128
         y: 0
-        width: 63
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4961, y: 0.2891}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fc50d84dfa4b7ec80800000000000000
-      internalID: -8293461521501190705
+      spriteID: aef52e71e7c8d035c5344ebe8ec8a32e
+      internalID: 1037534050329160686
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dead_2
+      name: Elite_Gotoku_death_2
       rect:
         serializedVersion: 2
-        x: 284
-        y: 36
-        width: 47
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d6dfca117e4c59e0800000000000000
-      internalID: -1631342717326862633
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_3
-      rect:
-        serializedVersion: 2
-        x: 285
-        y: 26
-        width: 58
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3f0289a377f3d79c0800000000000000
-      internalID: -3927913518680497933
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_4
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 20
-        width: 39
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6c6131c8ae16251f0800000000000000
-      internalID: -1057675302478342458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_5
-      rect:
-        serializedVersion: 2
-        x: 297
+        x: 256
         y: 0
-        width: 36
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4961, y: 0.2891}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e7c9ec2c23d4a9190800000000000000
-      internalID: -7954960911384535938
+      spriteID: 9bfe87374bbb9ab1fe935ed8957011f3
+      internalID: 912079472691508757
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dead_6
+      name: Elite_Gotoku_death_3
       rect:
         serializedVersion: 2
-        x: 298
-        y: 12
-        width: 38
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8387f2b8a8cbdbe0800000000000000
-      internalID: -1451345828014226549
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_7
-      rect:
-        serializedVersion: 2
-        x: 324
-        y: 36
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0b8d5d97b945441e0800000000000000
-      internalID: -2214552090018719568
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_8
-      rect:
-        serializedVersion: 2
-        x: 413
-        y: 29
-        width: 49
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00e74e07f5f5f3880800000000000000
-      internalID: -8629073497498026496
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_9
-      rect:
-        serializedVersion: 2
-        x: 415
-        y: 49
-        width: 39
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 11f9aa5b0752aba60800000000000000
-      internalID: 7690500479702966033
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_10
-      rect:
-        serializedVersion: 2
-        x: 416
-        y: 18
-        width: 42
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 87eee3c050b91b510800000000000000
-      internalID: 1563200991656865400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_11
-      rect:
-        serializedVersion: 2
-        x: 422
-        y: 43
-        width: 28
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9db117f9278035270800000000000000
-      internalID: 8237937431785053145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_12
-      rect:
-        serializedVersion: 2
-        x: 422
-        y: 38
-        width: 26
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0058c929ab3889920800000000000000
-      internalID: 2997290389361952000
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_13
-      rect:
-        serializedVersion: 2
-        x: 425
+        x: 384
         y: 0
-        width: 33
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4961, y: 0.2891}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2ac7c89e634379440800000000000000
-      internalID: 4942476526513585314
+      spriteID: 816f3058405ac22c3bff91721eb98c6c
+      internalID: 297514533658904132
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dead_14
+      name: Elite_Gotoku_death_4
       rect:
         serializedVersion: 2
-        x: 429
-        y: 12
-        width: 35
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 50863f3d6b22ef720800000000000000
-      internalID: 2881778980199032837
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_15
-      rect:
-        serializedVersion: 2
-        x: 444
+        x: 512
         y: 0
-        width: 15
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4961, y: 0.2891}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 65fc1457b29c13640800000000000000
-      internalID: 5058045045001801558
+      spriteID: 55fc7b94f2e4bc3232adb27e98a4ec2d
+      internalID: 1043613852084817551
       vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dead_16
-      rect:
-        serializedVersion: 2
-        x: 543
-        y: 0
-        width: 44
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 60fcf4d9075c31830800000000000000
-      internalID: 4040790378147729158
-      vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
@@ -548,23 +248,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Dead_0: 2649847697073447219
-      Dead_1: -8293461521501190705
-      Dead_10: 1563200991656865400
-      Dead_11: 8237937431785053145
-      Dead_12: 2997290389361952000
-      Dead_13: 4942476526513585314
-      Dead_14: 2881778980199032837
-      Dead_15: 5058045045001801558
-      Dead_16: 4040790378147729158
-      Dead_2: -1631342717326862633
-      Dead_3: -3927913518680497933
-      Dead_4: -1057675302478342458
-      Dead_5: -7954960911384535938
-      Dead_6: -1451345828014226549
-      Dead_7: -2214552090018719568
-      Dead_8: -8629073497498026496
-      Dead_9: 7690500479702966033
+      Elite_Gotoku_death_0: 1083139424783123737
+      Elite_Gotoku_death_1: 1037534050329160686
+      Elite_Gotoku_death_2: 912079472691508757
+      Elite_Gotoku_death_3: 297514533658904132
+      Elite_Gotoku_death_4: 1043613852084817551
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

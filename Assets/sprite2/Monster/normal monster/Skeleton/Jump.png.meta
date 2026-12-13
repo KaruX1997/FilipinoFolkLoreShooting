@@ -3,35 +3,35 @@ guid: 798b880ca099e42ee8a6e30758fee65c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7460046300004610927
-    second: Jump_0
+      213: 620050709738631951
+    second: Mob_Skeleton_skill0_0
   - first:
-      213: 7034338576483803127
-    second: Jump_1
+      213: 1123050099561350941
+    second: Mob_Skeleton_skill0_1
   - first:
-      213: 6054277451648750542
-    second: Jump_2
+      213: 866647187624230575
+    second: Mob_Skeleton_skill0_2
   - first:
-      213: 6937500446539429301
-    second: Jump_3
+      213: 741941038923304607
+    second: Mob_Skeleton_skill0_3
   - first:
-      213: 3580086529375993838
-    second: Jump_4
+      213: 919484244729394621
+    second: Mob_Skeleton_skill0_4
   - first:
-      213: 3630178267427638470
-    second: Jump_5
+      213: 416217595628255657
+    second: Mob_Skeleton_skill0_5
   - first:
-      213: 3900142949445631465
-    second: Jump_6
+      213: 539951526902200857
+    second: Mob_Skeleton_skill0_6
   - first:
-      213: 3967418731061993063
-    second: Jump_7
+      213: 363806133012273266
+    second: Mob_Skeleton_skill0_7
   - first:
-      213: 3330681223243198311
-    second: Jump_8
+      213: 1126675824377303804
+    second: Mob_Skeleton_skill0_8
   - first:
-      213: -5679318689324892672
-    second: Jump_9
+      213: 576341762463372757
+    second: Mob_Skeleton_skill0_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -61,10 +61,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,10 +75,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -99,10 +99,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,10 +112,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -125,10 +125,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -140,223 +140,223 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Jump_0
+      name: Mob_Skeleton_skill0_0
       rect:
         serializedVersion: 2
-        x: 40
+        x: 0
         y: 0
-        width: 35
-        height: 68
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f63fdb7b598678760800000000000000
-      internalID: 7460046300004610927
+      spriteID: 3207f7763c7b2d7ef04e1788b4f01e16
+      internalID: 620050709738631951
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_1
+      name: Mob_Skeleton_skill0_1
       rect:
         serializedVersion: 2
-        x: 167
+        x: 128
         y: 0
-        width: 35
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7ffd4217aadfe9160800000000000000
-      internalID: 7034338576483803127
+      spriteID: 2188fc15734ee74299b4ec5ecd593fff
+      internalID: 1123050099561350941
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_2
+      name: Mob_Skeleton_skill0_2
       rect:
         serializedVersion: 2
-        x: 299
-        y: 1
-        width: 35
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ec35e2de34d150450800000000000000
-      internalID: 6054277451648750542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump_3
-      rect:
-        serializedVersion: 2
-        x: 427
-        y: 2
-        width: 35
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5b5b81156e3f64060800000000000000
-      internalID: 6937500446539429301
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump_4
-      rect:
-        serializedVersion: 2
-        x: 555
-        y: 6
-        width: 37
-        height: 68
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eeffd98fab50fa130800000000000000
-      internalID: 3580086529375993838
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump_5
-      rect:
-        serializedVersion: 2
-        x: 683
-        y: 1
-        width: 56
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6cc0e5596ebf06230800000000000000
-      internalID: 3630178267427638470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump_6
-      rect:
-        serializedVersion: 2
-        x: 811
+        x: 256
         y: 0
-        width: 57
-        height: 71
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9ed73f24957102630800000000000000
-      internalID: 3900142949445631465
+      spriteID: f84cbae24158613fab8864cc7bbc2c60
+      internalID: 866647187624230575
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_7
+      name: Mob_Skeleton_skill0_3
       rect:
         serializedVersion: 2
-        x: 942
+        x: 384
         y: 0
-        width: 50
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76e5e2cc05a1f0730800000000000000
-      internalID: 3967418731061993063
+      spriteID: cfcf155e0bc2994fecb4226e0aed1438
+      internalID: 741941038923304607
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_8
+      name: Mob_Skeleton_skill0_4
       rect:
         serializedVersion: 2
-        x: 1070
+        x: 512
         y: 0
-        width: 44
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76f69730de4f83e20800000000000000
-      internalID: 3330681223243198311
+      spriteID: 72cca936ffc9e9dec05865289637fc08
+      internalID: 919484244729394621
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_9
+      name: Mob_Skeleton_skill0_5
       rect:
         serializedVersion: 2
-        x: 1198
+        x: 640
         y: 0
-        width: 43
-        height: 60
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00e7d8c0eb10f21b0800000000000000
-      internalID: -5679318689324892672
+      spriteID: 6f90ad540d78423c8a4b60667933f502
+      internalID: 416217595628255657
       vertices: []
-      indices: 
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mob_Skeleton_skill0_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7bdd1ba5c751ad3a7689b075c051928
+      internalID: 539951526902200857
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mob_Skeleton_skill0_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8887aa19abe0f4ab1d8fe67830885434
+      internalID: 363806133012273266
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mob_Skeleton_skill0_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4238c1e5972e18e63cb3390c5b4c26
+      internalID: 1126675824377303804
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mob_Skeleton_skill0_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.4492, y: 0.2695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56465ab1b0a46aef395a6dab1979d316
+      internalID: 576341762463372757
+      vertices: []
+      indices:
       edges: []
       weights: []
     outline: []
@@ -373,16 +373,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Jump_0: 7460046300004610927
-      Jump_1: 7034338576483803127
-      Jump_2: 6054277451648750542
-      Jump_3: 6937500446539429301
-      Jump_4: 3580086529375993838
-      Jump_5: 3630178267427638470
-      Jump_6: 3900142949445631465
-      Jump_7: 3967418731061993063
-      Jump_8: 3330681223243198311
-      Jump_9: -5679318689324892672
+      Mob_Skeleton_skill0_0: 620050709738631951
+      Mob_Skeleton_skill0_1: 1123050099561350941
+      Mob_Skeleton_skill0_2: 866647187624230575
+      Mob_Skeleton_skill0_3: 741941038923304607
+      Mob_Skeleton_skill0_4: 919484244729394621
+      Mob_Skeleton_skill0_5: 416217595628255657
+      Mob_Skeleton_skill0_6: 539951526902200857
+      Mob_Skeleton_skill0_7: 363806133012273266
+      Mob_Skeleton_skill0_8: 1126675824377303804
+      Mob_Skeleton_skill0_9: 576341762463372757
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

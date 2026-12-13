@@ -1,16 +1,18 @@
-// The 4 potion sizes. Bigger ones unlock in later stages (they're all shown in the shop,
-// locked ones can't be bought yet). Lower sizes stay cheap and on sale for the whole run.
-// Tier numbers: 0 Mini, 1 Greater, 2 Large, 3 Full.
+using UnityEngine;
+// The 4 potion sizes. All of them are on sale from stage 1 (user, 2026-12-13); UnlockStage is kept
+// so a later balance pass can lock the big ones again.
+// Tier numbers: 0 Mini, 1 Greater, 2 Large, 3 Massive (fills the whole bar).
 public static class PotionTiers
 {
     public const int Count = 4;
 
-    public static readonly string[] Names = { "Mini", "Greater", "Large", "Full" };
-    public static readonly int[] UnlockStage = { 1, 3, 6, 9 };
+    public static readonly string[] Names = { "Mini", "Greater", "Large", "Massive" };
+    public static readonly int[] UnlockStage = { 1, 1, 1, 1 };
 
-    // How much HP or energy/mana it gives back. 0 = fills the bar.
-    public static readonly int[] Restore = { 25, 45, 70, 0 };
-    public static readonly int[] LunasRestore = { 15, 30, 50, 0 };   // Lunas gives this much of BOTH
+    // How much HP or energy/mana it gives back, in PERCENT of the bar's max (so potions grow with the
+    // hero: BUHAY / DIWA blessing cards raise the max). 100 = fills the bar.
+    public static readonly int[] Restore = { 20, 35, 55, 100 };
+    public static readonly int[] LunasRestore = { 12, 25, 40, 100 };   // Lunas gives this much of BOTH
 
     public static readonly int[] Price = { 8, 12, 16, 22 };
     public static readonly int[] LunasPrice = { 14, 20, 26, 34 };
@@ -29,8 +31,8 @@ public static class PotionTiers
 
     public static bool IsUnlocked(int tier, int stage) => stage >= UnlockStage[tier];
 
-    // How much to give, given the bar's max ("Full" = the whole bar).
-    public static int Amount(int[] table, int tier, int max) => table[tier] == 0 ? max : table[tier];
+    // How much to give, given the bar's max (percent of it; 100 = the whole bar).
+    public static int Amount(int[] table, int tier, int max) => table[tier] >= 100 ? max : Mathf.Max(1, Mathf.CeilToInt(max * table[tier] / 100f));
 
-    public static string Label(int[] table, int tier) => table[tier] == 0 ? "FULL" : "+" + table[tier];
+    public static string Label(int[] table, int tier) => table[tier] >= 100 ? "FULL" : "+" + table[tier] + "%";
 }

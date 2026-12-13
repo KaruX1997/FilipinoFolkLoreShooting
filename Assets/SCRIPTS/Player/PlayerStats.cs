@@ -25,22 +25,44 @@ public class PlayerStats : MonoBehaviour
 
     // Points from gear (set by PlayerGear).
     private int gearStr, gearInt, gearDex;
+
+    // PERMANENT points bought with crystals (Items/CrystalBank, saved between runs).
+    private int permaStr, permaInt, permaDex;
+
+    void Start() => RefreshPerma();
+
+    // Re-reads the saved permanent points (after buying one at the shop's STATS tab).
+    public void RefreshPerma()
+    {
+        permaStr = CrystalBank.Perma(Stat.STR);
+        permaInt = CrystalBank.Perma(Stat.INT);
+        permaDex = CrystalBank.Perma(Stat.DEX);
+        UpdateEnergy();
+    }
+
+    // Your own points (potions this run + permanent), without gear: shown on the HUD.
+    public int Base(Stat stat) => stat == Stat.STR ? strength + permaStr : stat == Stat.INT ? intelligence + permaInt : dexterity + permaDex;
     private int intAppliedToEnergy;   // how many INT points are already in maxEnergy
 
     private PlayerGear gear;
 
-    public int TotalStr => strength + gearStr;
-    public int TotalInt => intelligence + gearInt;
-    public int TotalDex => dexterity + gearDex;
+    public int TotalStr => strength + gearStr + permaStr;
+    public int TotalInt => intelligence + gearInt + permaInt;
+    public int TotalDex => dexterity + gearDex + permaDex;
 
     private float GearDamage => Gear != null ? Gear.DamagePct / 100f : 0f;
     private PlayerGear Gear => gear != null ? gear : (gear = GetComponent<PlayerGear>());
 
     // Normal attacks (sword swing, arrows).
-    public float DamageMultiplier => 1f + TotalStr * DamagePerStr + GearDamage;
+    // Short-lived power boosts (Stage 12's cursed Womb): x this on attacks and skills while it lasts.
+    public float tempMultiplier = 1f;
+    public float tempUntil;
+    private float Temp => Time.time < tempUntil ? tempMultiplier : 1f;
+
+    public float DamageMultiplier => (1f + TotalStr * DamagePerStr + GearDamage) * Temp;
 
     // Skills, summons and magic attacks.
-    public float SkillMultiplier => 1f + TotalInt * SkillPerInt + GearDamage;
+    public float SkillMultiplier => (1f + TotalInt * SkillPerInt + GearDamage) * Temp;
 
     // Multiply attack cooldowns by this (smaller = faster).
     public float CooldownMultiplier =>

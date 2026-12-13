@@ -48,6 +48,31 @@ public static class GearCatalog
     // Matching elements on your gear ("Bisa"): 2 = +15% damage, 3+ = elemental bursts on hits.
     public const float SetDamageBonus = 15f;
 
+    // 2 worn items of one element also give a stat (on top of the +15% damage):
+    // attack elements STR, quick elements DEX, magic elements INT, sturdy elements armor.
+    public const int SetStatPoints = 3;
+    public const float SetArmorPct = 8f;
+    public static StatKind SetStat(Element e)
+    {
+        switch (e)
+        {
+            case Element.Fire: case Element.Blood: case Element.Lightning: return StatKind.Str;
+            case Element.Wind: case Element.Poison: case Element.Light: return StatKind.Dex;
+            case Element.Spirit: case Element.Dark: case Element.Death: return StatKind.Int;
+            default: return StatKind.Armor;   // Ice, Earth, Water
+        }
+    }
+    public static string SetStatText(Element e)
+    {
+        switch (SetStat(e))
+        {
+            case StatKind.Str: return "+" + SetStatPoints + " STR";
+            case StatKind.Dex: return "+" + SetStatPoints + " DEX";
+            case StatKind.Int: return "+" + SetStatPoints + " INT";
+            default: return "+" + Mathf.RoundToInt(SetArmorPct) + "% armor";
+        }
+    }
+
     static GearCatalog()
     {
         // ---------------------------------------------------------------- Bagani: swords (Q slash)
@@ -248,6 +273,25 @@ public static class GearCatalog
     }
 
     // ---------------------------------------------------------------- stats
+
+    // "16" / "1.6" / "1": the number an item has for one of its stats.
+    public static string StatValue(GearItem item, StatKind kind, float multiplier = 1f)
+    {
+        switch (kind)
+        {
+            case StatKind.Damage: return Mathf.RoundToInt(item.damagePct * multiplier).ToString();
+            case StatKind.AttackSpeed: return Mathf.RoundToInt(item.attackSpeedPct * multiplier).ToString();
+            case StatKind.Armor: return Mathf.RoundToInt(item.armorPct * multiplier).ToString();
+            case StatKind.Block: return Mathf.RoundToInt(item.blockPct * multiplier).ToString();
+            case StatKind.Crit: return Mathf.RoundToInt(item.critPct * multiplier).ToString();
+            case StatKind.EnergyRegen: return (item.energyRegen * multiplier).ToString("0.#");
+            case StatKind.HpRegen: return (item.hpRegen * multiplier).ToString("0.#");
+            case StatKind.MoveSpeed: return Mathf.RoundToInt(item.moveSpeedPct * multiplier).ToString();
+            case StatKind.Str: return Mathf.RoundToInt(item.str * multiplier).ToString();
+            case StatKind.Int: return Mathf.RoundToInt(item.intel * multiplier).ToString();
+            default: return Mathf.RoundToInt(item.dex * multiplier).ToString();
+        }
+    }
 
     public static string StatName(StatKind kind)
     {

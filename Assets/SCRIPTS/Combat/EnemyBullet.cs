@@ -25,6 +25,13 @@ public class EnemyBullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        // Hiding behind a rock or pillar works: it eats the shot.
+        if (other.GetComponent<Cover>() != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (other.CompareTag("Player"))
         {
             PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();

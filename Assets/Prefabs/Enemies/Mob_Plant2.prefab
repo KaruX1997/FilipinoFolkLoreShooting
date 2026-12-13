@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 500000098}
   - component: {fileID: 8173538152702532893}
   - component: {fileID: 7805359210103341082}
   - component: {fileID: -3088278899935681607}
@@ -1062,8 +1063,93 @@ MonoBehaviour:
   - {fileID: 262024486784799778, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
   - {fileID: 1095936344106749516, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
   - {fileID: 119585947125455971, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+  hurtFrames:
+  - {fileID: 873921363825930419, guid: 64cbd8ba992c64a428c3d623c1ee99d3, type: 3}
+  - {fileID: 14822156340849483, guid: 64cbd8ba992c64a428c3d623c1ee99d3, type: 3}
+  - {fileID: 327592127909348846, guid: 64cbd8ba992c64a428c3d623c1ee99d3, type: 3}
+  - {fileID: 871262448840605615, guid: 64cbd8ba992c64a428c3d623c1ee99d3, type: 3}
+  - {fileID: 680000478714344948, guid: 64cbd8ba992c64a428c3d623c1ee99d3, type: 3}
+  deathFrames:
+  - {fileID: 1047003570303579476, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 637451352780175628, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 796066565080998554, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 478931670263187483, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 676559872306482252, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 1004300475352053187, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 883628950830642490, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 324348701334739001, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 6386343708029569, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
+  - {fileID: 925739876579881557, guid: fa05bffa22cef44ad97e707c7fee5ecf, type: 3}
   framesPerSecond: 9
   attackDuration: 0.4
   visualScale: 2.0
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466046655860850945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Ugat na Bitag
+    kind: 6
+    frames:
+    - {fileID: 533313511075608520, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    - {fileID: 935404520669247368, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    - {fileID: 157034374676319575, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    - {fileID: 387335819538931873, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    - {fileID: 262024486784799778, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    - {fileID: 1095936344106749516, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    - {fileID: 119585947125455971, guid: b266b2e617aeb482ebccdc7708d06f90, type: 3}
+    fx: []
+    effect: rockSpikes
+    fxScale: 0.8
+    fxSpin: 0
+    color: {r: 0.7, g: 0.9, b: 0.5, a: 1}
+    fps: 12
+    cooldown: 9
+    range: 6
+    windup: 1.0
+    damage: 6
+    count: 1
+    spread: 30
+    radius: 0.9
+    speed: 7
+    element: 7
+    status: 0
+    control: 2
+    power: 0.8
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}

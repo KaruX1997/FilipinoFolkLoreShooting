@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 500000098}
   - component: {fileID: 8173538152702532893}
   - component: {fileID: 7805359210103341082}
   - component: {fileID: -3088278899935681607}
@@ -1069,8 +1070,138 @@ MonoBehaviour:
   - {fileID: 778052166945475881, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
   - {fileID: 942992840956425427, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
   - {fileID: 649363992720201920, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+  hurtFrames:
+  - {fileID: 671659735842879089, guid: 09e8522e08bfb4d42b597f657e86bcfd, type: 3}
+  - {fileID: 346215332103333323, guid: 09e8522e08bfb4d42b597f657e86bcfd, type: 3}
+  - {fileID: 592154118699496988, guid: 09e8522e08bfb4d42b597f657e86bcfd, type: 3}
+  - {fileID: 752545676547872283, guid: 09e8522e08bfb4d42b597f657e86bcfd, type: 3}
+  - {fileID: 1034817568134149, guid: 09e8522e08bfb4d42b597f657e86bcfd, type: 3}
+  deathFrames:
+  - {fileID: 913637332261830279, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 1061373905887776828, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 874717952051678028, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 486603191999646960, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 935565670318189899, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 909173114252410025, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 491701780294439349, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 523539122172495448, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 865986880489656299, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
+  - {fileID: 868264168776244057, guid: d91809dc7bbf54a158b2280b9d55eb15, type: 3}
   framesPerSecond: 10
   attackDuration: 0.4
   visualScale: 2.2
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   hurtFlashDuration: 0.12
+--- !u!114 &500000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466046655860850945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e3e47a1b94c0d9c5e2f00a1e1e002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skills:
+  - name: Talbog
+    kind: 3
+    frames:
+    - {fileID: 969333744605723340, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 26387112770253348, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 180705235582234022, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 506365901749865221, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 427701690593042286, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 774855497211950660, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 162023834728209753, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 778052166945475881, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 942992840956425427, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    - {fileID: 649363992720201920, guid: 962026dce6bf34e43afe1ee85c44ae55, type: 3}
+    fx: []
+    effect: splash
+    fxScale: 0.8
+    fxSpin: 0
+    color: {r: 0.7, g: 1.0, b: 0.6, a: 1}
+    fps: 12
+    cooldown: 8
+    range: 5
+    windup: 0.8
+    damage: 8
+    count: 1
+    spread: 30
+    radius: 1.0
+    speed: 7
+    element: 0
+    status: 0
+    control: 0
+    power: 2
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 0
+    cureSprout: 0
+  - name: Malagkit
+    kind: 5
+    frames: []
+    fx: []
+    effect: poisonBurst2
+    fxScale: 0.7
+    fxSpin: 0
+    color: {r: 0.55, g: 0.9, b: 0.4, a: 1}
+    fps: 12
+    cooldown: 7
+    range: 6
+    windup: 0.7
+    damage: 3
+    count: 1
+    spread: 30
+    radius: 1.0
+    speed: 7
+    element: 7
+    status: 4
+    control: 0
+    power: 2
+    extra: 
+    shake: 0.15
+    flash: {r: 0, g: 0, b: 0, a: 0}
+    repeat: 0
+    trail: 0
+    ultimate: 0
+    selfHeal: 0
+    every: 0
+    summon: {fileID: 0}
+    maxAlive: 4
+    shrink: 0
+    flies: 0
+    stacks: 1
+    onlyBelow: 1
+    counter: 0
+    counterValue: 0.08
+    hint: ""
+    eliteOnly: 0
+    signature: 0
+    onDeath: 1
+    cureSprout: 0
+  firstDelay: 2.5
+  gap: 2
+  auraRadius: 0
+  auraDamage: 0
+  auraElement: 0
+  auraColor: {r: 1, g: 0.5, b: 0.15, a: 1}

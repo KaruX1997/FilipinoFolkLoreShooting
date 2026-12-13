@@ -271,8 +271,13 @@ public static class DecorLayout
     // picture, so you can still walk behind a tree's leaves. Tiny bits (flowers, pebbles) stay walk-through.
     private static void Solid(GameObject holder, Size size, Bounds visible)
     {
+        Solid(holder, visible, size == Size.Big ? 0.5f : size == Size.Medium ? 0.6f : 0.65f);
+    }
+
+    // A solid block at the prop's base, 'widthShare' of its picture wide (also used by Room/BlueprintBuilder).
+    public static void Solid(GameObject holder, Bounds visible, float widthShare)
+    {
         if (visible.size.x < 0.4f || visible.size.y < 0.35f) return;
-        float widthShare = size == Size.Big ? 0.5f : size == Size.Medium ? 0.6f : 0.65f;
         float width = Mathf.Max(0.3f, visible.size.x * widthShare);
         float height = Mathf.Clamp(visible.size.y * 0.22f, 0.25f, 0.7f);
         Vector2 center = new Vector2(visible.center.x, visible.min.y + height * 0.5f + visible.size.y * 0.04f);

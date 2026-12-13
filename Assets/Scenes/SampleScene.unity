@@ -2063,6 +2063,8 @@ MonoBehaviour:
     bossPrefab: {fileID: 500000001, guid: af1b62c1603ca2d5ed1475b5a20743c5, type: 3}
     extraEnemyPrefabs:
     - {fileID: 4466046655860850945, guid: c948b2b0097c77b4710605913e6422ee, type: 3}
+    - {fileID: 4466046655860850945, guid: e33523662294d86b6e5d42d03a930234, type: 3}
+    - {fileID: 4466046655860850945, guid: 767124931bf6835fcd956242a18afe2c, type: 3}
     elitePrefab: {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
     roomSizeMultiplier: 1.8
     enemyCountMultiplier: 1.8
@@ -2086,6 +2088,98 @@ MonoBehaviour:
     startRoomDecorationCount: 7
     villagers: 3
     maxSameDecoration: 3
+    kit:
+      curvedTrees:
+      - {fileID: 700587227778930606, guid: cdbb5464d9faae805a38ae3212828360, type: 3}
+      - {fileID: 318765264648850434, guid: 228c6101b89094d8bd607f5efa6bd95c, type: 3}
+      - {fileID: 957512453370237390, guid: 631bcff35bd8b8e69fd28c4de88a5121, type: 3}
+      willows:
+      - {fileID: 609585845405141564, guid: 25b2804214a9f7ae60f835e7844cff4f, type: 3}
+      - {fileID: 269352271116426913, guid: ca011b5e6e75425719331fdf1e6ffe76, type: 3}
+      - {fileID: 1103570557721759742, guid: 55b94d7d1090103cba71bc191522b663, type: 3}
+      megaTrees:
+      - {fileID: 286104837418824558, guid: 23e41aa0eb9dc65c9903f6708a75e7ae, type: 3}
+      - {fileID: 437136065391477656, guid: a5789e8c14c3e81231047196eef2bd74, type: 3}
+      lightTrees:
+      - {fileID: 388195314125248441, guid: 72b77eed7debe325eee19cae304e29f0, type: 3}
+      - {fileID: 234058133263939596, guid: fa15d56ba76b96a672b25b9d41997b06, type: 3}
+      - {fileID: 605165690321789568, guid: db37f6af22637b652e11fcaac9fa3bbe, type: 3}
+      mushroomTrees:
+      - {fileID: 198455344686679855, guid: 99cc7512b80e6f0f8fa7ef5832283533, type: 3}
+      - {fileID: 199206947237737714, guid: d4a1dc8ea7ed0474e84eb96e5f4d2684, type: 3}
+      chanterelles:
+      - {fileID: 813012883550360463, guid: e5337180ea9200f7772e2efb65e43471, type: 3}
+      - {fileID: 361873100209223157, guid: 7deb4ddb5ebba7735d664baf80f3aa9e, type: 3}
+      bushes:
+      - {fileID: 27307992488422907, guid: 14bc31b399fdea834fd1e1743c1be1b5, type: 3}
+      - {fileID: 317653525173513833, guid: d20196a92636511bc08f8e99c1474630, type: 3}
+      - {fileID: 2456064425258417221, guid: 375884821c9644b0b153311b9f3c277a, type: 3}
+      berryBushes:
+      - {fileID: 328193248505329929, guid: 1e4397d2f206affda5928e26bac7ca68, type: 3}
+      - {fileID: 531858267650186384, guid: 22f38834fef46bdebec0bba6c158f729, type: 3}
+      ferns:
+      - {fileID: 625994475880409705, guid: c0815b9bee44a8ff4137278a099783b8, type: 3}
+      - {fileID: 195551016816514111, guid: 7b290539ab378a70ea5dbed401fa4f79, type: 3}
+      - {fileID: 93045045079585755, guid: b636b9785e57e7fb42ddb54208700879, type: 3}
+      spikyPlants:
+      - {fileID: 5017237924065613347, guid: 3e836de1dbf94f3895045d4166d586cf, type: 3}
+      flowers:
+      - {fileID: 923095417197179011, guid: 4557012aee492f631267e09cdab67003, type: 3}
+      - {fileID: 714942166278730003, guid: e8436b77e181ed20fda43588d3e60ce5, type: 3}
+      - {fileID: 435481555731377833, guid: a2783e19058e569989475b399985708f, type: 3}
+      rocks:
+      - {fileID: 6843979432309650329, guid: 952078a9111c48cb942bcab7fcb0b378, type: 3}
+      - {fileID: 3691925236477891909, guid: bc2658dee32e479d967824448ad2afa9, type: 3}
+      pillars:
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      - {fileID: 407788322981088402, guid: a7a7abfcee56eab2caf70200893db979, type: 3}
+      dryBrush:
+      - {fileID: 792867022743943668, guid: b5028be434a7171b7fa1ce868626c9c4, type: 3}
+      - {fileID: 621696493786085196, guid: acef6e30ca57acb250cede4f7f988e39, type: 3}
+      roots:
+      - {fileID: 977633173022699149, guid: 26e70bc44f01489bc0101c3d80d78eb4, type: 3}
+      idol:
+      - {fileID: 898151839869571414, guid: 8d2da4b2125d13007067b48a62d72ff2, type: 3}
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones:
+      - {fileID: 2397105310323561332, guid: 741235107a5147fc97cb86ba59f44b64, type: 3}
+      - {fileID: 2397105310323561332, guid: 48edee19c6a6411d86a60de8be28d501, type: 3}
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props: []
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
     riverChance: 0.6
     bridgeSprite: {fileID: 21300000, guid: 25d392ec366061932c37e8c1f294e647, type: 3}
     waterTint: {r: 1, g: 1, b: 1, a: 1}
@@ -2157,13 +2251,20 @@ MonoBehaviour:
   - dungeonName: Enchanted Forest
     roomsBeforeBoss: 4
     isChapterBoss: 0
-    enemyHealthMultiplier: 1.12
+    enemyHealthMultiplier: 1.08
     enemyDamageMultiplier: 1
-    enemyPrefab: {fileID: 4466046655860850945, guid: e33523662294d86b6e5d42d03a930234, type: 3}
-    bossPrefab: {fileID: 500000001, guid: 9968e991e3a9180964a3b72ca741222c, type: 3}
+    enemyPrefab: {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
+    bossPrefab: {fileID: 500000001, guid: 7ad71246d68d27090f300b24ce0f7305, type: 3}
     extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: c948b2b0097c77b4710605913e6422ee, type: 3}
+    - {fileID: 4466046655860850945, guid: e33523662294d86b6e5d42d03a930234, type: 3}
     - {fileID: 4466046655860850945, guid: 767124931bf6835fcd956242a18afe2c, type: 3}
+    - {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
     elitePrefab: {fileID: 4466046655860850945, guid: 5ec8aacdf2dd8904e4bb1773cb5bd4a9, type: 3}
+    bossHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
     roomSizeMultiplier: 1.8
     enemyCountMultiplier: 1.8
     hazards:
@@ -2187,6 +2288,101 @@ MonoBehaviour:
     startRoomDecorationCount: 7
     villagers: 2
     maxSameDecoration: 3
+    kit:
+      curvedTrees:
+      - {fileID: 1140625916023878464, guid: d63da74a2f53eb6968c5763b7495eaf6, type: 3}
+      - {fileID: 755179948296976058, guid: 8f0b0f0765ebc7390812e55461226c48, type: 3}
+      willows:
+      - {fileID: 1119003639850156496, guid: 3851e7745b76dee5bd91be6c5a65f835, type: 3}
+      - {fileID: 920849800911973451, guid: 6d53c74688f2f8f09860ce8b7d0c2f86, type: 3}
+      megaTrees:
+      - {fileID: 367701669671670578, guid: b7869cbb04876f378a527ba892b5a2b3, type: 3}
+      lightTrees:
+      - {fileID: 1119003639850156496, guid: 3851e7745b76dee5bd91be6c5a65f835, type: 3}
+      - {fileID: 920849800911973451, guid: 6d53c74688f2f8f09860ce8b7d0c2f86, type: 3}
+      mushroomTrees:
+      - {fileID: 198455344686679855, guid: 99cc7512b80e6f0f8fa7ef5832283533, type: 3}
+      - {fileID: 345582892151904512, guid: 1fcdf41a047109aca0e0416a44889949, type: 3}
+      chanterelles:
+      - {fileID: 813012883550360463, guid: e5337180ea9200f7772e2efb65e43471, type: 3}
+      bushes:
+      - {fileID: 714942166278730003, guid: e8436b77e181ed20fda43588d3e60ce5, type: 3}
+      - {fileID: 441611790422556969, guid: bbcd48ea94aea63ec7a01f8aecae2708, type: 3}
+      - {fileID: 715917599428401578, guid: 62740737f80cdd130ff4d83970fe0e45, type: 3}
+      berryBushes:
+      - {fileID: 435481555731377833, guid: a2783e19058e569989475b399985708f, type: 3}
+      ferns:
+      - {fileID: 625994475880409705, guid: c0815b9bee44a8ff4137278a099783b8, type: 3}
+      - {fileID: 195551016816514111, guid: 7b290539ab378a70ea5dbed401fa4f79, type: 3}
+      spikyPlants:
+      - {fileID: 1048883483882993674, guid: cc7865a3d6e60b5b1552da82ab2cd91e, type: 3}
+      - {fileID: 93045045079585755, guid: b636b9785e57e7fb42ddb54208700879, type: 3}
+      flowers:
+      - {fileID: 248328940574454778, guid: 0c7f061884aefcf5f741739642e781f6, type: 3}
+      - {fileID: 714942166278730003, guid: e8436b77e181ed20fda43588d3e60ce5, type: 3}
+      rocks:
+      - {fileID: 264799571774143295, guid: 79eb6572589048b6882c13faa97fcc69, type: 3}
+      pillars:
+      - {fileID: 978987969797612790, guid: 1474f132a3fa2dd83b3c18bd7446d63b, type: 3}
+      - {fileID: 960519078204975782, guid: e4647331eb5d34cd547bc286d6ffa0f8, type: 3}
+      dryBrush: []
+      roots: []
+      idol:
+      - {fileID: 327630482446025795, guid: 18ab5ee73078806227ec1dd0c4759f06, type: 3}
+      - {fileID: 1034370911333521095, guid: ac59d7b4dec678b5f651cef4cb7fe1ad, type: 3}
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones:
+      - {fileID: 2397105310323561332, guid: 741235107a5147fc97cb86ba59f44b64, type: 3}
+      crystals:
+      - {fileID: 772617837161212295, guid: 963fd04e2942f18f1a3d5141b170432f, type: 3}
+      - {fileID: 709813207093053442, guid: 8c3d35ecda9a1ba68385e973b338375c, type: 3}
+      smallCrystals:
+      - {fileID: 1103245271553937323, guid: 01a253bb0000add958569b20daf2bc2b, type: 3}
+      - {fileID: 68118468490364324, guid: 2249b5fce9d1e10c1aab9ee0ebb8c210, type: 3}
+      - {fileID: 121427552246544276, guid: 48d3c94ea49428c18bb1b117078c5c69, type: 3}
+      lanternPlants:
+      - {fileID: 388195314125248441, guid: 72b77eed7debe325eee19cae304e29f0, type: 3}
+      - {fileID: 234058133263939596, guid: fa15d56ba76b96a672b25b9d41997b06, type: 3}
+      redMushrooms:
+      - {fileID: 199206947237737714, guid: d4a1dc8ea7ed0474e84eb96e5f4d2684, type: 3}
+      - {fileID: 23511886558136044, guid: d1c093e91f9b318b6b42a1144a368c84, type: 3}
+      luminousTrees:
+      - {fileID: 1119003639850156496, guid: 3851e7745b76dee5bd91be6c5a65f835, type: 3}
+      - {fileID: 920849800911973451, guid: 6d53c74688f2f8f09860ce8b7d0c2f86, type: 3}
+      pollenFlowers:
+      - {fileID: 441611790422556969, guid: bbcd48ea94aea63ec7a01f8aecae2708, type: 3}
+      - {fileID: 715917599428401578, guid: 62740737f80cdd130ff4d83970fe0e45, type: 3}
+      pedestals:
+      - {fileID: 626917496823574362, guid: f5df7135b540533f37a90b1a850661b1, type: 3}
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props: []
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
     riverChance: 0.6
     bridgeSprite: {fileID: 21300000, guid: e79fd97bbac66d998b30d0983cd146c4, type: 3}
     waterTint: {r: 0.8, g: 0.92, b: 1, a: 1}
@@ -2264,21 +2460,38 @@ MonoBehaviour:
     lanternColor: {r: 1, g: 0.85, b: 0.6, a: 1}
     lanternIntensity: 0.8
     cameraBackground: {r: 0.12, g: 0.17, b: 0.14, a: 1}
-  - dungeonName: Abandoned Village
+  - dungeonName: Old Ruins
     roomsBeforeBoss: 4
     isChapterBoss: 0
-    enemyHealthMultiplier: 1.24
+    enemyHealthMultiplier: 1.16
     enemyDamageMultiplier: 1
-    enemyPrefab: {fileID: 4466046655860850945, guid: 93cc89988ea448018c8979187fc33f79, type: 3}
-    bossPrefab: {fileID: 500000001, guid: 682f936c27e74890938fc2e5df3f28b8, type: 3}
-    extraEnemyPrefabs: []
-    elitePrefab: {fileID: 0}
+    enemyPrefab: {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    bossPrefab: {fileID: 500000001, guid: f7d194ee5121b1679ed9b9c0eeefa54e, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: c948b2b0097c77b4710605913e6422ee, type: 3}
+    - {fileID: 4466046655860850945, guid: e33523662294d86b6e5d42d03a930234, type: 3}
+    - {fileID: 4466046655860850945, guid: 767124931bf6835fcd956242a18afe2c, type: 3}
+    - {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
+    - {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: 09681265b865af0f3009a6afca67af2f, type: 3}
+    bossHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 1382eabf63cd823629aa08aaaca2d8f6, type: 3}
+    - {fileID: 4466046655860850945, guid: 1382eabf63cd823629aa08aaaca2d8f6, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    eliteHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
+    - {fileID: 4466046655860850945, guid: 5ec8aacdf2dd8904e4bb1773cb5bd4a9, type: 3}
+    - {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
+    - {fileID: 4466046655860850945, guid: 5ec8aacdf2dd8904e4bb1773cb5bd4a9, type: 3}
+    - {fileID: 4466046655860850945, guid: e610ecc460cbb581c308af8d87120023, type: 3}
     roomSizeMultiplier: 1
     enemyCountMultiplier: 1
-    groundSprite: {fileID: -1036203973411606177, guid: 1c0afd29c6a78410bb2a7c89b4c9a8d8, type: 3}
-    groundTint: {r: 0.72, g: 0.72, b: 0.66, a: 1}
-    wallTint: {r: 0.6, g: 0.6, b: 0.62, a: 1}
-    decorationTint: {r: 0.68, g: 0.68, b: 0.75, a: 1}
+    groundSprite: {fileID: 1503207935563584778, guid: 8e26f8ff063f24b8c8c5478a2edfa2f5, type: 3}
+    groundTint: {r: 0.86, g: 0.88, b: 0.72, a: 1}
+    wallTint: {r: 0.85, g: 0.8, b: 0.68, a: 1}
+    decorationTint: {r: 1, g: 1, b: 1, a: 1}
     decorationPrefabs:
     - {fileID: 2397105310323561332, guid: 11adc5ce60ca49d08432cfe9a869945e, type: 3}
     - {fileID: 2397105310323561332, guid: 2f505d72373b4c8ba7569b52c8b333f1, type: 3}
@@ -2297,27 +2510,129 @@ MonoBehaviour:
     - {fileID: 3518474422583899223, guid: 0f6992ef3b074ba4b2c2e65bd336ad2a, type: 3}
     - {fileID: 6113930923205721641, guid: 5a186a7fa56949e79853cfc8b2b606fb, type: 3}
     decorationsPerRoom: 10
-    lightColor: {r: 0.78, g: 0.82, b: 0.95, a: 1}
-    lightIntensity: 0.7
-    lanternRadius: 6
+    lightColor: {r: 1, g: 0.96, b: 0.88, a: 1}
+    lightIntensity: 0.95
+    lanternRadius: 0
     lanternColor: {r: 1, g: 0.85, b: 0.6, a: 1}
     lanternIntensity: 0.45
-    cameraBackground: {r: 0.08, g: 0.09, b: 0.11, a: 1}
-  - dungeonName: Haunted Swamp
+    cameraBackground: {r: 0.16, g: 0.2, b: 0.12, a: 1}
+    kit:
+      curvedTrees:
+      - {fileID: 880209193825262457, guid: d7ad95cc40d00b56750e6f69110beafe, type: 3}
+      - {fileID: 745300260856505179, guid: 6a68603e218d4f51936e0fb2690c437f, type: 3}
+      willows:
+      - {fileID: 101054362647594876, guid: 6da1fdbdfa382962dfcdc6147b22d6d4, type: 3}
+      - {fileID: 680014198712925203, guid: 2e5a227a7977f5e4487eeea52038701f, type: 3}
+      megaTrees:
+      - {fileID: 1123111664628763308, guid: 918f3ab8aa2ea69944878e55cc0775c9, type: 3}
+      lightTrees:
+      - {fileID: 564656069674371821, guid: d14562469cafb5327c5a3c387b445662, type: 3}
+      mushroomTrees:
+      - {fileID: 1093493851664770136, guid: 49e075f9528c8869891dd8a5595a222e, type: 3}
+      chanterelles:
+      - {fileID: 209454246913639945, guid: be4ba4e120db6a628ecf438a239566d6, type: 3}
+      bushes:
+      - {fileID: 27307992488422907, guid: 14bc31b399fdea834fd1e1743c1be1b5, type: 3}
+      - {fileID: 317653525173513833, guid: d20196a92636511bc08f8e99c1474630, type: 3}
+      berryBushes:
+      - {fileID: 956939046213198884, guid: 613b5df7e591974e9cb9d3c9d745c20e, type: 3}
+      - {fileID: 783359832176558430, guid: bfebf72ef0724681d7861bbaf63d03ed, type: 3}
+      ferns:
+      - {fileID: 625994475880409705, guid: c0815b9bee44a8ff4137278a099783b8, type: 3}
+      - {fileID: 195551016816514111, guid: 7b290539ab378a70ea5dbed401fa4f79, type: 3}
+      spikyPlants:
+      - {fileID: 783359832176558430, guid: bfebf72ef0724681d7861bbaf63d03ed, type: 3}
+      - {fileID: 1015394962476624902, guid: 0ece9b527e8f245d892a5ed4676ebbe9, type: 3}
+      flowers:
+      - {fileID: 1015394962476624902, guid: 0ece9b527e8f245d892a5ed4676ebbe9, type: 3}
+      - {fileID: 209454246913639945, guid: be4ba4e120db6a628ecf438a239566d6, type: 3}
+      rocks:
+      - {fileID: 133241107553093753, guid: 311a9ac80c3a2cee4365437448a0ae05, type: 3}
+      - {fileID: 3691925236477891909, guid: bc2658dee32e479d967824448ad2afa9, type: 3}
+      pillars:
+      - {fileID: 1003963105745578996, guid: ac853fe5e2f38e1210818b6111ebb407, type: 3}
+      dryBrush: []
+      roots: []
+      idol:
+      - {fileID: 229230362971211424, guid: eea3d5857b3a1ae7695c6b1dd7f1b19c, type: 3}
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones:
+      - {fileID: 1057285467492055420, guid: 39a37156479c7ee7dbb9d5e99ccb7e40, type: 3}
+      - {fileID: 588547343168412986, guid: 30301e26790bd409900241a53acff585, type: 3}
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms:
+      - {fileID: 978987969797612790, guid: 1474f132a3fa2dd83b3c18bd7446d63b, type: 3}
+      - {fileID: 960519078204975782, guid: e4647331eb5d34cd547bc286d6ffa0f8, type: 3}
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      statues:
+      - {fileID: 320052864343217740, guid: 2e0f5c1c55662ba5b5204f7169e26465, type: 3}
+      - {fileID: 697236848559187029, guid: 61013f8dfaaa7e52e903c32837f7900f, type: 3}
+      pressurePlates:
+      - {fileID: 1099985992988196753, guid: d02fb7d74c7afc9d824026c58a28d01f, type: 3}
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props: []
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: 5405f1d61c8453c452013ef574c6cff2, type: 3}
+    waterTint: {r: 0.62, g: 0.85, b: 0.78, a: 1}
+  - dungeonName: Cave Ruins
     roomsBeforeBoss: 4
     isChapterBoss: 0
-    enemyHealthMultiplier: 1.36
+    enemyHealthMultiplier: 1.24
     enemyDamageMultiplier: 1
-    enemyPrefab: {fileID: 4466046655860850945, guid: 9ed69aaf6a254c849cbca9719f3b106e, type: 3}
-    bossPrefab: {fileID: 500000001, guid: 19adaf5de9da4918883bb5dcfa960aea, type: 3}
-    extraEnemyPrefabs: []
-    elitePrefab: {fileID: 0}
+    enemyPrefab: {fileID: 4466046655860850945, guid: 67e4274188eb2ae3731d265803bac306, type: 3}
+    bossPrefab: {fileID: 500000001, guid: 8629e144ba9748a8c94ab6c9e466adad, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: fe473d53691a795cf4c58605568b1885, type: 3}
+    - {fileID: 4466046655860850945, guid: b3a667c17a393177b20ba0803f78aac2, type: 3}
+    - {fileID: 4466046655860850945, guid: c948b2b0097c77b4710605913e6422ee, type: 3}
+    - {fileID: 4466046655860850945, guid: e33523662294d86b6e5d42d03a930234, type: 3}
+    - {fileID: 4466046655860850945, guid: 767124931bf6835fcd956242a18afe2c, type: 3}
+    - {fileID: 4466046655860850945, guid: 67e4274188eb2ae3731d265803bac306, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: 4a406819093ab693bf61cee148946b42, type: 3}
+    bossHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: e54ae74b2a7553ab0d78a0bbef3b9f83, type: 3}
+    - {fileID: 4466046655860850945, guid: e54ae74b2a7553ab0d78a0bbef3b9f83, type: 3}
+    eliteHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 09681265b865af0f3009a6afca67af2f, type: 3}
+    - {fileID: 4466046655860850945, guid: 09681265b865af0f3009a6afca67af2f, type: 3}
+    - {fileID: 4466046655860850945, guid: 09681265b865af0f3009a6afca67af2f, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
+    - {fileID: 4466046655860850945, guid: 0f173ad5fd3f60f398ccf6b4702edc18, type: 3}
     roomSizeMultiplier: 1
     enemyCountMultiplier: 1
     groundSprite: {fileID: 2636836056601021964, guid: 4807a8ea2b14244fa9f15ea1a2dd07b8, type: 3}
-    groundTint: {r: 0.62, g: 0.58, b: 0.82, a: 1}
-    wallTint: {r: 0.5, g: 0.45, b: 0.66, a: 1}
-    decorationTint: {r: 0.58, g: 0.52, b: 0.78, a: 1}
+    groundTint: {r: 0.66, g: 0.54, b: 0.44, a: 1}
+    wallTint: {r: 0.5, g: 0.43, b: 0.38, a: 1}
+    decorationTint: {r: 0.92, g: 0.9, b: 0.95, a: 1}
     decorationPrefabs:
     - {fileID: 2397105310323561332, guid: 741235107a5147fc97cb86ba59f44b64, type: 3}
     - {fileID: 2566633953807131101, guid: 1d0a7b167cd049e5bf80636ae15a79e2, type: 3}
@@ -2330,27 +2645,119 @@ MonoBehaviour:
     - {fileID: 2629736003035917874, guid: c8fb3430f3544aa1b11678d98f65454c, type: 3}
     - {fileID: 1758018909967874190, guid: 110542ecc24448fda7ed2b5a613084f2, type: 3}
     decorationsPerRoom: 10
-    lightColor: {r: 0.55, g: 0.45, b: 0.9, a: 1}
-    lightIntensity: 0.5
-    lanternRadius: 7
-    lanternColor: {r: 0.85, g: 0.85, b: 1, a: 1}
-    lanternIntensity: 0.8
-    cameraBackground: {r: 0.05, g: 0.03, b: 0.09, a: 1}
-  - dungeonName: Kapre's Heart
+    lightColor: {r: 0.82, g: 0.76, b: 0.7, a: 1}
+    lightIntensity: 0.92
+    lanternRadius: 0
+    lanternColor: {r: 1, g: 0.85, b: 0.6, a: 1}
+    lanternIntensity: 0.7
+    cameraBackground: {r: 0.06, g: 0.05, b: 0.04, a: 1}
+    kit:
+      curvedTrees:
+      - {fileID: 1022845530715754274, guid: e96f982d7953956eecc4cf5d213d543c, type: 3}
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      willows:
+      - {fileID: 369133825600094698, guid: 34758ad831033f7f5dcd109d5dd9edb4, type: 3}
+      - {fileID: 651569048629346424, guid: b30103a4fc397a93784687945e339623, type: 3}
+      megaTrees:
+      - {fileID: 1095478670658805652, guid: 930269612d790c83987a9fc534677815, type: 3}
+      lightTrees:
+      - {fileID: 937681926677306978, guid: 7075d54b61e505b09e4b55dfd898a3ba, type: 3}
+      - {fileID: 237162753056788527, guid: 79b6473ea3b0ba85ad86626553a1bcd2, type: 3}
+      mushroomTrees:
+      - {fileID: 78670297959360014, guid: 6e7a0f252b01766c08c341a3e5cc8c81, type: 3}
+      chanterelles:
+      - {fileID: 172685137438316999, guid: f06e0fd6760abf38813d01b5bb4ee92d, type: 3}
+      bushes:
+      - {fileID: 679819828574671162, guid: d18cab1b3f2435125e8b68af141af789, type: 3}
+      berryBushes:
+      - {fileID: 269309837258341676, guid: 0c2ac4d7dad20be3af17228c287a757c, type: 3}
+      ferns:
+      - {fileID: 431409201966552564, guid: 9a0ba4e54927100af552b715171d9f0e, type: 3}
+      spikyPlants:
+      - {fileID: 377790878362039417, guid: 7bd2e6f856eaded883fe632056253c00, type: 3}
+      flowers:
+      - {fileID: 611332967227859778, guid: a8f13f3f07aadc603a6f2c49f35cacdd, type: 3}
+      - {fileID: 172685137438316999, guid: f06e0fd6760abf38813d01b5bb4ee92d, type: 3}
+      rocks:
+      - {fileID: 379841742543557058, guid: 0df87a1fe5ec08ecca4105915baf638b, type: 3}
+      - {fileID: 170022583561339741, guid: 2213038473f39b8db7e625b92418350a, type: 3}
+      pillars:
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      dryBrush: []
+      roots: []
+      idol: []
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs:
+      - {fileID: 229014592857324790, guid: 9ca0d360ba0abcd7f37b170afd41d833, type: 3}
+      - {fileID: 628265797345034990, guid: ca60151f49631bc84f5796d8f7bf5ee5, type: 3}
+      oreVeins:
+      - {fileID: 454169606028381515, guid: 2cc800c34f0a2f9a7e9a9e3e69c30525, type: 3}
+      mimics:
+      - {fileID: 1082344315710678760, guid: 55c8ed60dbff175589b3b5358e285702, type: 3}
+      stalls:
+      - {fileID: 626917496823574362, guid: f5df7135b540533f37a90b1a850661b1, type: 3}
+      props:
+      - {fileID: 422358918147021038, guid: 9bdd87f0f20439dd9f83dc3699d8ccca, type: 3}
+      - {fileID: 394273364690608481, guid: 7a91b3db404e9183d16b1797433839ab, type: 3}
+      - {fileID: 1033245608899129465, guid: a056a1aad661221be64a5a37980389bd, type: 3}
+      - {fileID: 974474763794436993, guid: 69b67f0f33a8211bc3aa74db2d82cabf, type: 3}
+      - {fileID: 176643588217244911, guid: 7ea125db4fa7dd70fbf3a39d4764a0c3, type: 3}
+      - {fileID: 321188927354991647, guid: 9029e81fab9ec6d3591fd5f7e579e1f7, type: 3}
+      - {fileID: 688725724749507465, guid: a740e935ecfb619e03b4236638a2bdf2, type: 3}
+      - {fileID: 879134528889408072, guid: c26d930a73bda33c6307358666774f33, type: 3}
+      - {fileID: 16441997896303170, guid: fc6c7b6eb56e9d75040f0e4a6d83dae8, type: 3}
+      - {fileID: 468091325249343478, guid: 0de7c504444a6d6be7d04e0b9449c84d, type: 3}
+      - {fileID: 17647122107398731, guid: 09863773e1a4ca0845c430923544ec0d, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: e79fd97bbac66d998b30d0983cd146c4, type: 3}
+    waterTint: {r: 1, g: 1, b: 1, a: 1}
+  - dungeonName: Volcano Slopes
     roomsBeforeBoss: 4
-    isChapterBoss: 1
-    enemyHealthMultiplier: 1.48
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.32
     enemyDamageMultiplier: 1
-    enemyPrefab: {fileID: 4466046655860850945, guid: 57ae3560241d4128ad249c70b6449080, type: 3}
-    bossPrefab: {fileID: 500000001, guid: 74cd8245a2d54045ab799965033684c0, type: 3}
-    extraEnemyPrefabs: []
-    elitePrefab: {fileID: 0}
+    enemyPrefab: {fileID: 4466046655860850945, guid: e0d258ae91ac97105dde3c393bbe9ff8, type: 3}
+    bossPrefab: {fileID: 500000001, guid: a0aacf27720cb8ad3dfbe95d1b41b07b, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: 6f2839599601d038d99c91db420eef40, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: d44a6aa98b0f554e73941c61d5f80ac1, type: 3}
     roomSizeMultiplier: 1
     enemyCountMultiplier: 1
     groundSprite: {fileID: -1278945287570892542, guid: d629a3a380674452c8be21dd03d03ba8, type: 3}
-    groundTint: {r: 0.78, g: 0.48, b: 0.46, a: 1}
-    wallTint: {r: 0.5, g: 0.3, b: 0.3, a: 1}
-    decorationTint: {r: 0.68, g: 0.42, b: 0.42, a: 1}
+    groundTint: {r: 0.5, g: 0.38, b: 0.34, a: 1}
+    wallTint: {r: 0.42, g: 0.3, b: 0.27, a: 1}
+    decorationTint: {r: 1, g: 0.93, b: 0.88, a: 1}
     decorationPrefabs:
     - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
     - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
@@ -2361,12 +2768,949 @@ MonoBehaviour:
     - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
     - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
     decorationsPerRoom: 10
-    lightColor: {r: 0.9, g: 0.32, b: 0.3, a: 1}
-    lightIntensity: 0.42
-    lanternRadius: 7
-    lanternColor: {r: 1, g: 0.72, b: 0.5, a: 1}
-    lanternIntensity: 0.95
-    cameraBackground: {r: 0.06, g: 0.01, b: 0.02, a: 1}
+    lightColor: {r: 1, g: 0.66, b: 0.48, a: 1}
+    lightIntensity: 0.95
+    lanternRadius: 0
+    lanternColor: {r: 1, g: 0.75, b: 0.5, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.08, g: 0.03, b: 0.02, a: 1}
+    kit:
+      curvedTrees:
+      - {fileID: 1022845530715754274, guid: e96f982d7953956eecc4cf5d213d543c, type: 3}
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      willows: []
+      megaTrees: []
+      lightTrees:
+      - {fileID: 343043272891199694, guid: 894033c792a78c0d70a797b7bd6b7016, type: 3}
+      mushroomTrees: []
+      chanterelles: []
+      bushes:
+      - {fileID: 932196503145941050, guid: 9ec90c6e51373d4b78be6565efd5f795, type: 3}
+      - {fileID: 1112421539079250174, guid: bdf3c35b8a5424c9148f650a7e8336d7, type: 3}
+      berryBushes:
+      - {fileID: 237331087955039637, guid: 9f0466cfacc428f4de2340e95c90e13c, type: 3}
+      - {fileID: 891594027271844300, guid: 3e43a0bf854f957bc391c5ed8ef2dd0c, type: 3}
+      ferns:
+      - {fileID: 431409201966552564, guid: 9a0ba4e54927100af552b715171d9f0e, type: 3}
+      spikyPlants:
+      - {fileID: 377790878362039417, guid: 7bd2e6f856eaded883fe632056253c00, type: 3}
+      flowers:
+      - {fileID: 891594027271844300, guid: 3e43a0bf854f957bc391c5ed8ef2dd0c, type: 3}
+      rocks:
+      - {fileID: 246687059375013368, guid: 84d8b3380b73c8ccd67c523afb227274, type: 3}
+      - {fileID: 535606113379730785, guid: 2b8a5d1354f940b1690eac39a5e3eee5, type: 3}
+      - {fileID: 137248345265754397, guid: 02f2e80b712514ca194a25a5f6f12e9b, type: 3}
+      pillars:
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      dryBrush: []
+      roots: []
+      idol: []
+      chest:
+      - {fileID: 250685812017326074, guid: 505aead93a3ba99768c18600ed8c5231, type: 3}
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props:
+      - {fileID: 209287045357714201, guid: 46211d54d6bebad8367e5da8c442d039, type: 3}
+      - {fileID: 766799323943014478, guid: bb2434f7194465ec560096d991017b94, type: 3}
+      - {fileID: 231611332798097311, guid: 5ecf7b6083cbff3d34b817365f523161, type: 3}
+      fireVents:
+      - {fileID: 275245946601295884, guid: 7f7fc0b7364f91617ebcb5716a17611c, type: 3}
+      fireTotems:
+      - {fileID: 343043272891199694, guid: 894033c792a78c0d70a797b7bd6b7016, type: 3}
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: f3b76afc08f88ffed86dff639643bc91, type: 3}
+    waterTint: {r: 1, g: 1, b: 1, a: 1}
+  - dungeonName: Lava Core
+    roomsBeforeBoss: 4
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.4
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: 3503bd9517b38fb54039a68322a378d1, type: 3}
+    bossPrefab: {fileID: 500000001, guid: 2a82c833f127d3ed4a9d770e1e305260, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: 6cdfbb5ab44e4f21761d57ee7a645b39, type: 3}
+    extraFightMonsters:
+    - {fileID: 4466046655860850945, guid: e0d258ae91ac97105dde3c393bbe9ff8, type: 3}
+    - {fileID: 4466046655860850945, guid: 6f2839599601d038d99c91db420eef40, type: 3}
+    - {fileID: 4466046655860850945, guid: e0d258ae91ac97105dde3c393bbe9ff8, type: 3}
+    extraEliteMonsters:
+    - {fileID: 4466046655860850945, guid: e0d258ae91ac97105dde3c393bbe9ff8, type: 3}
+    - {fileID: 4466046655860850945, guid: 6f2839599601d038d99c91db420eef40, type: 3}
+    extraBossMonsters:
+    - {fileID: 4466046655860850945, guid: e0d258ae91ac97105dde3c393bbe9ff8, type: 3}
+    - {fileID: 4466046655860850945, guid: 6f2839599601d038d99c91db420eef40, type: 3}
+    eliteHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    - {fileID: 4466046655860850945, guid: 3503bd9517b38fb54039a68322a378d1, type: 3}
+    - {fileID: 4466046655860850945, guid: 3503bd9517b38fb54039a68322a378d1, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    groundSprite: {fileID: -1278945287570892542, guid: d629a3a380674452c8be21dd03d03ba8, type: 3}
+    groundTint: {r: 0.4, g: 0.28, b: 0.26, a: 1}
+    wallTint: {r: 0.34, g: 0.2, b: 0.18, a: 1}
+    decorationTint: {r: 1, g: 0.93, b: 0.88, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 1, g: 0.5, b: 0.36, a: 1}
+    lightIntensity: 0.9
+    lanternRadius: 0
+    fogBanks: 3
+    fogColor: {r: 0.35, g: 0.3, b: 0.3, a: 0.22}
+    lanternColor: {r: 1, g: 0.75, b: 0.5, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.07, g: 0.02, b: 0.01, a: 1}
+    kit:
+      curvedTrees:
+      - {fileID: 1022845530715754274, guid: e96f982d7953956eecc4cf5d213d543c, type: 3}
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      willows: []
+      megaTrees: []
+      lightTrees:
+      - {fileID: 343043272891199694, guid: 894033c792a78c0d70a797b7bd6b7016, type: 3}
+      - {fileID: 583545960958570090, guid: fe483e703e4eff2148bcb1a8607cf389, type: 3}
+      mushroomTrees: []
+      chanterelles: []
+      bushes:
+      - {fileID: 932196503145941050, guid: 9ec90c6e51373d4b78be6565efd5f795, type: 3}
+      - {fileID: 1112421539079250174, guid: bdf3c35b8a5424c9148f650a7e8336d7, type: 3}
+      berryBushes:
+      - {fileID: 237331087955039637, guid: 9f0466cfacc428f4de2340e95c90e13c, type: 3}
+      - {fileID: 891594027271844300, guid: 3e43a0bf854f957bc391c5ed8ef2dd0c, type: 3}
+      ferns:
+      - {fileID: 431409201966552564, guid: 9a0ba4e54927100af552b715171d9f0e, type: 3}
+      spikyPlants:
+      - {fileID: 377790878362039417, guid: 7bd2e6f856eaded883fe632056253c00, type: 3}
+      flowers:
+      - {fileID: 891594027271844300, guid: 3e43a0bf854f957bc391c5ed8ef2dd0c, type: 3}
+      rocks:
+      - {fileID: 246687059375013368, guid: 84d8b3380b73c8ccd67c523afb227274, type: 3}
+      - {fileID: 535606113379730785, guid: 2b8a5d1354f940b1690eac39a5e3eee5, type: 3}
+      - {fileID: 137248345265754397, guid: 02f2e80b712514ca194a25a5f6f12e9b, type: 3}
+      pillars:
+      - {fileID: 358167937375695886, guid: ca83bbc78d5b652a065ae2e06fdb1f2c, type: 3}
+      dryBrush: []
+      roots: []
+      idol: []
+      chest:
+      - {fileID: 250685812017326074, guid: 505aead93a3ba99768c18600ed8c5231, type: 3}
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props:
+      - {fileID: 209287045357714201, guid: 46211d54d6bebad8367e5da8c442d039, type: 3}
+      - {fileID: 766799323943014478, guid: bb2434f7194465ec560096d991017b94, type: 3}
+      - {fileID: 231611332798097311, guid: 5ecf7b6083cbff3d34b817365f523161, type: 3}
+      fireVents:
+      - {fileID: 275245946601295884, guid: 7f7fc0b7364f91617ebcb5716a17611c, type: 3}
+      fireTotems:
+      - {fileID: 343043272891199694, guid: 894033c792a78c0d70a797b7bd6b7016, type: 3}
+      summonCircles:
+      - {fileID: 676348676455336154, guid: 81ea0cb8d9dc85da1202ac1c1549f338, type: 3}
+      dragonBones:
+      - {fileID: 231611332798097311, guid: 5ecf7b6083cbff3d34b817365f523161, type: 3}
+      - {fileID: 164547906412302529, guid: 1cdab0049c3a2cf5ee0e7400e2a3fa8a, type: 3}
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: f3b76afc08f88ffed86dff639643bc91, type: 3}
+    waterTint: {r: 1, g: 1, b: 1, a: 1}
+  - dungeonName: Graveyard
+    roomsBeforeBoss: 4
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.48
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: de9ecbcc765346d1bc755bffdb973a63, type: 3}
+    bossPrefab: {fileID: 500000001, guid: 2878b68bf15dd0ffb0eeafcd3ac136e0, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: 011c737fd5f6da2188acc052a2c5cf83, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    extraBossMonsters:
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    groundSprite: {fileID: 1503207935563584778, guid: 8e26f8ff063f24b8c8c5478a2edfa2f5, type: 3}
+    groundTint: {r: 0.42, g: 0.52, b: 0.46, a: 1}
+    wallTint: {r: 0.45, g: 0.5, b: 0.5, a: 1}
+    decorationTint: {r: 0.88, g: 0.92, b: 0.95, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 0.6, g: 0.72, b: 0.85, a: 1}
+    lightIntensity: 0.9
+    lanternRadius: 0
+    fogBanks: 6
+    fogColor: {r: 0.75, g: 0.82, b: 0.9, a: 0.26}
+    lanternColor: {r: 0.85, g: 0.95, b: 1, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.03, g: 0.05, b: 0.05, a: 1}
+    kit:
+      curvedTrees:
+      - {fileID: 516421033596060085, guid: 79d63b08fd45420e84036ccf283f73b4, type: 3}
+      willows:
+      - {fileID: 381313048432724901, guid: a26975e4b1c43f62dc504bf2bf2f119e, type: 3}
+      megaTrees:
+      - {fileID: 621886131440943797, guid: 8aa1e8bafb7af6ba9028a776b530c896, type: 3}
+      lightTrees:
+      - {fileID: 1030191254830659398, guid: 37517e4f0c440caf629c685afafc3d4b, type: 3}
+      mushroomTrees: []
+      chanterelles: []
+      bushes:
+      - {fileID: 982843533347255197, guid: 904dbc2ff88dd2268b65dc1fe3fa3048, type: 3}
+      - {fileID: 110905173127539096, guid: 0e796d007f7b7a5d10b688a23e44264c, type: 3}
+      berryBushes:
+      - {fileID: 459750978189716253, guid: 39a082f0a10be79e5adb828a292f78d8, type: 3}
+      ferns: []
+      spikyPlants: []
+      flowers:
+      - {fileID: 107901193993364441, guid: 057263fd503ca5255a34a391e8052850, type: 3}
+      - {fileID: 478977208549224486, guid: d140aeacbdf7c37a796df7c95f3d8aa5, type: 3}
+      - {fileID: 373145559945796444, guid: 0365c2687bb890d3835c9f4a20ac8077, type: 3}
+      - {fileID: 497785076499157104, guid: 0854d9ca51357c2608e9aa7b47e57d47, type: 3}
+      rocks:
+      - {fileID: 690577345755923665, guid: 662f09bfe23bdfbaf958ca631dabb7da, type: 3}
+      - {fileID: 70234337338495758, guid: ca77c2ecfa78929badc8d67e76c04c02, type: 3}
+      pillars:
+      - {fileID: 1124233848170056023, guid: 86e3adfdfd49f2ea9942381628a3d690, type: 3}
+      dryBrush: []
+      roots: []
+      idol: []
+      chest: []
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues:
+      - {fileID: 697236848559187029, guid: 61013f8dfaaa7e52e903c32837f7900f, type: 3}
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls:
+      - {fileID: 626917496823574362, guid: f5df7135b540533f37a90b1a850661b1, type: 3}
+      props:
+      - {fileID: 210590939045791515, guid: b1bd138cc9692ab8b3b209058129fc14, type: 3}
+      - {fileID: 639804577152413677, guid: b554bac95e1d1cbe8ab2438ed4164656, type: 3}
+      - {fileID: 836717685779374271, guid: 58e3fc9798a81c08e2942ef90628f975, type: 3}
+      - {fileID: 402129942982768786, guid: 02f2bd7d27320adc56992c6092d195dc, type: 3}
+      - {fileID: 176643588217244911, guid: 7ea125db4fa7dd70fbf3a39d4764a0c3, type: 3}
+      - {fileID: 1033245608899129465, guid: a056a1aad661221be64a5a37980389bd, type: 3}
+      - {fileID: 394273364690608481, guid: 7a91b3db404e9183d16b1797433839ab, type: 3}
+      - {fileID: 422358918147021038, guid: 9bdd87f0f20439dd9f83dc3699d8ccca, type: 3}
+      - {fileID: 321188927354991647, guid: 9029e81fab9ec6d3591fd5f7e579e1f7, type: 3}
+      - {fileID: 688725724749507465, guid: a740e935ecfb619e03b4236638a2bdf2, type: 3}
+      - {fileID: 468091325249343478, guid: 0de7c504444a6d6be7d04e0b9449c84d, type: 3}
+      - {fileID: 974474763794436993, guid: 69b67f0f33a8211bc3aa74db2d82cabf, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns:
+      - {fileID: 1103022901509813143, guid: 1b4bdff2f4b1755e81ffc2f110a7bafc, type: 3}
+      openGraves:
+      - {fileID: 1002368961149355695, guid: 32108e09df5c996a3af4e55942807425, type: 3}
+      freshGraves:
+      - {fileID: 1002368961149355695, guid: 32108e09df5c996a3af4e55942807425, type: 3}
+      altars:
+      - {fileID: 777060197774606497, guid: 1f287375698825030ecb3fe0afbd4ebf, type: 3}
+      - {fileID: 107893269799732246, guid: 557059e23ed0ef8cfc7a750eafd27eee, type: 3}
+      hands:
+      - {fileID: 616026218430303445, guid: 47477d8eb66053994a5b21533bbd014c, type: 3}
+      - {fileID: 810149095146734314, guid: 972a0084ffda5c04ff6ea16831568c0e, type: 3}
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: 25d392ec366061932c37e8c1f294e647, type: 3}
+    waterTint: {r: 0.8, g: 0.9, b: 0.85, a: 1}
+  - dungeonName: Catacombs
+    roomsBeforeBoss: 4
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.56
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: 4d2ac6dd036346427e4d1e3849fbe3dc, type: 3}
+    bossPrefab: {fileID: 500000001, guid: 56cea42369f8e2c98dfe0d1ec5158a12, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: de9ecbcc765346d1bc755bffdb973a63, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: c3795c605e1ed0ee46ceb0cc0dfdb9fb, type: 3}
+    extraFightMonsters:
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    extraEliteMonsters:
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    extraBossMonsters:
+    - {fileID: 4466046655860850945, guid: c3795c605e1ed0ee46ceb0cc0dfdb9fb, type: 3}
+    - {fileID: 4466046655860850945, guid: c3795c605e1ed0ee46ceb0cc0dfdb9fb, type: 3}
+    - {fileID: 4466046655860850945, guid: c3795c605e1ed0ee46ceb0cc0dfdb9fb, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    groundSprite: {fileID: 2636836056601021964, guid: 4807a8ea2b14244fa9f15ea1a2dd07b8, type: 3}
+    groundTint: {r: 0.5, g: 0.48, b: 0.47, a: 1}
+    wallTint: {r: 0.48, g: 0.45, b: 0.42, a: 1}
+    decorationTint: {r: 0.95, g: 0.92, b: 0.88, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 0.95, g: 0.78, b: 0.55, a: 1}
+    lightIntensity: 0.9
+    lanternRadius: 0
+    fogBanks: 5
+    fogColor: {r: 0.7, g: 0.65, b: 0.58, a: 0.24}
+    lanternColor: {r: 1, g: 0.82, b: 0.55, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.02, g: 0.02, b: 0.03, a: 1}
+    kit:
+      curvedTrees: []
+      willows: []
+      megaTrees: []
+      lightTrees:
+      - {fileID: 125464951451040277, guid: c2800e6933557dbbf1202baa3f38ca93, type: 3}
+      mushroomTrees: []
+      chanterelles: []
+      bushes: []
+      berryBushes: []
+      ferns: []
+      spikyPlants: []
+      flowers: []
+      rocks:
+      - {fileID: 70234337338495758, guid: ca77c2ecfa78929badc8d67e76c04c02, type: 3}
+      - {fileID: 377790878362039417, guid: 7bd2e6f856eaded883fe632056253c00, type: 3}
+      pillars:
+      - {fileID: 1003963105745578996, guid: ac853fe5e2f38e1210818b6111ebb407, type: 3}
+      dryBrush: []
+      roots: []
+      idol: []
+      chest: []
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props:
+      - {fileID: 1121955171125599183, guid: 8b1011b7c474e5a63d29ff2f1f36b75e, type: 3}
+      - {fileID: 639804577152413677, guid: b554bac95e1d1cbe8ab2438ed4164656, type: 3}
+      - {fileID: 1056386955290506820, guid: 6067460f4a19d508f6a9b9661b546cec, type: 3}
+      - {fileID: 351248368750730152, guid: d7624cd177ea7ed193a547d582a46505, type: 3}
+      - {fileID: 27148647898970511, guid: ba5f0c1b1e382544050b2609f6ebbf3b, type: 3}
+      - {fileID: 1143930364263256443, guid: 0140bb7954a091579dd1a31126bebb4a, type: 3}
+      - {fileID: 210590939045791515, guid: b1bd138cc9692ab8b3b209058129fc14, type: 3}
+      - {fileID: 105653675346218393, guid: a1bfb91f788ce387a3e34ec129b6d69d, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi:
+      - {fileID: 690577345755923665, guid: 662f09bfe23bdfbaf958ca631dabb7da, type: 3}
+      bonePiles:
+      - {fileID: 562985001170680167, guid: 82c62e974625f7a389ce16bb53a4a7d2, type: 3}
+      coffins:
+      - {fileID: 607120110121471173, guid: 8730d556e3b6ad2685e1ed212dc9c47f, type: 3}
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: 3c1e80cfb6f3bff411ab964f5dae7ba6, type: 3}
+    waterTint: {r: 1, g: 1, b: 1, a: 1}
+  - dungeonName: Snow Field
+    roomsBeforeBoss: 4
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.64
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: 6d457317dfbf17c307f95eea11f78ee6, type: 3}
+    bossPrefab: {fileID: 500000001, guid: df0237686fd85c98a23f07fa73b6ea44, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: bf257ebdc5dade6abeb86f366e411c56, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: ee13921459b8de3416bf234620e4cf43, type: 3}
+    extraEliteMonsters:
+    - {fileID: 4466046655860850945, guid: 6d457317dfbf17c307f95eea11f78ee6, type: 3}
+    - {fileID: 4466046655860850945, guid: bf257ebdc5dade6abeb86f366e411c56, type: 3}
+    - {fileID: 4466046655860850945, guid: 6d457317dfbf17c307f95eea11f78ee6, type: 3}
+    - {fileID: 4466046655860850945, guid: bf257ebdc5dade6abeb86f366e411c56, type: 3}
+    extraBossMonsters:
+    - {fileID: 4466046655860850945, guid: 6d457317dfbf17c307f95eea11f78ee6, type: 3}
+    - {fileID: 4466046655860850945, guid: bf257ebdc5dade6abeb86f366e411c56, type: 3}
+    - {fileID: 4466046655860850945, guid: 6d457317dfbf17c307f95eea11f78ee6, type: 3}
+    - {fileID: 4466046655860850945, guid: bf257ebdc5dade6abeb86f366e411c56, type: 3}
+    - {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    - {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    ambient: 5
+    ambientCount: 30
+    ambientColor: {r: 1, g: 1, b: 1, a: 0.9}
+    groundSprite: {fileID: 21300000, guid: 9a5b141805a946feb5dd1dc58120259a, type: 3}
+    groundTint: {r: 1, g: 1, b: 1, a: 1}
+    wallTint: {r: 0.72, g: 0.8, b: 0.95, a: 1}
+    decorationTint: {r: 1, g: 1, b: 1, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 0.88, g: 0.93, b: 1, a: 1}
+    lightIntensity: 1.0
+    lanternRadius: 0
+    lanternColor: {r: 0.8, g: 0.9, b: 1, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.75, g: 0.82, b: 0.92, a: 1}
+    kit:
+      curvedTrees:
+      - {fileID: 1000223217226813655, guid: 7bbda32a906ffc9f0a7d51026d8d9d21, type: 3}
+      - {fileID: 325120471949078125, guid: ca585027f30213ad7f6601883f13c1be, type: 3}
+      willows: []
+      megaTrees:
+      - {fileID: 516421033596060085, guid: 79d63b08fd45420e84036ccf283f73b4, type: 3}
+      lightTrees: []
+      mushroomTrees: []
+      chanterelles: []
+      bushes:
+      - {fileID: 541416652936522901, guid: 2d5dda6e5f57a9b5de27392f05571f15, type: 3}
+      - {fileID: 658416415276814264, guid: 793104b239c3b2ceeb89a0440c2cc05f, type: 3}
+      - {fileID: 980100353271907355, guid: c608f9343965a84d514d687920cd6530, type: 3}
+      berryBushes: []
+      ferns: []
+      spikyPlants: []
+      flowers: []
+      rocks:
+      - {fileID: 70234337338495758, guid: ca77c2ecfa78929badc8d67e76c04c02, type: 3}
+      - {fileID: 377790878362039417, guid: 7bd2e6f856eaded883fe632056253c00, type: 3}
+      pillars: []
+      dryBrush: []
+      roots: []
+      idol: []
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props:
+      - {fileID: 399170863271707221, guid: 8a2ae350ce8d4ebfbc70de3cce7c2308, type: 3}
+      - {fileID: 149500204715986370, guid: f878555955f8baccb7db3b95f3c0b1ac, type: 3}
+      - {fileID: 2397105310323561332, guid: 92f334ff772b460aa4ddf1bdf62b0a36, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals:
+      - {fileID: 397710168311818435, guid: 30fb944002ffb180bca242dfbf008c8d, type: 3}
+      - {fileID: 326068756133010368, guid: 63037ad6416fc2bf6c073c48883b50c4, type: 3}
+      snowRuins:
+      - {fileID: 10135529338359228, guid: dd20a2a4171486ddb56962b4b795c960, type: 3}
+      - {fileID: 592224147737034440, guid: 628e279fefd36f0515a793473a37a3cc, type: 3}
+      - {fileID: 1078980796108018667, guid: c3fbf212e9dc8907c7d8ba04af949622, type: 3}
+      - {fileID: 87837618878981220, guid: d7b96e1548562996b1b8027903809038, type: 3}
+      - {fileID: 852628655841210839, guid: 27422fa6dc32d5c74a9ba617cf07a608, type: 3}
+      braziers:
+      - {fileID: 468091325249343478, guid: 0de7c504444a6d6be7d04e0b9449c84d, type: 3}
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: 3c1e80cfb6f3bff411ab964f5dae7ba6, type: 3}
+    waterTint: {r: 0.9, g: 0.97, b: 1, a: 1}
+  - dungeonName: Frozen Cave
+    roomsBeforeBoss: 4
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.72
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    bossPrefab: {fileID: 500000001, guid: da0bc1b8d047646d59f99f0b5062141e, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: 598b580a7d95ca39c1e99f0b58cdbafa, type: 3}
+    - {fileID: 4466046655860850945, guid: 6d457317dfbf17c307f95eea11f78ee6, type: 3}
+    - {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: 4d7fea073e90888c07380d2bbaf9aa8c, type: 3}
+    extraFightMonsters:
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    - {fileID: 4466046655860850945, guid: c3795c605e1ed0ee46ceb0cc0dfdb9fb, type: 3}
+    extraEliteMonsters:
+    - {fileID: 4466046655860850945, guid: c754611090499c36f14c775b7ee7edfb, type: 3}
+    - {fileID: 4466046655860850945, guid: c3795c605e1ed0ee46ceb0cc0dfdb9fb, type: 3}
+    bossHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 4d7fea073e90888c07380d2bbaf9aa8c, type: 3}
+    - {fileID: 4466046655860850945, guid: ebcb0212b338a63f8f7b5c6fdba0e1c5, type: 3}
+    eliteHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    - {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    - {fileID: 4466046655860850945, guid: 048774aee1bae55bce8a3148d7b92cd6, type: 3}
+    - {fileID: 4466046655860850945, guid: ebcb0212b338a63f8f7b5c6fdba0e1c5, type: 3}
+    - {fileID: 4466046655860850945, guid: ebcb0212b338a63f8f7b5c6fdba0e1c5, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    ambient: 5
+    ambientCount: 18
+    ambientColor: {r: 0.75, g: 0.95, b: 1, a: 0.8}
+    groundSprite: {fileID: 2636836056601021964, guid: 4807a8ea2b14244fa9f15ea1a2dd07b8, type: 3}
+    groundTint: {r: 0.58, g: 0.48, b: 0.4, a: 1}
+    wallTint: {r: 0.42, g: 0.48, b: 0.62, a: 1}
+    decorationTint: {r: 1, g: 1, b: 1, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 0.62, g: 0.78, b: 1, a: 1}
+    lightIntensity: 0.92
+    lanternRadius: 0
+    fogBanks: 3
+    fogColor: {r: 0.85, g: 0.93, b: 1, a: 0.2}
+    lanternColor: {r: 0.7, g: 0.95, b: 1, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+    kit:
+      curvedTrees: []
+      willows: []
+      megaTrees: []
+      lightTrees: []
+      mushroomTrees: []
+      chanterelles: []
+      bushes: []
+      berryBushes: []
+      ferns: []
+      spikyPlants: []
+      flowers: []
+      rocks:
+      - {fileID: 377790878362039417, guid: 7bd2e6f856eaded883fe632056253c00, type: 3}
+      - {fileID: 70234337338495758, guid: ca77c2ecfa78929badc8d67e76c04c02, type: 3}
+      pillars: []
+      dryBrush: []
+      roots: []
+      idol: []
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones: []
+      crystals:
+      - {fileID: 397710168311818435, guid: 30fb944002ffb180bca242dfbf008c8d, type: 3}
+      - {fileID: 326068756133010368, guid: 63037ad6416fc2bf6c073c48883b50c4, type: 3}
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props:
+      - {fileID: 399170863271707221, guid: 8a2ae350ce8d4ebfbc70de3cce7c2308, type: 3}
+      - {fileID: 149500204715986370, guid: f878555955f8baccb7db3b95f3c0b1ac, type: 3}
+      - {fileID: 379841742543557058, guid: 0df87a1fe5ec08ecca4105915baf638b, type: 3}
+      - {fileID: 805097687813415343, guid: 924845bd2fd9109a850c8866d4a8c663, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins:
+      - {fileID: 1078980796108018667, guid: c3fbf212e9dc8907c7d8ba04af949622, type: 3}
+      - {fileID: 87837618878981220, guid: d7b96e1548562996b1b8027903809038, type: 3}
+      braziers: []
+      pylons:
+      - {fileID: 269309837258341676, guid: 0c2ac4d7dad20be3af17228c287a757c, type: 3}
+      - {fileID: 1108928033294909796, guid: c3da05b6e32b76a9f80606d898880890, type: 3}
+      victims:
+      - {fileID: 1143930364263256443, guid: 0140bb7954a091579dd1a31126bebb4a, type: 3}
+      gateShrines:
+      - {fileID: 53242024157120872, guid: 3c56a91fbe2ebf3ebe09f18d0e5b3e08, type: 3}
+      pustules: []
+      wombs: []
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: 3c1e80cfb6f3bff411ab964f5dae7ba6, type: 3}
+    waterTint: {r: 0.9, g: 0.97, b: 1, a: 1}
+  - dungeonName: Aswang's Castle
+    roomsBeforeBoss: 4
+    isChapterBoss: 0
+    enemyHealthMultiplier: 1.8
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: 5268e2264d48a4e62710f97fac2d53a8, type: 3}
+    bossPrefab: {fileID: 500000001, guid: ee130b54577eca99a4b2271d0d311526, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: 010c233583fb35262ac43409d74471c4, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: 83e902bdc9f0c93a0dd8903d1d5c5874, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    ambient: 6
+    ambientCount: 14
+    ambientColor: {r: 0.9, g: 0.2, b: 0.25, a: 0.8}
+    groundSprite: {fileID: 21300000, guid: 9b895417e9394498a881c2933fe84891, type: 3}
+    groundTint: {r: 1, g: 1, b: 1, a: 1}
+    wallTint: {r: 0.6, g: 0.5, b: 0.55, a: 1}
+    decorationTint: {r: 1, g: 1, b: 1, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 0.85, g: 0.7, b: 0.9, a: 1}
+    lightIntensity: 0.9
+    lanternRadius: 0
+    fogBanks: 4
+    fogColor: {r: 0.55, g: 0.45, b: 0.65, a: 0.22}
+    lanternColor: {r: 1, g: 0.8, b: 0.6, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.06, g: 0.03, b: 0.08, a: 1}
+    kit:
+      curvedTrees: []
+      willows: []
+      megaTrees: []
+      lightTrees: []
+      mushroomTrees: []
+      chanterelles: []
+      bushes: []
+      berryBushes: []
+      ferns: []
+      spikyPlants: []
+      flowers: []
+      rocks:
+      - {fileID: 70234337338495758, guid: ca77c2ecfa78929badc8d67e76c04c02, type: 3}
+      pillars:
+      - {fileID: 1003963105745578996, guid: ac853fe5e2f38e1210818b6111ebb407, type: 3}
+      dryBrush: []
+      roots: []
+      idol: []
+      chest:
+      - {fileID: 91844552270564355, guid: 7a47d54d9e885237e5c83aeea50558e4, type: 3}
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues:
+      - {fileID: 320052864343217740, guid: 2e0f5c1c55662ba5b5204f7169e26465, type: 3}
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics: []
+      stalls: []
+      props:
+      - {fileID: 97646724545323107, guid: 46d8d5b0a7eac82812f5d45536287540, type: 3}
+      - {fileID: 704283770733289799, guid: 96214f13832e5f65e33b3f3fa36fcde4, type: 3}
+      - {fileID: 169614430318061382, guid: 39d263a55e575b623125ba9b3893804b, type: 3}
+      - {fileID: 712703033074045992, guid: 130060e3043fd02a2545fb706b7e956d, type: 3}
+      - {fileID: 814591726917765919, guid: adf2c2341e464864fe9891379af99721, type: 3}
+      - {fileID: 955325075037609297, guid: 4d4c2c0ce2434bb444e1919db5a17ad4, type: 3}
+      - {fileID: 881983910763263199, guid: 597d24d15472c4cdb18ab5a901ef8c42, type: 3}
+      - {fileID: 1103691968620315011, guid: a2135c1224ae42aa537ae1be8f89881a, type: 3}
+      - {fileID: 689564079247711012, guid: 2f9a9d02ce2ab5c6df2421bd1edad7fc, type: 3}
+      - {fileID: 689928527835864766, guid: 3336a690004c26b22ef72d77aef428c6, type: 3}
+      - {fileID: 765964685536502963, guid: 33c0992d9ac351b9f0595650673894bc, type: 3}
+      - {fileID: 335191080019477443, guid: 6383f59fe3cf6098ec99d2ff5d038fc2, type: 3}
+      - {fileID: 162367839535400039, guid: 25d3652e6e86ebfb9c8ee11e39ad4e77, type: 3}
+      - {fileID: 720037959637187115, guid: 0952d0c3174ae45504e88d44c7dcdaea, type: 3}
+      - {fileID: 836964601817554755, guid: 05271510f25ae1456d4913ff235e42c5, type: 3}
+      - {fileID: 611829476701387265, guid: a4fdf887747ec971778fcfbbefa602fb, type: 3}
+      - {fileID: 321188927354991647, guid: 9029e81fab9ec6d3591fd5f7e579e1f7, type: 3}
+      - {fileID: 974474763794436993, guid: 69b67f0f33a8211bc3aa74db2d82cabf, type: 3}
+      - {fileID: 176643588217244911, guid: 7ea125db4fa7dd70fbf3a39d4764a0c3, type: 3}
+      - {fileID: 688725724749507465, guid: a740e935ecfb619e03b4236638a2bdf2, type: 3}
+      - {fileID: 879134528889408072, guid: c26d930a73bda33c6307358666774f33, type: 3}
+      - {fileID: 422358918147021038, guid: 9bdd87f0f20439dd9f83dc3699d8ccca, type: 3}
+      - {fileID: 886161552090790095, guid: 1e7374eaf97ff64fcfbc5460d2d72fea, type: 3}
+      - {fileID: 810594098086851252, guid: ff550745456cd2a819f9d06ccb9a94ee, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins:
+      - {fileID: 607120110121471173, guid: 8730d556e3b6ad2685e1ed212dc9c47f, type: 3}
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules: []
+      wombs: []
+      thrones:
+      - {fileID: 640404064843762946, guid: 351c997aa2c4fb3f457c09300aa36297, type: 3}
+    bridgeSprite: {fileID: 21300000, guid: f3b76afc08f88ffed86dff639643bc91, type: 3}
+    waterTint: {r: 1, g: 1, b: 1, a: 1}
+  - dungeonName: Curse Land
+    roomsBeforeBoss: 4
+    isChapterBoss: 1
+    enemyHealthMultiplier: 1.9
+    enemyDamageMultiplier: 1
+    enemyPrefab: {fileID: 4466046655860850945, guid: 3503bd9517b38fb54039a68322a378d1, type: 3}
+    bossPrefab: {fileID: 500000001, guid: cb8f089497c72c35ce4c133cc0890e5e, type: 3}
+    extraEnemyPrefabs:
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    elitePrefab: {fileID: 4466046655860850945, guid: 6cdfbb5ab44e4f21761d57ee7a645b39, type: 3}
+    bossHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 6cdfbb5ab44e4f21761d57ee7a645b39, type: 3}
+    - {fileID: 4466046655860850945, guid: 6cdfbb5ab44e4f21761d57ee7a645b39, type: 3}
+    eliteHelperPrefabs:
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    - {fileID: 4466046655860850945, guid: 21f157a26050b04a04c5b538de545736, type: 3}
+    roomSizeMultiplier: 1
+    enemyCountMultiplier: 1
+    ambient: 3
+    ambientCount: 20
+    ambientColor: {r: 0.75, g: 1, b: 0.5, a: 0.8}
+    groundSprite: {fileID: 21300000, guid: d501abff9dc54178bf68254fa6891239, type: 3}
+    groundTint: {r: 1, g: 1, b: 1, a: 1}
+    wallTint: {r: 0.62, g: 0.3, b: 0.36, a: 1}
+    decorationTint: {r: 1, g: 1, b: 1, a: 1}
+    decorationPrefabs:
+    - {fileID: 6120677138325267597, guid: ad87d09803044194894c9295148bbc45, type: 3}
+    - {fileID: 8317614354821489853, guid: efe7491759ff4b50a1f691c2498b31de, type: 3}
+    - {fileID: 1712111550011630421, guid: 5d1b48634909454bbabe960a6dfbd067, type: 3}
+    - {fileID: 8928267157609480309, guid: a86c05e25f4e455abf235da9d809c807, type: 3}
+    - {fileID: 5075572170580978682, guid: ccdacf0283a34c6a83590624aad4a5b7, type: 3}
+    - {fileID: 1564985743649266334, guid: 963764ed496b418b9c0e9ce97a24c14d, type: 3}
+    - {fileID: 2397105310323561332, guid: 4b930eb576ab42d5a47b38647eb32d9e, type: 3}
+    - {fileID: 8109995536676743330, guid: 14b757a61f144dc89158808e3b6664c1, type: 3}
+    decorationsPerRoom: 10
+    lightColor: {r: 1, g: 0.72, b: 0.78, a: 1}
+    lightIntensity: 0.92
+    lanternRadius: 0
+    fogBanks: 7
+    fogColor: {r: 0.6, g: 0.35, b: 0.55, a: 0.28}
+    lanternColor: {r: 1, g: 0.6, b: 0.7, a: 1}
+    lanternIntensity: 0.75
+    cameraBackground: {r: 0.12, g: 0.03, b: 0.06, a: 1}
+    kit:
+      curvedTrees: []
+      willows: []
+      megaTrees: []
+      lightTrees: []
+      mushroomTrees: []
+      chanterelles: []
+      bushes: []
+      berryBushes: []
+      ferns: []
+      spikyPlants: []
+      flowers: []
+      rocks:
+      - {fileID: 246687059375013368, guid: 84d8b3380b73c8ccd67c523afb227274, type: 3}
+      - {fileID: 1104260819768519863, guid: e76d22ba5f02f0fd41c5e4e41f69cd3c, type: 3}
+      pillars: []
+      dryBrush: []
+      roots: []
+      idol: []
+      chest: []
+      steppingStones: []
+      crystals: []
+      smallCrystals: []
+      lanternPlants: []
+      redMushrooms: []
+      luminousTrees: []
+      pollenFlowers: []
+      pedestals: []
+      statues: []
+      pressurePlates: []
+      spiderEggs: []
+      oreVeins: []
+      mimics:
+      - {fileID: 1082344315710678760, guid: 55c8ed60dbff175589b3b5358e285702, type: 3}
+      stalls: []
+      props:
+      - {fileID: 42059796198601266, guid: 5894166c6add4047b480e641bd7dcbef, type: 3}
+      - {fileID: 939036107939105486, guid: a11efc7fb5155d2ef242747c6132543f, type: 3}
+      - {fileID: 922826202869367530, guid: d463f4bf548becd0747d3f4b86b89454, type: 3}
+      - {fileID: 55870701311869861, guid: 9f9f41e2e86394ba7e243008862be29c, type: 3}
+      - {fileID: 1016557849789588040, guid: b344810cdec88bc67561cd615cfc11f9, type: 3}
+      - {fileID: 28397131620354733, guid: d4bbf3ceec48dc93ede27df32beb3173, type: 3}
+      - {fileID: 231153703914494477, guid: 6433de154516c1086eb45cfbad27dbc0, type: 3}
+      - {fileID: 411713741271322121, guid: 646ff4cde161a3dbe98dc314ff2ac097, type: 3}
+      - {fileID: 210524983706449219, guid: e367f3dd36e6ed7d6b3f2c95f9ffa8dc, type: 3}
+      - {fileID: 437791237939343677, guid: a5c51c7d565d2860824d6617f162724b, type: 3}
+      fireVents: []
+      fireTotems: []
+      summonCircles: []
+      dragonBones: []
+      lanterns: []
+      openGraves: []
+      freshGraves: []
+      altars: []
+      hands: []
+      sarcophagi: []
+      bonePiles: []
+      coffins: []
+      frostCrystals: []
+      snowRuins: []
+      braziers: []
+      pylons: []
+      victims: []
+      gateShrines: []
+      pustules:
+      - {fileID: 507816204593668432, guid: 3c3512640e69db9a877816167ba751ba, type: 3}
+      - {fileID: 52951855072812645, guid: 93627073632cd630fdf50b195ca02eaa, type: 3}
+      wombs:
+      - {fileID: 135026990765867896, guid: 834b7d8365aa941616803b998870f5e2, type: 3}
+      thrones: []
+    bridgeSprite: {fileID: 21300000, guid: 25d392ec366061932c37e8c1f294e647, type: 3}
+    waterTint: {r: 1, g: 1, b: 1, a: 1}
   pathRules:
     minElitesPerStage: 1
     maxElitesPerStage: 1
@@ -2488,6 +3832,53 @@ MonoBehaviour:
   - {fileID: 2397105310323561332, guid: 48edee19c6a6411d86a60de8be28d501, type: 3}
   showStageGate: 1
   stageGateSprite: {fileID: -8550799427545251987, guid: e2d285743d69447a6a4699075cc094c7, type: 3}
+  hubRoomSprite: {fileID: 21300000, guid: 52711eb399a846c3a24ae2e4961f484f, type: 3}
+  campSprites:
+  - {fileID: 21300000, guid: b6980a5b10494a69aa586d748350db06, type: 3}
+  - {fileID: 21300000, guid: 48f565940b104058a2004224fe5f2a24, type: 3}
+  - {fileID: 21300000, guid: cb8c4f2dbad54a35947eafcc5dac95fd, type: 3}
+  - {fileID: 21300000, guid: 91657621982d4c1ea67d3adfbc54d1dc, type: 3}
+  - {fileID: 21300000, guid: 64672a344e6c442f8cdcde58a9619ddb, type: 3}
+  - {fileID: 21300000, guid: 591c538406de4453b7cecb4273c84c3b, type: 3}
+  - {fileID: 21300000, guid: 062e44246f2b4adcb07fdad0655b9ec6, type: 3}
+  - {fileID: 21300000, guid: d79bdd5b87ae4d69b6f3872ccd886642, type: 3}
+  - {fileID: 21300000, guid: 657c0d8c6c15478eb2b70cfa6b3ba064, type: 3}
+  stageMapSprites:
+  - {fileID: 21300000, guid: e70aa4b5cb8c4a68ad6fe04992a6b237, type: 3}
+  - {fileID: 21300000, guid: 5e3923d3b391437e9c6d1e345ada5948, type: 3}
+  - {fileID: 21300000, guid: 72a5091170b4497e9b534be7fe427a42, type: 3}
+  - {fileID: 21300000, guid: c634a8585dbf40c888c18d96fe0a3529, type: 3}
+  - {fileID: 21300000, guid: 46f4e83140324fc2a6e4d2e14e895aab, type: 3}
+  - {fileID: 21300000, guid: d4102af4bf8f4bb4a9d3e829bd9d6f61, type: 3}
+  - {fileID: 21300000, guid: 2c9380325a4942fbbfececa27f812c60, type: 3}
+  - {fileID: 21300000, guid: e73e480f3f594ee497438f71b15d24f8, type: 3}
+  - {fileID: 21300000, guid: 35c532a6ead143ccb3f0f17d342eea63, type: 3}
+  - {fileID: 21300000, guid: 78de4e0203ca4effaf568e14fbb91aaa, type: 3}
+  - {fileID: 21300000, guid: e832a60322d8472f83e83096b4217695, type: 3}
+  - {fileID: 21300000, guid: 708cc651c9a741399f17903cd4f524b0, type: 3}
+  storageChestSprite: {fileID: 21300000, guid: d22d4f511aa24a0b927c3dcc4a8feb9b, type: 3}
+  crystalSprite: {fileID: 21300000, guid: 6928366b1e6c4522888b4765add2a2eb, type: 3}
+  gemSprites:
+  - {fileID: 21300000, guid: e17c8628e0a641919ab48647aad6e7f4, type: 3}
+  - {fileID: 21300000, guid: 4bf7a8bb242244f9a3344d958b8dede8, type: 3}
+  - {fileID: 21300000, guid: b2e62e17254a41cf9cafb80858f93300, type: 3}
+  - {fileID: 21300000, guid: c1e024feec7b48d7a458a9ade45e0c99, type: 3}
+  - {fileID: 21300000, guid: 4edf360ca5c24bc3a56d37833d05364c, type: 3}
+  - {fileID: 21300000, guid: 803cab3d778d4c638e842ca18162bf1e, type: 3}
+  - {fileID: 21300000, guid: f906f1562db04d6f89588dc8c8087d46, type: 3}
+  - {fileID: 21300000, guid: ffcbd4b2eae947baa3e12c74f6fab14b, type: 3}
+  - {fileID: 21300000, guid: 2abbdbde26bf4c7bb21c978ecdead2fd, type: 3}
+  - {fileID: 21300000, guid: 78fa8778781f47ca9fb8b974e660a890, type: 3}
+  - {fileID: 21300000, guid: c5522dedfca64de99788bcae100c86b2, type: 3}
+  - {fileID: 21300000, guid: 973999c775ea4f34abf0013edc5d720b, type: 3}
+  stageArt:
+    stairs: {fileID: 21300000, guid: 360ff725868214c56ac6fa92da82485d, type: 3}
+    arch: {fileID: 21300000, guid: 2aff98153117148798b300b7ba7becae, type: 3}
+    dais: {fileID: 21300000, guid: f2effd126b83d426ba4e5e7801ecddeb, type: 3}
+    chest: {fileID: 21300000, guid: 4bce8cc1d126f4ffdb2feb882ceb2537, type: 3}
+    crystal: {fileID: 21300000, guid: e244874ed7c57444dab9a024a12e370b, type: 3}
+    brazier: {fileID: 21300000, guid: 97a17c61ce6b34c9c8ce37aea5cea6a4, type: 3}
+    candles: {fileID: 21300000, guid: 35c97fe1ddf97429285deddb9d4c9a81, type: 3}
   stageGateScale: 1
   shopRoomDecorations:
   - {fileID: 4898942114754576941, guid: 3ec29144c5574897bbdd553643ed40c4, type: 3}
@@ -3133,6 +4524,14 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 62d804bb15674033a950d0f87ae00be6, type: 3}
     - {fileID: 21300000, guid: a69c2af9acf944df9f28876c4bf721f8, type: 3}
     - {fileID: 21300000, guid: 325c9e3790fc436f8ca3ff2642798528, type: 3}
+    - {fileID: 21300000, guid: 47ffac18775c439ba0544ad97d4a78dd, type: 3}
+    - {fileID: 21300000, guid: fe47e314ea4b40918c3f3a85bc4bdd46, type: 3}
+    - {fileID: 21300000, guid: 2eb65421b80f485ab2255188338b117d, type: 3}
+    - {fileID: 21300000, guid: 83325c8e61194ab5a3e161855a298ec7, type: 3}
+    - {fileID: 21300000, guid: 303d9003ba6e4adea651370a58d504e8, type: 3}
+    - {fileID: 21300000, guid: f6e6015e3a9a43cd8c5f9b840a8ffcb9, type: 3}
+    - {fileID: 21300000, guid: 75270cb5f1804067866578394e56a42b, type: 3}
+    - {fileID: 21300000, guid: 5005d5ef63cf48b18a6519cd5d35c7ed, type: 3}
     powerIcons:
     - {fileID: 21300000, guid: 6fb6a78ce4031439ca478ed6c30b1068, type: 3}
     - {fileID: 21300000, guid: f6a7fba3a78ab49ec8f449495080c97d, type: 3}
@@ -3205,10 +4604,10 @@ MonoBehaviour:
   drops:
     energySprite: {fileID: 21300000, guid: 7209758bd25a44db9b4eec9f53e3359e, type: 3}
     energyPerDrop: 12
-    energyChance: 0.35
-    lowEnergyChance: 0.6
+    energyChance: 0.5
+    lowEnergyChance: 0.75
     lowEnergyBelow: 0.3
-    bossEnergyEvery: 0.34
+    bossEnergyEvery: 0.25
     healthPotionTiers:
     - {fileID: 21300000, guid: 0848f841e338840f1b8c0e7845680e9f, type: 3}
     - {fileID: 21300000, guid: 6d8f72ae412da4652a2d63d24589acdc, type: 3}
@@ -3268,7 +4667,7 @@ MonoBehaviour:
     thornBush: {fileID: -3885278797278204714, guid: f5d955c40b2d64fa89a1705a8759617c, type: 3}
     thornTint: {r: 0.6, g: 0.35, b: 0.4, a: 1}
     glowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  treasureRoomSize: {x: 26, y: 9}
+  treasureRoomSize: {x: 16, y: 18}
   treasureBuffAmount: 2
   secrets:
     baleteTree: {fileID: 6215267202064938543, guid: 58d248d20cf354dcf834d69d19c1f1a9, type: 3}
@@ -3278,13 +4677,13 @@ MonoBehaviour:
   portalSprite: {fileID: 21300000, guid: d73e16e76d944d09b4af1775bf2c3271, type: 3}
   portalScale: 1.4
   glowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  combatIcon: {fileID: 860910309584662230, guid: aaf29719619c6477b9372aaec57eae64, type: 3}
-  eliteIcon: {fileID: -5233972180137678507, guid: e173289f7b51141f88321937fd6083df, type: 3}
+  combatIcon: {fileID: 21300000, guid: 73ae7bfc7ade45499129e3b54b7c5692, type: 3}
+  eliteIcon: {fileID: 21300000, guid: d8a55dc1ec7c4fe3b588c0e007c757fb, type: 3}
   eventIcon: {fileID: 3449192545155241441, guid: 7fefe60eeaa13475581aab916ccd43b7, type: 3}
   lootIcon: {fileID: -4769719129161285021, guid: 331128e221b154a2fadde7bcf294c6a4, type: 3}
   shopIcon: {fileID: 4765518676241773232, guid: 723d536f51e954e8495a2174ae0a85ea, type: 3}
-  shrineIcon: {fileID: -5391499930902814504, guid: 27d101be2cf0a4b4890f38f03da89e98, type: 3}
-  bossIcon: {fileID: -1545379965880211911, guid: 969e39873261c4048bef611864763820, type: 3}
+  shrineIcon: {fileID: 21300000, guid: 2f6ff7d435164067b112bf019e8d6f64, type: 3}
+  bossIcon: {fileID: 21300000, guid: 4ae5a1aba872490da0a0efa5d4994b97, type: 3}
   nextStageIcon: {fileID: 1828843058721014722, guid: 54b362da900c947c18308dc4ba3147b1, type: 3}
   treasureIcon: {fileID: -4346390735350895921, guid: e979c6d7748394ee0934addc53ad18ba, type: 3}
   roomIntro: {fileID: 999905001}
@@ -3311,19 +4710,19 @@ MonoBehaviour:
   coinSprite: {fileID: 4765518676241773232, guid: 723d536f51e954e8495a2174ae0a85ea, type: 3}
   heroes:
   - heroName: Bagani
-    role: "Sword and shield warrior. Fights up close and can take a lot of hits."
+    role: "Sword and shield warrior. Fights up close; every hit he takes makes him stronger (Tapang)."
     portrait: {fileID: 6856901680134642022, guid: 4252be999ad77441b94ce18c839c934b, type: 3}
     attack:
       skillName: Sword Swing
-      description: "Hits every enemy right in front of you."
+      description: "Hold to keep swinging. Every 3rd swing is a heavy hit that knocks enemies back."
       icon: {fileID: 860910309584662230, guid: aaf29719619c6477b9372aaec57eae64, type: 3}
     skillQ:
-      skillName: Power Slash
-      description: "Sends out a flying slash."
+      skillName: Sugod
+      description: "Dash forward, cutting every enemy you pass. You can't be hurt during the dash."
       icon: {fileID: 21300000, guid: 673f3158500f42d38c6f3adefa0082e4, type: 3}
     skillE:
       skillName: Shield
-      description: "Blocks all damage for 2 seconds and pushes enemies away."
+      description: "Blocks all damage for 2 seconds. Raise it just before a hit: PERFECT BLOCK stuns enemies and sends shots back."
       icon: {fileID: -5233972180137678507, guid: e173289f7b51141f88321937fd6083df, type: 3}
   - heroName: Pintados
     role: "Long-range archer. Keep your distance and pick enemies off."
@@ -3333,27 +4732,27 @@ MonoBehaviour:
       description: "Shoots arrows from far away."
       icon: {fileID: -4346244404228752641, guid: 8eaec4a8260104a0cb18b1154e922d29, type: 3}
     skillQ:
-      skillName: Power Shot
-      description: "Bigger arrows with double damage for 4 seconds."
+      skillName: Twin Shot
+      description: "Every shot fires 2 arrows for 4 seconds (until you find a bow with its own skill)."
       icon: {fileID: -4346244404228752641, guid: 8eaec4a8260104a0cb18b1154e922d29, type: 3}
     skillE:
       skillName: Lambat
       description: "Throws a fishing net that slows enemies for 3 seconds."
       icon: {fileID: 21300000, guid: 906f574c4e2a445e863de3f3928665cf, type: 3}
   - heroName: Babaylan
-    role: "Healer mage who fights with fire and a bear friend."
+    role: "Spirit healer: fire, Anito spirits of beaten monsters, and kills give her mana back."
     portrait: {fileID: 21300000, guid: 92aad54d66a944bc8d888fddc71d2fd7, type: 3}
     attack:
       skillName: Fire Bolt
-      description: "Bursts and hurts up to 3 enemies."
+      description: "Bursts and hurts up to 3 enemies. Every 3rd bolt lets out 3 spirits that chase enemies."
       icon: {fileID: 3525080503606983398, guid: 06bc6766fe8c74d3f87efd70242b57a0, type: 3}
     skillQ:
-      skillName: Heal
-      description: "Restores 25 HP."
+      skillName: Bulong ng Anito
+      description: "Heals 35 HP over 3 seconds and cleanses burn, chill, slow, fear, poison and Marked for Death."
       icon: {fileID: 21300000, guid: efe112e3ca46494295fe2beba15807a3, type: 3}
     skillE:
-      skillName: Summon Bear
-      description: "A tough bear that holds enemies for you."
+      skillName: Tawag ng Anito
+      description: "Calls a spirit ally that fights with its own skills. Starts with a plant spirit; every Elite and Boss you beat joins (pick one in the book, ANITO). E again calls it back."
       icon: {fileID: 21300000, guid: b3c4a3cac7db433ebfeb6b90d927358c, type: 3}
   hpColor: {r: 0.95, g: 0.25, b: 0.28, a: 1}
   energyColor: {r: 1, g: 0.72, b: 0.2, a: 1}
@@ -3390,8 +4789,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShield
   energy: {fileID: 999900130}
-  shieldEnergyCost: 30
-  shieldDuration: 2
+  shieldEnergyCost: 5
+  shieldDuration: 1.5
   shieldVisual: {fileID: 999900620}
   pushRadius: 2.5
   pushDistance: 1.5
@@ -4256,9 +5655,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PintadosSkill
   energy: {fileID: 999900130}
-  skillEnergyCost: 30
+  skillEnergyCost: 10
   skillDuration: 4
-  damageMultiplier: 2
+  damageMultiplier: 1
 --- !u!114 &999900140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4273,8 +5672,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BabaylanSkill
   mana: {fileID: 999900130}
   health: {fileID: 1885833505}
-  skillManaCost: 30
-  healAmount: 25
+  skillManaCost: 10
+  healAmount: 20
 --- !u!1 &999900200
 GameObject:
   m_ObjectHideFlags: 0
@@ -7023,20 +8422,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70474ebf89cd4781a48c5b0138038fc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
-  normalRange: 2.6
-  normalDamage: 30
+  normalRange: 1.8
+  normalDamage: 15
   normalSwingAngle: 70
   normalSwingDuration: 0.15
   normalCooldown: 0.35
   cooldownMultiplier: 1
   energy: {fileID: 999900130}
   slashPool: {fileID: 999900642}
-  specialEnergyCost: 25
+  specialEnergyCost: 10
   specialSwingAngle: 90
   specialSwingDuration: 0.2
-  specialCooldown: 0.5
+  specialCooldown: 1
   slashOffset: 0.5
   specialAnimation: Attack 2
+  swingArc: {fileID: 21300000, guid: e1dd634b6a404773afc5284522ee11d4, type: 3}
 --- !u!114 &999900660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7051,7 +8451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PoisonThrowSkill
   energy: {fileID: 999900130}
   flaskPrefab: {fileID: 300000001, guid: 5247c10c1808431d9b1ad1819108da77, type: 3}
-  skillEnergyCost: 20
+  skillEnergyCost: 5
   throwOffset: 0.75
   flaskVisual: {fileID: 999900680}
   throwSwingAngle: 60
@@ -7070,7 +8470,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SummonPetSkill
   mana: {fileID: 999900130}
   petPrefab: {fileID: 900000001, guid: 8a78fa9464b54d3e9db4dcd4c934286e, type: 3}
-  skillManaCost: 50
+  skillManaCost: 5
   summonOffset: 1
 --- !u!1 &999900670
 GameObject:
@@ -7348,7 +8748,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 7081621650421345308, guid: 1f21edc53a10412689e98308ae78f72c, type: 3}
   initialSize: 20
   displayName: Fire Bolt
-  fireCooldown: 1.1
+  fireCooldown: 0.8
   maxRange: 9
 --- !u!1 &999901010
 GameObject:
@@ -7397,7 +8797,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 7081621650421345308, guid: 00f7e7d5b4e14270afdb3a8d7f2fab1e, type: 3}
   initialSize: 20
   displayName: Arrows
-  fireCooldown: 0.7
+  fireCooldown: 0.5
   maxRange: 9
 --- !u!1 &999902001
 GameObject:
@@ -8177,7 +9577,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Sword & shield warrior
 
-    Q  Power Slash
+    Q  Sugod
 
     E  Shield'
   m_isRightToLeft: 0
@@ -8879,7 +10279,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Ranged fighter
 
-    Q  Power Shot
+    Q  Twin Shot
 
     E  Lambat (Net)'
   m_isRightToLeft: 0
@@ -9579,11 +10979,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Healer mage
+  m_text: 'Spirit healer
 
-    Q  Heal
+    Q  Bulong ng Anito
 
-    E  Summon Bear'
+    E  Tawag ng Anito'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

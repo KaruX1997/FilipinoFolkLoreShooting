@@ -20,7 +20,7 @@ public class PoisonSwamp : MonoBehaviour
         if (tickTimer >= tickInterval)
         {
             tickTimer = 0f;
-            playerHealth.TakeDamage(damage, Element.Poison);
+            playerHealth.TakeDamage(HazardPower.Scale(damage), Element.Poison);
         }
     }
 

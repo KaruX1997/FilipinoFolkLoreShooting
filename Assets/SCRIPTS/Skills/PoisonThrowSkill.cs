@@ -7,7 +7,9 @@ public class PoisonThrowSkill : MonoBehaviour
 {
     public PlayerEnergy energy;
     public GameObject flaskPrefab;
-    public float skillEnergyCost = 25f;
+    public float skillEnergyCost = 5f;
+    public float cooldown = 4f;   // cheap to spam, but one net every 4 s
+    private float readyAt;
     public float throwOffset = 0.75f;
 
     // The flask flashes into the off-hand during the throw and vanishes again afterward.
@@ -37,9 +39,11 @@ public class PoisonThrowSkill : MonoBehaviour
     {
         if (Time.timeScale == 0f) return;   // loading screen is up
 
-        if (Input.GetKeyDown(KeyCode.E) && energy != null && energy.TrySpend(skillEnergyCost))
+        if (Input.GetKeyDown(KeyCode.E) && energy != null)
         {
-            ThrowFlask();
+            if (Time.time < readyAt) HeroHUD.SkillBlocked(KeyCode.E, "NET IN " + (readyAt - Time.time).ToString("0.0") + "s");
+            else if (energy.TrySpend(skillEnergyCost)) { readyAt = Time.time + cooldown; ThrowFlask(); }
+            else HeroHUD.SkillBlocked(KeyCode.E, HeroHUD.Need(skillEnergyCost * energy.costMultiplier));
         }
 
         if (flaskVisibleTimer > 0f)
