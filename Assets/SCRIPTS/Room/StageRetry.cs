@@ -38,6 +38,98 @@ public static class StageRetry
     static readonly List<List<int>> potions = new List<List<int>>();
     static Dictionary<string, int> forge;
     static string anito;   // Babaylan's Anito roster at the camp   // slot levels, gems, sockets and crystals at the camp (GearForge.SaveState)
+    static int runStr, runInt, runDex;   // STR / INT / DEX from stat potions this run
+
+    // ------------------------------------------------------------------ save file (user 2026-12-14)
+    // The camp snapshot is also written to PlayerPrefs ("run_save", JSON) every time a camp opens and when
+    // you die / go to the main menu, so the title screen can CONTINUE the run after the game is closed.
+    // NEW RUN and the Champion screen delete it.
+    private const string DiskKey = "run_save";
+    public static GearIcons Icons;        // set by RoomManager: item pictures are rebuilt from the catalog on load
+    static bool fromDisk;                 // a CONTINUE is not a retry (no Tries++)
+    static bool fromDiskIcons;            // items came from the save file: rebuild every picture
+
+    [System.Serializable]
+    private class SaveFile
+    {
+        public int version = 1, hero, stage, gold, maxHealth, str, intel, dex;
+        public float speed, maxEnergy, blessingArmor;
+        public List<GearItem> equipped = new List<GearItem>(), bag = new List<GearItem>();
+        public List<int> foundIds = new List<int>();
+        public List<string> potions = new List<string>();
+        public List<string> forgeKeys = new List<string>();
+        public List<int> forgeValues = new List<int>();
+        public string anito;
+    }
+
+    public static bool HasDiskSave => PlayerPrefs.HasKey(DiskKey);
+    public static int DiskStage => Peek()?.stage ?? 0;
+    public static int DiskHero => Peek()?.hero ?? 0;
+
+    private static SaveFile Peek()
+    {
+        if (!HasDiskSave) return null;
+        try { return JsonUtility.FromJson<SaveFile>(PlayerPrefs.GetString(DiskKey)); }
+        catch { return null; }
+    }
+
+    private static void WriteDisk()
+    {
+        if (!HasSnapshot) return;
+        SaveFile f = new SaveFile
+        {
+            hero = Hero, stage = Stage, gold = gold, maxHealth = maxHealth, str = runStr, intel = runInt, dex = runDex,
+            speed = speed, maxEnergy = maxEnergy, blessingArmor = blessingArmor, anito = anito
+        };
+        f.equipped.AddRange(equipped);
+        f.bag.AddRange(bag);
+        f.foundIds.AddRange(foundIds);
+        foreach (List<int> held in potions) f.potions.Add(string.Join(",", held));
+        if (forge != null) foreach (KeyValuePair<string, int> kv in forge) { f.forgeKeys.Add(kv.Key); f.forgeValues.Add(kv.Value); }
+        PlayerPrefs.SetString(DiskKey, JsonUtility.ToJson(f));
+        PlayerPrefs.Save();
+    }
+
+    // Title screen CONTINUE: fills the snapshot from the save file; then Pending = true starts it.
+    public static bool LoadDisk()
+    {
+        SaveFile f = Peek();
+        if (f == null || f.hero < 1 || f.stage < 1) return false;
+        Clear();
+        Hero = f.hero; Stage = f.stage; gold = f.gold; maxHealth = f.maxHealth;
+        runStr = f.str; runInt = f.intel; runDex = f.dex;
+        speed = f.speed; maxEnergy = f.maxEnergy; blessingArmor = f.blessingArmor; anito = f.anito;
+        equipped.Clear(); bag.Clear(); foundIds.Clear(); seenIcons.Clear(); potions.Clear();
+        equipped.AddRange(f.equipped);
+        bag.AddRange(f.bag);
+        foundIds.AddRange(f.foundIds);
+        foreach (string held in f.potions)
+        {
+            List<int> list = new List<int>();
+            if (!string.IsNullOrEmpty(held)) foreach (string n in held.Split(',')) if (int.TryParse(n, out int v)) list.Add(v);
+            potions.Add(list);
+        }
+        forge = new Dictionary<string, int>();
+        for (int i = 0; i < f.forgeKeys.Count && i < f.forgeValues.Count; i++) forge[f.forgeKeys[i]] = f.forgeValues[i];
+        HasSnapshot = true;
+        fromDisk = true;
+        fromDiskIcons = true;
+        return true;
+    }
+
+    public static void DeleteDisk()
+    {
+        PlayerPrefs.DeleteKey(DiskKey);
+        PlayerPrefs.Save();
+    }
+
+    // Saved sprites don't survive a restart: give every item its picture back from the gear catalog.
+    private static void FixIcon(GearItem item)
+    {
+        if (item == null || item.catalogId < 0) return;
+        foreach (CatalogEntry entry in GearCatalog.All)
+            if (entry.id == item.catalogId) { item.icon = entry.Icon(Icons); return; }
+    }
 
     // This project starts Play mode WITHOUT a domain reload (Enter Play Mode Options), so static fields would
     // keep the last session's snapshot. Wipe them every time Play starts (a scene reload inside one session
@@ -49,6 +141,9 @@ public static class StageRetry
         equipped.Clear(); bag.Clear(); foundIds.Clear(); seenIcons.Clear(); potions.Clear();
         forge = null;
         anito = null;
+        fromDisk = false;
+        fromDiskIcons = false;
+        runStr = runInt = runDex = 0;
     }
 
     public static void Capture(int hero, int stage, GameObject player, PotionBar.Slot[] potionSlots)
@@ -88,7 +183,9 @@ public static class StageRetry
 
         forge = GearForge.SaveState();
         anito = AnitoRoster.Save();
+        if (stats != null) { runStr = stats.strength; runInt = stats.intelligence; runDex = stats.dexterity; }
         HasSnapshot = true;
+        WriteDisk();
     }
 
     // On death (user 2026-12-13): the loot from the failed try is kept - gold, every item picked up (worn +
@@ -115,13 +212,25 @@ public static class StageRetry
         }
         forge = GearForge.SaveState();
         anito = AnitoRoster.Save();
+        WriteDisk();
     }
 
     // Right after the scene reload: gold, gear and potions (the hero and its components exist by now).
     public static void RestoreItems(GameObject player, PotionBar.Slot[] potionSlots)
     {
         if (player == null) return;
-        Tries++;
+        if (fromDisk) fromDisk = false; else Tries++;
+        foreach (GearItem item in equipped) if (item != null && item.icon == null || fromDiskIcons) FixIcon(item);
+        foreach (GearItem item in bag) if (item != null && item.icon == null || fromDiskIcons) FixIcon(item);
+        fromDiskIcons = false;
+
+        PlayerStats stats = player.GetComponent<PlayerStats>();
+        if (stats != null && stats.strength + stats.intelligence + stats.dexterity == 0)
+        {
+            if (runStr > 0) stats.Add(PlayerStats.Stat.STR, runStr);
+            if (runInt > 0) stats.Add(PlayerStats.Stat.INT, runInt);
+            if (runDex > 0) stats.Add(PlayerStats.Stat.DEX, runDex);
+        }
 
         PlayerCurrency currency = player.GetComponent<PlayerCurrency>();
         if (currency != null) currency.relics = gold;

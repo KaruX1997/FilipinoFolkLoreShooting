@@ -365,29 +365,35 @@ public class MagicBook : MonoBehaviour
     {
         GearSlot slot = page == Page.Weapons ? GearSlot.Weapon : page == Page.Shields ? GearSlot.Shield
                       : page == Page.Belts ? GearSlot.Belt : GearSlot.Amulet;
-        List<CatalogEntry> list = new List<CatalogEntry>();
-        foreach (CatalogEntry entry in GearCatalog.All) if (entry.slot == slot) list.Add(entry);
+        // Your hero's items first (usable), then the other heroes' items (locked, shown dark).
         PlayerGear gear = GetComponent<PlayerGear>();
+        int myHero = gear != null ? gear.heroNumber : 1;
+        List<CatalogEntry> list = new List<CatalogEntry>();
+        foreach (CatalogEntry entry in GearCatalog.All) if (entry.slot == slot && Usable(entry, myHero)) list.Add(entry);
+        int mine = list.Count;
+        foreach (CatalogEntry entry in GearCatalog.All) if (entry.slot == slot && !Usable(entry, myHero)) list.Add(entry);
         int pages = Mathf.Max(1, (list.Count + PerPage - 1) / PerPage);
         libraryPage = Mathf.Clamp(libraryPage, 0, pages - 1);
         int first = libraryPage * PerPage;
         if (selected == null && list.Count > 0) selected = list[first];
+        if (selected != null && !Usable(selected, myHero)) selected = null;
+        if (selected == null) for (int i = first; i < list.Count && i < first + PerPage; i++) if (Usable(list[i], myHero)) { selected = list[i]; break; }
 
         int found = 0;
-        foreach (CatalogEntry entry in list) if (GearCatalog.IsDiscovered(entry.id)) found++;
+        foreach (CatalogEntry entry in list) if (Usable(entry, myHero) && GearCatalog.IsDiscovered(entry.id)) found++;
         Color theme = SlotTheme(slot);
         Banner(leftPage, PageNames[(int)page], theme, 240f);
 
         // Found bar: gold fill over a dark groove.
         UIKit.GradientBox(leftPage, new Vector2(0f, 205f), new Vector2(260f, 20f), new Color(0.3f, 0.22f, 0.16f, 0.55f), new Color(0.45f, 0.34f, 0.24f, 0.35f), false, 9f);
-        float fill = list.Count > 0 ? found / (float)list.Count : 0f;
+        float fill = mine > 0 ? found / (float)mine : 0f;
         if (fill > 0f)
         {
             Image bar = UIKit.GradientBox(leftPage, new Vector2(-130f + 130f * fill, 205f), new Vector2(Mathf.Max(18f, 260f * fill), 20f),
                                           new Color(1f, 0.85f, 0.35f, 1f), theme, true, 9f);
             bar.name = "FoundFill";
         }
-        Label(leftPage, "FOUND  " + found + " / " + list.Count, Color.white, 12f, new Vector2(0f, 205f), new Vector2(250f, 18f));
+        Label(leftPage, "FOUND  " + found + " / " + mine, Color.white, 12f, new Vector2(0f, 205f), new Vector2(250f, 18f));
 
         int columns = 5;
         float cell = 58f;
@@ -395,18 +401,23 @@ public class MagicBook : MonoBehaviour
         {
             CatalogEntry entry = list[first + i];
             Vector2 position = new Vector2(-2f * (cell + 4f) + (i % columns) * (cell + 4f), 160f - (i / columns) * (cell + 4f));
-            bool known = GearCatalog.IsDiscovered(entry.id);
+            // Yours + obtained = bright with a star; yours, not obtained yet = faded but visible;
+            // another hero's = locked (dark shape, hero name, can't be opened).
+            bool usable = Usable(entry, myHero);
+            bool known = usable && GearCatalog.IsDiscovered(entry.id);
             bool picked = entry == selected;
             Color element = GearItem.ElementColor(entry.element);
-            if (!known) element = Color.Lerp(element, new Color(0.5f, 0.47f, 0.45f, 1f), 0.55f);
+            if (!usable) element = new Color(0.24f, 0.21f, 0.22f, 1f);
+            else if (!known) element = Color.Lerp(element, new Color(0.62f, 0.58f, 0.55f, 1f), 0.6f);
 
             // Behind the picked one: a big glow in its colour.
             if (picked) UIKit.Glow(leftPage, position, new Vector2(cell + 30f, cell + 30f), UIKit.Alpha(GearItem.ElementColor(entry.element), 0.75f));
 
             // The cell: a gradient from a light tint of its element (top) to a deep shade (bottom).
-            Image back = RoomIntro.NewImage("Cell" + i, leftPage, UIKit.Gradient(UIKit.Alpha(Color.Lerp(element, Color.white, 0.45f), 0.95f),
-                                                                                    UIKit.Alpha(element * 0.42f, 1f), false, 8f));
-            back.raycastTarget = true;
+            float cellAlpha = usable ? (known ? 1f : 0.55f) : 0.85f;
+            Image back = RoomIntro.NewImage("Cell" + i, leftPage, UIKit.Gradient(UIKit.Alpha(Color.Lerp(element, Color.white, usable ? 0.45f : 0.12f), 0.95f * cellAlpha),
+                                                                                    UIKit.Alpha(element * 0.42f, cellAlpha), false, 8f));
+            back.raycastTarget = usable;
             RoomIntro.Place(back.rectTransform, position, new Vector2(cell, cell));
             Button button = back.gameObject.AddComponent<Button>();
             button.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -415,7 +426,8 @@ public class MagicBook : MonoBehaviour
             colors.highlightedColor = new Color(1.2f, 1.2f, 1.15f, 1f);
             colors.colorMultiplier = 1.25f;
             button.colors = colors;
-            button.onClick.AddListener(() => { selected = entry; Redraw(); });
+            button.interactable = usable;
+            if (usable) button.onClick.AddListener(() => { selected = entry; Redraw(); });
 
             // Inner shine across the top half.
             UIKit.GradientBox(back.transform, new Vector2(0f, cell * 0.22f), new Vector2(cell - 8f, cell * 0.42f), new Color(1f, 1f, 1f, 0.35f), new Color(1f, 1f, 1f, 0f), false, 6f);
@@ -424,7 +436,18 @@ public class MagicBook : MonoBehaviour
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             RoomIntro.Place(icon.rectTransform, Vector2.zero, new Vector2(cell - 12f, cell - 12f));
-            if (!known) icon.color = new Color(0.85f, 0.85f, 0.85f, 0.75f);
+            if (!usable) icon.color = new Color(0.05f, 0.04f, 0.06f, 0.8f);
+            else if (!known) icon.color = new Color(1f, 1f, 1f, 0.42f);
+
+            if (!usable)
+            {
+                // Whose it is, on a small dark plate.
+                Image plate = UIKit.GradientBox(back.transform, new Vector2(0f, -cell * 0.36f), new Vector2(cell - 4f, 15f),
+                                                new Color(0.35f, 0.1f, 0.12f, 0.95f), new Color(0.15f, 0.03f, 0.05f, 0.95f), false, 5f);
+                plate.raycastTarget = false;
+                Label(plate.transform, HeroUnlocks.Name(entry.hero).ToUpper(), new Color(1f, 0.85f, 0.7f, 1f), 9f, Vector2.zero, new Vector2(cell - 6f, 14f)).fontSizeMin = 6f;
+                Label(back.transform, "LOCK", new Color(0.75f, 0.7f, 0.78f, 0.9f), 11f, new Vector2(0f, 4f), new Vector2(cell - 8f, 16f)).fontSizeMin = 8f;
+            }
 
             if (picked) UIKit.Sliced("Rim", back.transform, UIKit.Rim, Vector2.zero, new Vector2(cell + 6f, cell + 6f), UIKit.Gold).raycastTarget = false;
 
@@ -442,6 +465,9 @@ public class MagicBook : MonoBehaviour
         PageButtons(pages);
         if (selected != null) Details(selected, gear);
     }
+
+    // Can this hero wear it? (hero 0 = anyone)
+    private static bool Usable(CatalogEntry entry, int hero) => entry.hero == 0 || entry.hero == hero;
 
     // < 1/3 > under the grid when a list has more than one page.
     private void PageButtons(int pages)

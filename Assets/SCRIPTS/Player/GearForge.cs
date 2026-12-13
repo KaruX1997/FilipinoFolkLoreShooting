@@ -48,6 +48,13 @@ public static class GearForge
         return true;
     }
 
+    // Developer MAX ALL: every slot of this hero at +10.
+    public static void SetMaxLevels(int hero)
+    {
+        foreach (GearSlot slot in System.Enum.GetValues(typeof(GearSlot))) PlayerPrefs.SetInt(LevelKey(hero, slot), MaxLevel);
+        PlayerPrefs.Save();
+    }
+
     // Weapon slot milestones.
     public static float SkillBoost(int hero) { int l = Level(hero, GearSlot.Weapon); return l >= 10 ? 1.3f : l >= 5 ? 1.15f : 1f; }
     public static float SkillCost(int hero) => Level(hero, GearSlot.Weapon) >= 10 ? 0.9f : 1f;

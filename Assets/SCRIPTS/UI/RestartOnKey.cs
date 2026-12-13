@@ -25,14 +25,24 @@ public class RestartOnKey : MonoBehaviour
         }
         else if (deathScreen && Input.GetKeyDown(KeyCode.N))
         {
-            StageRetry.Clear();
-            Reload();
+            NewRun();
         }
     }
 
     // Also used by the YOU DIED screen's buttons.
     public static void Retry() { if (StageRetry.HasSnapshot) StageRetry.Pending = true; else StageRetry.Clear(); Reload(); }
-    public static void NewRun() { StageRetry.Clear(); Reload(); }
+    public static void NewRun() { StageRetry.Clear(); StageRetry.DeleteDisk(); Reload(); }
+
+    // Pause menu MAIN MENU: keep what you carry (like a death), save it, and go back to the title screen.
+    // CONTINUE there brings you back to this stage's camp.
+    public static void MainMenu()
+    {
+        RoomManager rooms = Object.FindAnyObjectByType<RoomManager>();
+        if (rooms != null) rooms.KeepLootForRetry();
+        StageRetry.Pending = false;
+        TitleScreen.ShowAgain();
+        Reload();
+    }
     // Set by the YOU DIED screen: true only when the hero died in the stage's boss room.
     public static bool BossRetryAllowed;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

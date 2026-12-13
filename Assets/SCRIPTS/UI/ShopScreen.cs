@@ -187,6 +187,7 @@ public class ShopScreen : MonoBehaviour
             case "SPIRIT": case "INT": return new Color(0.24f, 0.44f, 0.8f, 1f);
             case "LUNAS": return new Color(0.6f, 0.3f, 0.7f, 1f);
             case "SPEED": case "DEX": return new Color(0.3f, 0.62f, 0.3f, 1f);
+            case "CRYSTAL": return new Color(0.55f, 0.3f, 0.82f, 1f);
             default: return new Color(0.6f, 0.5f, 0.3f, 1f);
         }
     }

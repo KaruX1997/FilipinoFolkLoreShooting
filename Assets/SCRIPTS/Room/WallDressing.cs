@@ -59,10 +59,7 @@ public static class WallDressing
             else SideWall(c, size, kind, second, roomCenter, objects);
         }
 
-        // A soft light in the stage's colour over the middle of the room (gentle gradient look).
-        GameObject light = Quad("RoomGlow", Radial, roomCenter, new Vector2(roomSize.x * 1.1f, roomSize.y * 1.1f),
-                                new Color(themeGlow.r, themeGlow.g, themeGlow.b, 0.07f), -1, objects);
-        if (glow != null) light.GetComponent<SpriteRenderer>().sharedMaterial = glow;
+        // (The soft room-wide colour glow that was here is off: the user wants clean, sharp rooms, 2026-12-14.)
     }
 
     // ------------------------------------------------------------------ pieces

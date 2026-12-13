@@ -181,6 +181,16 @@ public class GameAudio : MonoBehaviour
         }
     }
 
+    // Title screen: a dark castle track (Veil of the Forsaken) quietly + a crackling fireplace.
+    public static void ForTitle()
+    {
+        GameAudio a = Instance;
+        if (a == null) return;
+        Track t = a.tracks != null && a.tracks.Length > 2 ? a.tracks[2] : null;
+        a.SetMusic(t != null ? t.loop : null, 0.7f);
+        a.SetAmbience("fireplace-room", 0.4f);
+    }
+
     // The stage boss dropped to half HP: the music goes into its second phase.
     public static void BossHalf()
     {

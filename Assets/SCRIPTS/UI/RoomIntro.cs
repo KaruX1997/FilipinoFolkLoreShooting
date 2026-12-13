@@ -168,6 +168,12 @@ public class RoomIntro : MonoBehaviour
         Color theme = info.theme;
         Color deep = UIKit.Dim(theme, 0.3f);
 
+        // Camp-style colour grade over the picture (2026-12-14 polish): theme colour at the top melting into
+        // a deep shade at the bottom, plus dark side vignettes.
+        UIKit.GradientBox(card, Vector2.zero, new Vector2(1400f, 800f), UIKit.Alpha(theme, 0.32f), UIKit.Alpha(UIKit.Dim(theme, 0.15f), 0.55f), false, 0f);
+        UIKit.GradientBox(card, new Vector2(-560f, 0f), new Vector2(300f, 800f), new Color(0f, 0f, 0f, 0.7f), new Color(0f, 0f, 0f, 0f), true, 0f);
+        UIKit.GradientBox(card, new Vector2(560f, 0f), new Vector2(300f, 800f), new Color(0f, 0f, 0f, 0f), new Color(0f, 0f, 0f, 0.7f), true, 0f);
+
         // Dark fades at the top and bottom so the text reads over any picture.
         UIKit.GradientBox(card, new Vector2(0f, 290f), new Vector2(1400f, 150f), new Color(0f, 0f, 0f, 0.85f), new Color(0f, 0f, 0f, 0f), false, 0f);
         UIKit.GradientBox(card, new Vector2(0f, -275f), new Vector2(1400f, 190f), new Color(0f, 0f, 0f, 0f), new Color(0f, 0f, 0f, 0.9f), false, 0f);
@@ -194,6 +200,9 @@ public class RoomIntro : MonoBehaviour
         float textX = face ? 85f : 0f, textW = face ? 470f : 620f;
         UIKit.Glow(card, new Vector2(0f, 40f), new Vector2(860f, 380f), UIKit.Alpha(info.kindColor, 0.35f));
         UIKit.Panel(card, new Vector2(0f, 40f), new Vector2(720f, 250f));
+        // A wash of the room's colour over the top of the panel + a thin shine, so each room kind has its own card.
+        UIKit.GradientBox(card, new Vector2(0f, 110f), new Vector2(690f, 100f), UIKit.Alpha(info.kindColor, 0.32f), UIKit.Alpha(info.kindColor, 0f), false, 12f);
+        UIKit.GradientBox(card, new Vector2(0f, 155f), new Vector2(680f, 10f), new Color(1f, 1f, 1f, 0.18f), new Color(1f, 1f, 1f, 0f), false, 4f);
         if (!string.IsNullOrEmpty(info.kind))
         {
             UIKit.GradientBox(card, new Vector2(0f, 165f), new Vector2(210f, 40f), Color.Lerp(info.kindColor, Color.white, 0.2f), UIKit.Dim(info.kindColor, 0.55f), false, 12f);

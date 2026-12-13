@@ -86,11 +86,12 @@ public class PauseMenu : MonoBehaviour
         string where = rooms != null && rooms.dungeons != null && stage - 1 < rooms.dungeons.Length ? "STAGE " + stage + "  ·  " + rooms.dungeons[stage - 1].dungeonName.ToUpper() : "";
         UIKit.Text(root, where, UIKit.Gold, 17f, new Vector2(0f, 190f), new Vector2(400f, 26f));
 
-        Vector2 size = new Vector2(320f, 50f);
+        Vector2 size = new Vector2(320f, 44f);
+        const float step = 54f;
         float y = 130f;
-        UIKit.Button(root, "RESUME   (ESC)", new Vector2(0f, y), size, UIKit.Good, Resume, 20f); y -= 62f;
-        UIKit.Button(root, "MAGIC BOOK   (B)", new Vector2(0f, y), size, UIKit.Purple, () => OpenBook(false), 20f); y -= 62f;
-        UIKit.Button(root, "CONTROLS & TIPS", new Vector2(0f, y), size, UIKit.Blue, () => OpenBook(true), 20f); y -= 62f;
+        UIKit.Button(root, "RESUME   (ESC)", new Vector2(0f, y), size, UIKit.Good, Resume, 20f); y -= step;
+        UIKit.Button(root, "MAGIC BOOK   (B)", new Vector2(0f, y), size, UIKit.Purple, () => OpenBook(false), 20f); y -= step;
+        UIKit.Button(root, "CONTROLS & TIPS", new Vector2(0f, y), size, UIKit.Blue, () => OpenBook(true), 20f); y -= step;
         // Music (+ ambience) and sound effects on / off, saved between runs.
         Vector2 half = new Vector2(size.x / 2f - 6f, size.y);
         TextMeshProUGUI musicLabel = null, soundLabel = null;
@@ -98,16 +99,17 @@ public class PauseMenu : MonoBehaviour
             () => { GameAudio.MusicOn = !GameAudio.MusicOn; GameAudio.ApplySettings(); musicLabel.text = MusicText(); }, 18f);
         soundLabel = UIKit.Button(root, SoundText(), new Vector2(size.x / 4f + 3f, y), half, new Color(0.3f, 0.45f, 0.6f, 1f),
             () => { GameAudio.SoundOn = !GameAudio.SoundOn; soundLabel.text = SoundText(); }, 18f);
-        y -= 62f;
+        y -= step;
         if (StageRetry.HasSnapshot)
         {
             UIKit.Button(root, "RESTART STAGE " + StageRetry.Stage, new Vector2(0f, y), size, new Color(0.75f, 0.5f, 0.15f, 1f), RestartOnKey.Retry, 20f);
-            y -= 62f;
+            y -= step;
         }
-        UIKit.Button(root, "NEW RUN", new Vector2(0f, y), size, UIKit.Red, RestartOnKey.NewRun, 20f); y -= 62f;
+        UIKit.Button(root, "MAIN MENU  (saves)", new Vector2(0f, y), size, new Color(0.45f, 0.3f, 0.6f, 1f), RestartOnKey.MainMenu, 20f); y -= step;
+        UIKit.Button(root, "NEW RUN", new Vector2(0f, y), size, UIKit.Red, RestartOnKey.NewRun, 20f); y -= step;
         UIKit.Button(root, "QUIT GAME", new Vector2(0f, y), size, UIKit.Stone, Quit, 20f);
 
-        UIKit.Text(root, "Restart Stage keeps the gear, gold and blessings you had at the camp.", UIKit.Muted, 13f, new Vector2(0f, -310f), new Vector2(420f, 20f));
+        UIKit.Text(root, "Your run saves at every camp. Main Menu keeps your loot - CONTINUE from the title.", UIKit.Muted, 12f, new Vector2(0f, -310f), new Vector2(420f, 20f));
     }
 
     private static void Quit()

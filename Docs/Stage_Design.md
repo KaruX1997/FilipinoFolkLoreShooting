@@ -597,3 +597,11 @@ Later (no skill art yet): slimes, plants, orcs, Lizard King, vampires, Dracula, 
 - 2026-12-13: Sprite camps for stages 5-12 built (Volcano Lair, Lava Fortress, Graveyard Crypt, Bone Crypt, Frozen Temple, Ice Cavern, Dracula's Hall, Cursed Sanctum) + Combat portal on the camp stairs; awaiting user test.
 - 2026-12-13: Audio built (Audio/GameAudio: stage music + boss phase 2 at half HP, ambience per stage, SFX on combat/items/UI, pause-menu toggles); awaiting user test.
 - 2026-12-13: Death keeps the loot (gold, gear, potions, forge) for RETRY BOSS / BACK TO CAMP; gear already given on that stage drops as gold on retries. Awaiting user test.
+- 2026-12-14: Hero unlocks (Pintados start, Bagani at stage 5, Babaylan at stage 8; U/L demo keys on hero select) + castle title screen. Awaiting user test.
+- 2026-12-14: Treasure rooms dressed like the sprite camps (tiled castle floor, wall panel, gradient glow, castle props). Awaiting user test.
+- 2026-12-14: Shop STATS tab sells crystals (1/3/6/10 for 10/27/50/78 gold). Awaiting user test.
+- 2026-12-14: Massive potions stage 9+ (HP 200 / Spirit 100 / Speed 100 / Lunas 300 gold); developer mode (K on hero select) gates the Stage Gate SHRINE + key 7; shrine = REST or SHOP, not both. Awaiting user test.
+- 2026-12-14: Dev mode MAX ALL button on the Stage Gate (all gear, gold, crystals, gems, forge +10).
+- 2026-12-14: Tougher monsters (more per room, +6% HP/stage), stronger bosses (HP 700 base x1.135/stage, x1.15 damage); gradient finish on fight/elite/boss rooms + loading card. Awaiting user test.
+- 2026-12-14: Run save at every camp + CONTINUE on the title + MAIN MENU in pause; debug keys dev-only; floor detail polish (blotches, pebbles, tufts). Awaiting user test.
+- 2026-12-14: Clean look - all soft room overlays and drifting fog turned off (user disliked the milky haze).

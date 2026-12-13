@@ -114,6 +114,76 @@ public class CharacterSelectManager : MonoBehaviour
             AddQuestionMark("HeroCard_Pintados", 2);
             AddQuestionMark("HeroCard_Babaylan", 3);
         }
+        ApplyLocks();
+
+        // The title screen comes first (once per Play; not after a retry or a NEW RUN reload).
+        if (TitleScreen.ShouldShow) TitleScreen.Show(FindAnyObjectByType<RoomManager>(), heroHUD);
+    }
+
+    // Locked heroes (HeroUnlocks): the card goes dark, its button stops working and a lock plate says
+    // which stage unlocks it.
+    // Small "DEV MODE" chip in the top-right corner of the hero select while developer mode is on.
+    private GameObject devChip;
+    private void ShowDevChip()
+    {
+        if (devChip != null) Destroy(devChip);
+        if (!DevMode.On || selectPanel == null) return;
+        Image chip = UIKit.Chip(selectPanel.transform, "DEV MODE  (K)", Vector2.zero, new Vector2(150f, 24f), new Color(0.55f, 0.2f, 0.7f, 1f), 13f);
+        RectTransform rt = chip.rectTransform;
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+        rt.anchoredPosition = new Vector2(-90f, -20f);
+        devChip = chip.gameObject;
+    }
+
+    private void ApplyLocks()
+    {
+        ShowDevChip();
+        string[] cards = { "HeroCard_Bagani", "HeroCard_Pintados", "HeroCard_Babaylan" };
+        for (int i = 0; i < cards.Length; i++)
+        {
+            int hero = i + 1;
+            Transform card = selectPanel != null ? selectPanel.transform.Find(cards[i]) : null;
+            if (card == null || HeroUnlocks.IsUnlocked(hero)) continue;
+
+            Button button = card.GetComponent<Button>();
+            if (button != null) button.interactable = false;
+            Transform infoButton = card.Find("InfoButton");
+            foreach (Graphic g in card.GetComponentsInChildren<Graphic>(true))
+            {
+                if (infoButton != null && g.transform.IsChildOf(infoButton)) continue;   // the "?" stays bright
+                Color c = g.color;
+                bool portrait = g.transform.name == "Portrait" || (g.transform.parent != null && g.transform.parent.name == "Portrait");
+                g.color = portrait ? new Color(0.04f, 0.03f, 0.06f, c.a) : new Color(c.r * 0.45f, c.g * 0.42f, c.b * 0.5f, c.a);
+            }
+
+            Image shade = RoomIntro.NewImage("LockShade", card, UIKit.Gradient(new Color(0.08f, 0.04f, 0.12f, 0.35f), new Color(0.05f, 0.02f, 0.05f, 0.75f), false, 4f));
+            shade.type = Image.Type.Sliced;
+            RoomIntro.Stretch(shade.rectTransform);
+            shade.raycastTarget = false;
+
+            GameObject plate = new GameObject("LockPlate", typeof(RectTransform));
+            plate.transform.SetParent(card, false);
+            RectTransform pr = (RectTransform)plate.transform;
+            pr.anchorMin = new Vector2(0.06f, 0.36f);
+            pr.anchorMax = new Vector2(0.94f, 0.62f);
+            pr.offsetMin = pr.offsetMax = Vector2.zero;
+            Image back = plate.AddComponent<Image>();
+            back.sprite = UIKit.Gradient(new Color(0.5f, 0.1f, 0.12f, 0.95f), new Color(0.16f, 0.02f, 0.04f, 0.95f), false, 8f);
+            back.type = Image.Type.Sliced;
+            back.raycastTarget = false;
+            TMPro.TextMeshProUGUI label = RoomIntro.NewText("Lock", plate.transform, UIKit.Gold, 22f);
+            label.text = "<b>LOCKED</b>\n<size=70%><color=#FFF0D0>Reach Stage " + HeroUnlocks.StageFor(hero) + " to unlock</color></size>";
+            label.alignment = TMPro.TextAlignmentOptions.Center;
+            RoomIntro.Stretch(label.rectTransform);
+            if (infoButton != null) infoButton.SetAsLastSibling();   // "?" still readable
+        }
+    }
+
+    private bool Locked(int hero)
+    {
+        if (HeroUnlocks.IsUnlocked(hero) || StageRetry.Pending) return false;
+        GameAudio.Play(Sfx.ShieldBlock, 0.5f, 0.55f, 0.2f);
+        return true;
     }
 
     // Puts a "?" button on the top-right corner of a hero card.
@@ -141,27 +211,37 @@ public class CharacterSelectManager : MonoBehaviour
     {
         // Retry after dying (Room/StageRetry): pick the same hero again by itself.
         if (!selected && StageRetry.Pending) { SelectHero(StageRetry.Hero); return; }
-        if (selected || HeroInfoPopup.IsOpen) return;
+        if (selected || HeroInfoPopup.IsOpen || TitleScreen.IsOpen) return;
 
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        // Presentation helper (MacBook-friendly, no F keys): U unlocks every hero, L = fresh player, only
+        // Pintados (reloads the select screen).
+        // K = developer mode on/off (Stage Gate SHRINE button + shrine debug key).
+        if (Input.GetKeyDown(KeyCode.K))
         {
-            SelectBagani();
+            DevMode.Toggle();
+            GameAudio.Play(DevMode.On ? Sfx.Sparkle : Sfx.Door, 0.8f);
+            ShowDevChip();
+            return;
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha2))
+
+        if (Input.GetKeyDown(KeyCode.U) || Input.GetKeyDown(KeyCode.L))
         {
-            SelectPintados();
+            if (Input.GetKeyDown(KeyCode.U)) HeroUnlocks.SetAllUnlocked(true);
+            else HeroUnlocks.ResetToFresh();
+            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+            return;
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            SelectBabaylan();
-        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha1)) SelectHero(1);
+        else if (Input.GetKeyDown(KeyCode.Alpha2)) SelectHero(2);
+        else if (Input.GetKeyDown(KeyCode.Alpha3)) SelectHero(3);
     }
 
     // Called by the hero cards' Buttons on the select screen (1 = Bagani, 2 = Pintados,
     // 3 = Babaylan) — the same picks as pressing the number keys.
     public void SelectHero(int heroNumber)
     {
-        if (selected) return;
+        if (selected || Locked(heroNumber)) return;
 
         if (heroNumber == 1) SelectBagani();
         else if (heroNumber == 2) SelectPintados();

@@ -14,6 +14,9 @@ public class StageDebugKeys : MonoBehaviour
 
     void Update()
     {
+        // Every debug key (8 overlay, 9 kill all, 0 treasure portal, 7 shrine portal) is developer mode only
+        // (Room/DevMode, K on the hero select), so players can't skip fights by accident.
+        if (!DevMode.On) { showOverlay = false; return; }
         if ((Input.GetKeyDown(KeyCode.Alpha8) || Input.GetKeyDown(KeyCode.F1)))
         {
             showOverlay = !showOverlay;
@@ -24,7 +27,7 @@ public class StageDebugKeys : MonoBehaviour
             roomManager.DebugSpawnPortal(RoomType.Treasure);
         }
 
-        if ((Input.GetKeyDown(KeyCode.Alpha7) || Input.GetKeyDown(KeyCode.F4)) && roomManager != null)
+        if ((Input.GetKeyDown(KeyCode.Alpha7) || Input.GetKeyDown(KeyCode.F4)) && roomManager != null && DevMode.On)
         {
             roomManager.DebugSpawnPortal(RoomType.Shop);
         }

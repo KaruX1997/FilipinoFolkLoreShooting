@@ -87,10 +87,16 @@ public class StageGateScreen : MonoBehaviour
             StageCard(root, i + 1, stage, at, i + 1 == current);
         }
 
-        // ONE shrine (the Rest & Upgrade Hub of the stage you're on), not one per stage.
-        UIKit.Button(root, "SHRINE  (rest + shop)", new Vector2(-150f, -300f), new Vector2(270f, 46f), UIKit.Purple,
-                     () => Go(manager.CurrentDungeonNumber, RoomType.Shop), 17f);
-        UIKit.Button(root, "CLOSE  (Esc)", new Vector2(150f, -300f), new Vector2(270f, 46f), UIKit.Stone, () => Destroy(gameObject), 17f);
+        // ONE shrine (the Rest & Upgrade Hub of the stage you're on) - developer mode only (DevMode, K on
+        // the hero select). Players find the shrine as a side portal between fight rooms.
+        if (DevMode.On)
+        {
+            UIKit.Button(root, "SHRINE  (dev)", new Vector2(-290f, -300f), new Vector2(260f, 46f), UIKit.Purple,
+                         () => Go(manager.CurrentDungeonNumber, RoomType.Shop), 17f);
+            UIKit.Button(root, "MAX ALL  (dev)", new Vector2(0f, -300f), new Vector2(260f, 46f), new Color(0.75f, 0.55f, 0.15f, 1f),
+                         () => manager.DevMaxAll(), 17f);
+        }
+        UIKit.Button(root, "CLOSE  (Esc)", new Vector2(DevMode.On ? 290f : 0f, -300f), new Vector2(DevMode.On ? 260f : 270f, 46f), UIKit.Stone, () => Destroy(gameObject), 17f);
     }
 
     private static readonly Color[] ButtonColours =
