@@ -136,6 +136,9 @@ public class HeroHUD : MonoBehaviour
     public static void SkillUsed(KeyCode key, string name = null)
     {
         if (instance == null || instance.hero == null || instance.splash == null) return;
+        int heroNo = instance.select != null ? instance.select.HeroNumber : 0;
+        if (heroNo == 2 && key == KeyCode.Q) GameAudio.Play(Sfx.BowDraw, 0.8f);
+        else if (heroNo != 1) GameAudio.Play(Sfx.MagicCast, 0.7f);   // Bagani's sword + shield have their own sounds
 
         SkillSlot slot = key == KeyCode.Q ? instance.slotQ : instance.slotE;
         instance.splash.Play(instance.hero.portrait, name ?? slot.info.skillName);
@@ -150,6 +153,7 @@ public class HeroHUD : MonoBehaviour
         if (instance == null || instance.health == null) return;
         if (Time.unscaledTime - instance.lastBlocked < 0.35f) return;
         instance.lastBlocked = Time.unscaledTime;
+        GameAudio.Play(Sfx.ShieldBlock, 0.35f, 0.55f, 0.3f);   // "can't" thud
         DamagePopup.ShowAbove(instance.health, why, new Color(1f, 0.55f, 0.45f, 1f));
         SkillSlot slot = key == KeyCode.Q ? instance.slotQ : instance.slotE;
         if (slot != null && slot.box != null)
@@ -299,6 +303,7 @@ public class HeroHUD : MonoBehaviour
 
     private void UpdateSlot(SkillSlot slot)
     {
+        if (slot == null || slot.box == null || energy == null) return;
         slot.box.localScale = Vector3.Lerp(slot.box.localScale, Vector3.one, Time.unscaledDeltaTime * 8f);
 
         float left = slot.timeLeft != null ? slot.timeLeft() : 0f;

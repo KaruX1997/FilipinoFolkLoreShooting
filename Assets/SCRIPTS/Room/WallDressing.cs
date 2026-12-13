@@ -15,15 +15,21 @@ public static class WallDressing
 
     private static readonly Dictionary<StageTheme.Kind, Sprite> textures = new Dictionary<StageTheme.Kind, Sprite>();
     private static Sprite solid, radial;
+    private static Sprite face;   // optional pack panel for the back wall face (sprite camps)
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetOnPlay() { textures.Clear(); solid = null; radial = null; }
+    private static void ResetOnPlay() { textures.Clear(); solid = null; radial = null; FaceTint = Color.white; }
+
+    // Tint for the camp's back-wall panel (set by RoomManager.BuildSpriteCamp, white for every other room).
+    public static Color FaceTint = Color.white;
 
     // hole = the portal room above a top-wall exit (Room/PortalLanding): the back wall stays low (1u) under it.
-    public static void Dress(List<Transform> pieces, Vector3 roomCenter, Vector2 roomSize, int stage, Material glow, List<GameObject> objects, Rect? hole = null)
+    public static void Dress(List<Transform> pieces, Vector3 roomCenter, Vector2 roomSize, int stage, Material glow, List<GameObject> objects, Rect? hole = null,
+                             Sprite faceSprite = null, StageTheme.Kind? style = null)
     {
         if (pieces == null || pieces.Count == 0) return;
-        StageTheme.Kind kind = StageTheme.Of(stage);
+        StageTheme.Kind kind = style ?? StageTheme.Of(stage);
+        face = faceSprite;
         Color themeGlow = StageTheme.Glow(stage);
         bool second = stage % 2 == 0;   // the 2nd stage of each theme pair is a bit darker
 
@@ -71,7 +77,7 @@ public static class WallDressing
         Vector3 mid = new Vector3(c.x, (inner + top) / 2f, 0f);
         Color shade = second ? new Color(0.82f, 0.82f, 0.86f, 1f) : Color.white;
 
-        Tiled("WallFace", Texture(kind), mid, new Vector2(size.x, FaceHeight), shade, -4, objects);
+        Tiled("WallFace", face != null ? face : Texture(kind), mid, new Vector2(size.x, FaceHeight), face != null ? shade * FaceTint : shade, -4, objects);
         // Dark at the foot, lighter at the top = the face looks tall.
         Quad("WallShade", Gradient(new Color(1f, 1f, 1f, 0.16f), new Color(0f, 0f, 0f, 0.55f)), mid, new Vector2(size.x, FaceHeight), Color.white, -3, objects);
         // Cap along the top + a trim line just under it.
@@ -175,6 +181,9 @@ public static class WallDressing
         sr.size = size;
         sr.color = color;
         sr.sortingOrder = order;
+        // A pack texture may have its pivot at the bottom: move it so the area is centred on 'center'.
+        Vector2 pivot = new Vector2(sprite.pivot.x / sprite.rect.width, sprite.pivot.y / sprite.rect.height);
+        obj.transform.position = center + new Vector3((pivot.x - 0.5f) * size.x, (pivot.y - 0.5f) * size.y, 0f);
         objects?.Add(obj);
         return obj;
     }

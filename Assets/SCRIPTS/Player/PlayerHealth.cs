@@ -82,6 +82,7 @@ public class PlayerHealth : MonoBehaviour
         if (shield != null && shield.IsShielded)
         {
             shield.Absorbed();   // perfect block check
+            GameAudio.Play(Sfx.ShieldBlock, 0.7f, 1f, 0.12f);
             return;
         }
 
@@ -94,6 +95,7 @@ public class PlayerHealth : MonoBehaviour
         {
             invincibleTimer = invincibleTime * 0.5f;
             StartBlink();
+            GameAudio.Play(Sfx.ShieldBlock, 0.8f);
             if (damagePopupPrefab != null)
             {
                 GameObject blockPopup = Instantiate(damagePopupPrefab, transform.position, Quaternion.identity);
@@ -121,6 +123,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damage;
         if (powers != null) powers.AfterHurt();
+        GameAudio.Play(Sfx.Hit, 0.9f, 0.8f, 0.1f);
         MeleeAttack bagani = GetComponent<MeleeAttack>();
         if (bagani != null && bagani.enabled) bagani.AddRage();   // Tapang
         healthBar.value = currentHealth;
@@ -137,7 +140,10 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             gameOverPanel.SetActive(true);
+            GameAudio.Died();
 
+            RoomManager rooms = FindAnyObjectByType<RoomManager>();
+            if (rooms != null) rooms.KeepLootForRetry();   // retries keep gold, gear and potions
             GameOverScreen screen = gameOverPanel.GetComponent<GameOverScreen>();
             if (screen != null)
             {
@@ -165,6 +171,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void Heal(int amount)
     {
+        if (amount > 0 && currentHealth < maxHealth) GameAudio.Play(Sfx.Heal, 0.6f, 1f, 2.5f);
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         healthBar.value = currentHealth;
     }

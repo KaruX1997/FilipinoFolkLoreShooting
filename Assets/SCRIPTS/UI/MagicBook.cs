@@ -113,6 +113,7 @@ public class MagicBook : MonoBehaviour
 
     private void Open()
     {
+        GameAudio.Play(Sfx.Door, 0.45f, 1.3f);
         IsOpen = true;
         openedAt = Time.unscaledTime;
         Time.timeScale = 0f;
@@ -663,7 +664,7 @@ public class MagicBook : MonoBehaviour
                 "Treasure room: any item + 1 gem + 2 crystals + LOTS of gold\n" +
                 "Monsters: gold + energy, 15% a crystal. Belts / amulets refill energy too.\n" +
                 "Gold buys potions + STR / INT / DEX potions.</size>\n\n" +
-                "<color=#8a5a14><b>THE RUN</b></color>\n<size=85%>Crystals, levels and gems last the whole run. Died? RETRY BOSS (B) or BACK TO CAMP (R) = back to what you had at the stage's camp. " +
+                "<color=#8a5a14><b>THE RUN</b></color>\n<size=85%>Crystals, levels and gems last the whole run. Died? RETRY BOSS (B) or BACK TO CAMP (R): you keep your gold, gear and potions, and gear you already got on that stage drops as gold, so retries farm gold for potions. " +
                 "A new run starts from zero.</size>";
         Paragraph(leftPage, left, new Vector2(0f, -45f), new Vector2(330f, 440f), 17f).fontSizeMin = 8f;
 

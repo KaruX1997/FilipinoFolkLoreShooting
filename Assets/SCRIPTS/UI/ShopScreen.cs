@@ -81,6 +81,7 @@ public class ShopScreen : MonoBehaviour
     public static void Open(List<ShopOffer> offers, PlayerCurrency gold, Sprite ribbon, Sprite paper, Sprite coin, Action onBought)
     {
         if (IsOpen) return;
+        GameAudio.Play(Sfx.Door, 0.6f);
 
         ShopScreen shop = new GameObject("ShopScreen").AddComponent<ShopScreen>();
         shop.gold = gold;
@@ -135,6 +136,7 @@ public class ShopScreen : MonoBehaviour
         else
         {
             offer.give();
+            GameAudio.Play(Sfx.Coin, 0.9f);
             Say("Bought " + (offer.rowLabel != null ? offer.rowLabel + " " : "") + offer.name + "!", Good);
             card.flashUntil = Time.unscaledTime + 0.35f;
             onBought?.Invoke();

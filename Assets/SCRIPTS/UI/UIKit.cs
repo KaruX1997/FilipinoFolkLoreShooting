@@ -181,7 +181,7 @@ public static class UIKit
         colors.colorMultiplier = 1f;
         colors.fadeDuration = 0.06f;
         button.colors = colors;
-        if (onClick != null) button.onClick.AddListener(() => onClick());
+        if (onClick != null) button.onClick.AddListener(() => { GameAudio.Play(Sfx.Pickup, 0.35f, 1.4f, 0.05f); onClick(); });
         TextMeshProUGUI text = Text(back.transform, label, enabled ? Color.white : new Color(1f, 1f, 1f, 0.6f), font, new Vector2(0f, 2f), size - new Vector2(12f, 6f));
         text.fontSizeMin = 8f;
         return text;

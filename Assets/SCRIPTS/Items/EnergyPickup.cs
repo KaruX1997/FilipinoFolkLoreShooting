@@ -28,6 +28,7 @@ public class EnergyPickup : MonoBehaviour
         if (energy == null || energy.currentEnergy >= energy.maxEnergy) return;
 
         energy.GainEnergy(value);
+        GameAudio.Play(Sfx.Pickup, 0.6f, 1.25f);
 
         DamagePopup.ShowAbove(player.GetComponent<PlayerHealth>(), "+" + Mathf.RoundToInt(value), new Color(0.45f, 0.85f, 1f, 1f));
 

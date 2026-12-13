@@ -44,13 +44,23 @@ public class GameOverScreen : MonoBehaviour
         Text("RibbonText", card, "YOU DIED", Color.white, 64f, 203f, 80f);
         UIKit.GradientBox(card, new Vector2(0f, -75f), new Vector2(560f, 48f), new Color(0.3f, 0.22f, 0.18f, 0.9f), new Color(0.3f, 0.22f, 0.18f, 0.2f), true, 10f);
         Text("Where", card, WhereText(), UIKit.Gold, 28f, -75f, 46f);
-        Text("Luck", card, "Learn the boss's trick and try again!", UIKit.Muted, 22f, -118f, 36f);
-        if (StageRetry.HasSnapshot)
+        // RETRY BOSS only when you died in the boss room; anywhere else it's back to camp or a new run.
+        RoomManager rooms = FindAnyObjectByType<RoomManager>();
+        bool bossRoom = rooms != null && rooms.CurrentRoomType == RoomType.Boss;
+        RestartOnKey.BossRetryAllowed = bossRoom;
+        Text("Luck", card, bossRoom ? "Learn the boss's trick and try again!" : "Pick yourself up and try again!", UIKit.Muted, 22f, -118f, 36f);
+        if (StageRetry.HasSnapshot && bossRoom)
         {
             UIKit.Button(card, "B   RETRY BOSS", new Vector2(-200f, -185f), new Vector2(190f, 54f), UIKit.Red, RestartOnKey.RetryBoss, 19f);
             UIKit.Button(card, "R   BACK TO CAMP", new Vector2(0f, -185f), new Vector2(190f, 54f), UIKit.Blue, RestartOnKey.Retry, 19f);
             UIKit.Button(card, "N   NEW RUN", new Vector2(200f, -185f), new Vector2(190f, 54f), UIKit.Stone, RestartOnKey.NewRun, 19f);
-            Text("Keep", card, "Boss and camp retries keep your gear, gold and blessings from Stage " + StageRetry.Stage + "'s camp.", UIKit.Muted, 16f, -228f, 26f);
+            Text("Keep", card, "You keep your gold, gear and potions. Gear you already found drops as gold on a retry.", UIKit.Muted, 16f, -228f, 26f);
+        }
+        else if (StageRetry.HasSnapshot)
+        {
+            UIKit.Button(card, "R   BACK TO CAMP", new Vector2(-120f, -185f), new Vector2(220f, 54f), UIKit.Blue, RestartOnKey.Retry, 20f);
+            UIKit.Button(card, "N   NEW RUN", new Vector2(120f, -185f), new Vector2(220f, 54f), UIKit.Stone, RestartOnKey.NewRun, 20f);
+            Text("Keep", card, "You keep your gold, gear and potions. Gear you already found drops as gold on a retry.", UIKit.Muted, 16f, -228f, 26f);
         }
         else UIKit.Button(card, "R   TRY AGAIN", new Vector2(0f, -185f), new Vector2(300f, 54f), UIKit.Red, RestartOnKey.NewRun, 22f);
 

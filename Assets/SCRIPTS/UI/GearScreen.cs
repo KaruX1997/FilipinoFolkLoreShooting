@@ -38,6 +38,7 @@ public class GearScreen : MonoBehaviour
     public static void Open(PlayerGear gear)
     {
         if (IsOpen || ShopScreen.IsOpen || MagicBook.IsOpen || gear == null) return;
+        GameAudio.Play(Sfx.ChestOpen, 0.5f, 1.2f);
 
         GearScreen screen = new GameObject("GearScreen").AddComponent<GearScreen>();
         screen.gear = gear;

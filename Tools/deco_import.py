@@ -28,6 +28,50 @@ CAVE = 'Creepy Cave Objects/Objects_separately/'
 CASTLE = 'CASTLE&DUNGEON/Dungeon&Castle2DMegaPropsPack_v1.0/Tiles/'
 
 SETS = {
+    # Sprite camps (stages 1-4, built by Room/SpriteCamp from these + existing props)
+    # Sprite camps, stages 5-12 (Room/SpriteCamp)
+    'camp_props2': [
+        CASTLE + 'CryptGraveyard/dncastle_crypt_graveyard_gate_crypt_iron_01.png',
+        CASTLE + 'CryptGraveyard/dncastle_crypt_graveyard_tree_dead_small_01.png',
+        CASTLE + 'CryptGraveyard/dncastle_crypt_graveyard_stand_wreath_dried_01.png',
+        CASTLE + 'CryptGraveyard/dncastle_crypt_graveyard_bier_funeral_cloth_01.png',
+        CASTLE + 'CryptGraveyard/dncastle_crypt_graveyard_mound_dirt_shovel_01.png',
+        CASTLE + 'ThroneHall/dncastle_throne_hall_tapestry_wall_blank_01.png',
+        CASTLE + 'ThroneHall/dncastle_throne_hall_throne_queen_velvet_01.png',
+        CASTLE + 'ThroneHall/dncastle_throne_hall_dais_steps_carpet_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_fireplace_marble_ornate_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_candelabrum_wall_crest_01.png',
+        CASTLE + 'TrapsMechanisms/dncastle_traps_mechanisms_portcullis_iron_gate_01.png',
+        CASTLE + 'TrapsMechanisms/dncastle_traps_mechanisms_circle_teleport_glow_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_arch_doorway_stone_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_gate_double_iron_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_floor_marble_checker_01.png',
+    ],
+    'camp_props': [
+        CASTLE + 'Architecture/dncastle_architecture_floor_cave_dirt_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_floor_cracked_stone_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_floor_stone_dungeon_rough_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_wall_castle_ashlar_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_wall_cave_rock_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_wall_dungeon_stone_01.png',
+        CASTLE + 'Architecture/dncastle_architecture_stair_straight_stone_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_bed_four_poster_curtains_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_rug_fur_round_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_curtain_window_drape_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_chest_drawers_ornate_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_banquet_table_cloth_set_01.png',
+        CASTLE + 'FeastLiving/dncastle_feast_living_cushion_pile_velvet_01.png',
+        CASTLE + 'WizardAlchemy/dncastle_wizard_alchemy_crystal_floating_glow_01.png',
+        CASTLE + 'WizardAlchemy/dncastle_wizard_alchemy_crystal_cluster_mana_01.png',
+        CASTLE + 'WizardAlchemy/dncastle_wizard_alchemy_circle_enchanting_glow_floor_01.png',
+        CASTLE + 'WizardAlchemy/dncastle_wizard_alchemy_globe_celestial_stand_01.png',
+        CASTLE + 'VaultCave/dncastle_vault_cave_minecart_wooden_ore_01.png',
+        CASTLE + 'VaultCave/dncastle_vault_cave_pile_gems_mixed_01.png',
+        CASTLE + 'DungeonCells/dncastle_dungeon_cells_table_guard_keys_01.png',
+        CASTLE + 'DungeonCells/dncastle_dungeon_cells_bunk_straw_wooden_01.png',
+        CASTLE + 'DungeonCells/dncastle_dungeon_cells_bucket_wooden_cell_01.png',
+        CASTLE + 'ThroneHall/dncastle_throne_hall_rug_royal_runner_01.png',
+    ],
     # Stage 1: Forest Edge - ordinary green forest
     'forest_edge': [
         TREES + 'Willow1.png', TREES + 'Willow2.png', TREES + 'Curved_tree1.png', TREES + 'Curved_tree2.png',

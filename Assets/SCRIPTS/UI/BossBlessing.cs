@@ -41,6 +41,7 @@ public class BossBlessing : MonoBehaviour
     public static void Open(GameObject player, RoomManager rooms, System.Action onDone)
     {
         if (IsOpen || player == null) { onDone?.Invoke(); return; }
+        GameAudio.Play(Sfx.Sparkle, 0.8f);
         BossBlessing screen = new GameObject("BossBlessing").AddComponent<BossBlessing>();
         screen.player = player;
         screen.done = onDone;
@@ -68,6 +69,7 @@ public class BossBlessing : MonoBehaviour
     private void Pick(int which)
     {
         if (Time.unscaledTime - openedAt < 0.4f) return;
+        GameAudio.Play(Sfx.Heal, 0.9f, 1f, 0f);
         PlayerHealth health = player.GetComponent<PlayerHealth>();
         PlayerEnergy energy = player.GetComponent<PlayerEnergy>();
         PlayerController walker = player.GetComponent<PlayerController>();

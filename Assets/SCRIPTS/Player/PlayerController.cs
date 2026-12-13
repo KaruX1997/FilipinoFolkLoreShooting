@@ -64,5 +64,15 @@ public class PlayerController : MonoBehaviour
         currentVelocity = Vector2.MoveTowards(currentVelocity, targetVelocity, rate * Time.deltaTime);
 
         transform.position += (Vector3)currentVelocity * Time.deltaTime;
+
+        // Footsteps while walking.
+        if (currentVelocity.sqrMagnitude > 1f && Time.timeScale > 0f)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f) { stepTimer = 0.34f; GameAudio.Play(Sfx.Footstep, 0.22f, 1f, 0.1f); }
+        }
+        else stepTimer = 0.05f;
     }
+
+    private float stepTimer;
 }

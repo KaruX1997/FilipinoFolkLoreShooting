@@ -44,6 +44,7 @@ public class PintadosSkill : MonoBehaviour
         IsDualWielding = true;
         skillTimer = skillDuration;
         HeroHUD.SkillUsed(KeyCode.Q);
+        GameAudio.Play(Sfx.MagicCast, 0.5f, 1.2f);
         energy.SetRegenPaused(true);
 
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();

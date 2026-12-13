@@ -31,6 +31,7 @@ public class StageGateScreen : MonoBehaviour
     public static void Open(RoomManager manager, Sprite ribbon, Sprite paper)
     {
         if (IsOpen || manager == null || ShopScreen.IsOpen) return;
+        GameAudio.Play(Sfx.Door, 0.7f);
 
         StageGateScreen gate = new GameObject("StageGateScreen").AddComponent<StageGateScreen>();
         gate.manager = manager;

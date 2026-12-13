@@ -73,6 +73,9 @@ public class EnemyHealth : MonoBehaviour
 
         damageTaken += damage;
         currentHealth = hpFloor > 0 ? Mathf.Max(hpFloor, currentHealth - damage) : currentHealth - damage;
+        GameAudio.Play(crit || verdict > 0 ? Sfx.SwordClash : Sfx.Hit, crit ? 0.6f : 0.42f, 1f, 0.06f);
+        // The stage boss at half HP: the battle music goes into phase 2.
+        if (IsBoss && currentHealth <= maxHealth / 2 && GetComponent<Summoned>() == null) GameAudio.BossHalf();
 
         // Getting shot from afar wakes this enemy and its group.
         EnemyChase chase = GetComponent<EnemyChase>();
@@ -145,12 +148,16 @@ public class EnemyHealth : MonoBehaviour
         // guard two hits landing in the same frame (e.g. Pintados' dual-wield) would
         // both pass the currentHealth <= 0 check and double-count this death to RoomManager.
         isDead = true;
+        bool stageBoss = IsBoss && GetComponent<Summoned>() == null;
+        if (stageBoss || isElite) GameAudio.Play(Sfx.Explosion, 0.8f, 0.8f, 0.2f);
+        else GameAudio.Play(Sfx.Hit, 0.6f, 0.7f, 0.08f);
+        if (stageBoss) GameAudio.BossDefeated();
         if (TryGetComponent(out MonsterSkills deathSkills)) deathSkills.OnDeath();   // slime puddles, ember bursts
 
         // Belt/amulet powers that trigger on a kill (Agos, Bilis ng Hangin, ...).
         GearPowers powers = playerEnergy != null ? playerEnergy.GetComponent<GearPowers>() : FindAnyObjectByType<GearPowers>();
         if (powers != null) powers.OnKill(transform.position, gameObject);
-        if ((isElite || IsBoss) && AnitoRoster.Unlock(gameObject)) AnitoUnlocked();
+        if ((isElite || IsBoss) && AnitoRoster.Unlock(gameObject)) { AnitoUnlocked(); GameAudio.Play(Sfx.Sparkle, 0.8f); }
         ManaWisp.OnKill(transform.position, IsBoss, isElite, playerEnergy != null ? playerEnergy : FindAnyObjectByType<PlayerEnergy>());   // Babaylan passive
 
         if (roomManager != null)

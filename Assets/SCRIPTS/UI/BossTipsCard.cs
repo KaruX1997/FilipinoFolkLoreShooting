@@ -54,6 +54,7 @@ public class BossTipsCard : MonoBehaviour
         if (boss == null) return;
         string key = boss.name.Replace("(Clone)", "").Trim();
         if (!All.ContainsKey(key)) return;
+        GameAudio.Play(Sfx.MonsterGrowl, 0.9f, 0.85f, 0.5f);
         BossTipsCard card = new GameObject("BossTipsCard").AddComponent<BossTipsCard>();
         card.StartCoroutine(card.WaitThenShow(boss, key, stage, intro));
     }

@@ -114,6 +114,9 @@ public class WeaponSkill : MonoBehaviour
 
         cooldownLeft = Cooldown;
         HeroHUD.SkillUsed(KeyCode.Q, SpecialName(special));
+        if (IsSword(special)) GameAudio.Play(Sfx.SwordSwing, 0.9f, 0.85f, 0f);
+        else GameAudio.Play(Sfx.BowDraw, 0.7f, 1f, 0f);
+        GameAudio.PlayElement(SpecialElement(special), 0.85f);
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
 
         if (IsSword(special))

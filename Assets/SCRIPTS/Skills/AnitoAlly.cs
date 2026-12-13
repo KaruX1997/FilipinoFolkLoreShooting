@@ -328,6 +328,7 @@ public class AnitoAlly : MonoBehaviour
         }
         if (victim != null && biteTimer <= 0f)
         {
+            GameAudio.Play(Sfx.Hit, 0.35f, 1.3f, 0.2f);   // the spirit bites
             biteTimer = 1.1f;
             if (look != null) look.PlayAttack(victim.transform.position.x - transform.position.x);
             victim.TakeDamage(biteDamage);
@@ -396,6 +397,7 @@ public class AnitoAlly : MonoBehaviour
         busy = true;
         castBoost = boost;
         if (look != null) look.allyMoving = false;
+        if (s.element != Element.None) GameAudio.PlayElement(s.element, 0.45f); else GameAudio.Play(Sfx.MagicCast, 0.4f, 1.2f);
         Vector2 aim = target != null ? (Vector2)target.transform.position : (Vector2)transform.position + Vector2.right;
         float wind = Mathf.Clamp(s.windup * 0.6f, 0.25f, 0.7f);
         if (look != null) look.PlaySkill(s.frames, wind + 0.3f, s.fps, aim.x - transform.position.x);

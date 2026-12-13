@@ -52,6 +52,7 @@ public class ManaWisp : MonoBehaviour
         if (Vector2.Distance(transform.position, goal) < 0.3f || age > 4f)
         {
             target.GainEnergy(amount);
+            GameAudio.Play(Sfx.Sparkle, 0.25f, 1.5f, 0.15f);
             PlayerHealth health = target.GetComponent<PlayerHealth>();
             if (health != null) DamagePopup.ShowAbove(health, "+" + Mathf.RoundToInt(amount) + " MANA", new Color(0.55f, 0.75f, 1f, 1f));
             Destroy(gameObject);

@@ -19,7 +19,7 @@ public class RestartOnKey : MonoBehaviour
             else StageRetry.Clear();
             Reload();
         }
-        else if (deathScreen && Input.GetKeyDown(KeyCode.B) && StageRetry.HasSnapshot)
+        else if (deathScreen && Input.GetKeyDown(KeyCode.B) && StageRetry.HasSnapshot && BossRetryAllowed)
         {
             RetryBoss();
         }
@@ -33,6 +33,11 @@ public class RestartOnKey : MonoBehaviour
     // Also used by the YOU DIED screen's buttons.
     public static void Retry() { if (StageRetry.HasSnapshot) StageRetry.Pending = true; else StageRetry.Clear(); Reload(); }
     public static void NewRun() { StageRetry.Clear(); Reload(); }
+    // Set by the YOU DIED screen: true only when the hero died in the stage's boss room.
+    public static bool BossRetryAllowed;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnPlay() { BossRetryAllowed = false; }
+
     public static void RetryBoss() { if (!StageRetry.HasSnapshot) { NewRun(); return; } StageRetry.Pending = true; StageRetry.ToBoss = true; Reload(); }
 
     private static void Reload()

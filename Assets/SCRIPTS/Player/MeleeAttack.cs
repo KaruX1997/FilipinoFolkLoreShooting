@@ -82,6 +82,8 @@ public class MeleeAttack : MonoBehaviour
         { HeroHUD.SkillBlocked(KeyCode.Q, "CAN'T MOVE!"); return; }
 
         dodgeReady = Time.time + dodgeCooldown;
+        GameAudio.Play(Sfx.SwordSwing, 0.55f, 1.6f);   // whoosh
+        GameAudio.Play(Sfx.Footstep, 0.6f, 0.8f, 0f);
         Vector2 move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         dashDirection = move.sqrMagnitude > 0.01f ? move.normalized : aimDirection.normalized;
         dashDistanceNow = dodgeDistance;
@@ -112,6 +114,7 @@ public class MeleeAttack : MonoBehaviour
         rageUntil = Time.time + rageSeconds;
         PlayerHealth health = GetComponent<PlayerHealth>();
         if (health != null) DamagePopup.ShowAbove(health, rage >= maxRage ? "TAPANG MAX!" : "TAPANG x" + rage, new Color(1f, 0.45f, 0.2f, 1f));
+        if (rage >= maxRage) GameAudio.Play(Sfx.FireSpell, 0.6f, 0.8f, 1f);
     }
 
     void Start()
@@ -186,6 +189,7 @@ public class MeleeAttack : MonoBehaviour
         comboCount++;
         lastSwingTime = Time.time;
         bool heavy = comboCount % 3 == 0;
+        GameAudio.Play(heavy ? Sfx.SwordClash : Sfx.SwordSwing, heavy ? 0.8f : 0.55f, heavy ? 0.85f : 1f, 0.05f);
 
         normalCooldownTimer = normalCooldown * cooldownMultiplier * PlayerStats.CooldownOf(this) * (heavy ? 1.4f : 1f);
         if (heroSprite != null)
@@ -242,6 +246,9 @@ public class MeleeAttack : MonoBehaviour
     {
         specialCooldownTimer = specialCooldown;
         HeroHUD.SkillUsed(KeyCode.Q);
+        GameAudio.Play(Sfx.SwordSwing, 0.9f, 0.75f);
+        GameAudio.Play(Sfx.SwordClash, 0.5f, 0.7f);
+        GameAudio.Play(Sfx.Footstep, 0.7f, 0.7f, 0f);
         if (heroSprite != null) heroSprite.PlayCustom(specialAnimation, dashTime + 0.2f);
         if (walkAnimator != null) walkAnimator.TriggerAttack(specialSwingAngle, specialSwingDuration);
 

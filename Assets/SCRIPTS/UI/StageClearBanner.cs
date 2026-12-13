@@ -30,6 +30,7 @@ public class StageClearBanner : MonoBehaviour
 
     public static void Show(Look look)
     {
+        GameAudio.Play(Sfx.Levelup, 1f, 1f, 0.5f);
         new GameObject("StageClearBanner").AddComponent<StageClearBanner>().Build(look);
     }
 

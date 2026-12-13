@@ -13,6 +13,7 @@ public class RelicPickup : MonoBehaviour
         if (currency != null)
         {
             currency.AddRelics(value);
+            GameAudio.Play(Sfx.Coin, 0.55f, 1f, 0.05f);
         }
 
         Destroy(gameObject);

@@ -38,6 +38,8 @@ public class SummonPetSkill : MonoBehaviour
             int ultCost = AnitoAlly.UltimateCost(ally.kind);
             if (!mana.TrySpend(ultCost)) { HeroHUD.SkillBlocked(KeyCode.E, HeroHUD.Need(ultCost * mana.costMultiplier)); return; }
             HeroHUD.SkillUsed(KeyCode.E, ally.UltimateName);
+            GameAudio.Play(Sfx.MonsterGrowl, 0.9f, 1.1f, 0f);
+            GameAudio.Play(Sfx.Lightning, 0.6f, 1.1f, 0f);
             HeroSpriteAnimator caster = GetComponentInChildren<HeroSpriteAnimator>();
             if (caster != null) caster.PlaySkill();
             ally.CastUltimate();
@@ -54,6 +56,8 @@ public class SummonPetSkill : MonoBehaviour
     private void Summon()
     {
         HeroHUD.SkillUsed(KeyCode.E, AnitoRoster.NameOf(AnitoRoster.Chosen));
+        GameAudio.Play(Sfx.Teleport, 0.8f, 1.1f, 0f);
+        GameAudio.Play(Sfx.MonsterGrowl, 0.5f, 1.4f, 0f);
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlaySkill();
 

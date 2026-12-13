@@ -35,6 +35,8 @@ public class ChampionScreen : MonoBehaviour
 
     public static void Show(Look look)
     {
+        GameAudio.Play(Sfx.Levelup, 1f, 1f, 0.2f);
+        GameAudio.Play(Sfx.Sparkle, 0.8f);
         new GameObject("ChampionScreen").AddComponent<ChampionScreen>().Build(look);
     }
 

@@ -289,6 +289,31 @@ public class MonsterSkills : MonoBehaviour
     private bool Enraged => health != null && health.IsBoss && health.currentHealth < health.maxHealth / 2;
     private bool Stopped() => chase != null && chase.speedMultiplier <= 0f;
 
+    // The sound of a monster skill going off (bosses and elites louder than normal monsters).
+    private void SkillSound(MonsterSkill s)
+    {
+        float v = health != null && (health.IsBoss || health.isElite) ? 0.85f : 0.45f;
+        switch (s.kind)
+        {
+            case SkillKind.Shot: case SkillKind.Breath: case SkillKind.Rain:
+                if (s.element != Element.None) GameAudio.PlayElement(s.element, v); else GameAudio.Play(Sfx.MagicCast, v);
+                break;
+            case SkillKind.Charge: case SkillKind.Lash: GameAudio.Play(Sfx.SwordSwing, v, 0.7f); break;
+            case SkillKind.Leap: case SkillKind.Nova: case SkillKind.Quake: case SkillKind.Field:
+            case SkillKind.Doom: case SkillKind.Sanctuary:
+                GameAudio.Play(Sfx.Explosion, v, 0.85f, 0.1f);
+                if (s.element != Element.None) GameAudio.PlayElement(s.element, v * 0.6f);
+                break;
+            case SkillKind.Cloud: case SkillKind.Drain: GameAudio.Play(Sfx.Poison, v); break;
+            case SkillKind.Gaze: GameAudio.Play(Sfx.Sparkle, v, 0.7f); break;
+            case SkillKind.Hook: GameAudio.Play(Sfx.SwordClash, v, 0.8f); break;
+            case SkillKind.Summon: GameAudio.Play(Sfx.Teleport, v, 0.8f); break;
+            case SkillKind.Rally: case SkillKind.Ambush: GameAudio.Play(Sfx.MonsterGrowl, v); break;
+            case SkillKind.Guard: GameAudio.Play(Sfx.ShieldBlock, v, 0.8f); break;
+            default: GameAudio.Play(Sfx.MagicCast, v); break;
+        }
+    }
+
     private IEnumerator Cast(MonsterSkill s, bool again = false)
     {
         Casting = true;
@@ -312,6 +337,7 @@ public class MonsterSkills : MonoBehaviour
         else if (!again && health != null && (health.IsBoss || health.isElite) && !string.IsNullOrEmpty(s.name))
             DamagePopup.ShowAt(health.damagePopupPrefab, transform.position + Vector3.up * 2.2f, s.name, new Color(1f, 0.55f, 0.35f, 1f));
 
+        SkillSound(s);
         Sprite[] fx = MonsterSkillFX.Frames(s);
         switch (s.kind)
         {

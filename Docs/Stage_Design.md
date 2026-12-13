@@ -593,3 +593,7 @@ Later (no skill art yet): slimes, plants, orcs, Lizard King, vampires, Dracula, 
 - 2026-12-13: boss tips flash card on entering every boss room - awaiting user test.
 - 2026-12-13: loading card redesign (stage map background, theme banner, room chip, path track, tips) - awaiting user test.
 - 2026-12-13: semi-high stage-styled walls (WallDressing), Esc/P pause menu, magic book GABAY/PANDAY updated - awaiting user test.
+- 2026-12-13: Sprite camps for stages 1-4 (Room/SpriteCamp + RoomManager.BuildSpriteCamp, castle-pack props/tiles) built, awaiting user test; stages 5-12 next.
+- 2026-12-13: Sprite camps for stages 5-12 built (Volcano Lair, Lava Fortress, Graveyard Crypt, Bone Crypt, Frozen Temple, Ice Cavern, Dracula's Hall, Cursed Sanctum) + Combat portal on the camp stairs; awaiting user test.
+- 2026-12-13: Audio built (Audio/GameAudio: stage music + boss phase 2 at half HP, ambience per stage, SFX on combat/items/UI, pause-menu toggles); awaiting user test.
+- 2026-12-13: Death keeps the loot (gold, gear, potions, forge) for RETRY BOSS / BACK TO CAMP; gear already given on that stage drops as gold on retries. Awaiting user test.

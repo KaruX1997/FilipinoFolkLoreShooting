@@ -64,9 +64,11 @@ public class AmbientLife : MonoBehaviour
     void Update()
     {
         float time = Time.time;
+        if (motes == null) return;
 
         foreach (Mote m in motes)
         {
+            if (m == null || m.t == null || m.sr == null) continue;
             Vector2 p = m.t.position;
             float a = 1f;
 

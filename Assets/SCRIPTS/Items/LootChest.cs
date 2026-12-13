@@ -40,6 +40,7 @@ public class LootChest : MonoBehaviour
     {
         if (opened || !other.CompareTag("Player")) return;
         opened = true;
+        GameAudio.Play(mimic ? Sfx.MonsterGrowl : Sfx.ChestOpen, 0.9f);
         SkillEffects fx = WeaponSkill.Effects;
         foreach (SpriteRenderer sr in renderers) if (sr != null) sr.color = new Color(0.7f, 0.65f, 0.6f, 1f);
         if (fx != null && !mimic) EffectPlayer.Play(fx.iceRing, look.center, 0f, 0.8f, 20f, color: new Color(1f, 0.85f, 0.3f, 1f));

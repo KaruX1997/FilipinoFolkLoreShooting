@@ -65,6 +65,7 @@ public static class ElementFX
     public static void ShieldNova(MonoBehaviour host, Element element)
     {
         if (element == Element.None || host == null) return;
+        GameAudio.PlayElement(element, 0.75f);
         Vector3 center = host.transform.position;
         float damage = 20f * PlayerStats.SkillPower(host);
         const float radius = 2.6f;
@@ -213,6 +214,7 @@ public static class ElementFX
 
     public static void Burst(Element element, Vector3 point, float damage, float radius, MonoBehaviour host)
     {
+        GameAudio.PlayElement(element, 0.55f);
         BurstVisual(element, point, radius, host);
         FieldReactions.Area(element, point, radius);
 

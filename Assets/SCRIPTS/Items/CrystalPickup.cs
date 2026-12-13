@@ -23,6 +23,7 @@ public class CrystalPickup : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         CrystalBank.Add(value);
+        GameAudio.Play(Sfx.Sparkle, 0.7f, 1.25f);
         PlayerHealth health = other.GetComponent<PlayerHealth>();
         if (health != null) DamagePopup.ShowAbove(health, "+" + value + " CRYSTAL", new Color(0.8f, 0.6f, 1f, 1f));
         SkillEffects fx = WeaponSkill.Effects;

@@ -35,6 +35,8 @@ public class PlayerShooter : MonoBehaviour
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlayAttack();
         powerShotVolley = true;
+        GameAudio.Play(Sfx.Arrow, 0.9f, 0.9f, 0f);
+        GameAudio.Play(Sfx.Arrow, 0.6f, 1.15f, 0f);
         for (int i = 0; i < count; i++)
         {
             float turn = count == 1 ? 0f : -spread / 2f + spread * i / (count - 1);
@@ -126,6 +128,9 @@ public class PlayerShooter : MonoBehaviour
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlayAttack();
 
+        if (pintadosSkill != null && pintadosSkill.enabled) GameAudio.Play(Sfx.Arrow, 0.5f, 1f, 0.05f);   // Pintados' bow
+        else GameAudio.Play(Sfx.FireSpell, 0.35f, 1.15f, 0.05f);              // Babaylan's fire bolt
+
         // Pintados' default Q (no special bow yet): Twin Shot - every shot is 2 arrows side by side.
         bool powerShot = pintadosSkill != null && pintadosSkill.enabled && pintadosSkill.IsDualWielding;
         if (!powerShot)
@@ -181,6 +186,8 @@ public class PlayerShooter : MonoBehaviour
                     bulletComponent.statMultiplier *= 1.5f;
                     newBullet.transform.localScale *= 1.3f;
                     if (look != null) look.color = new Color(1f, 0.85f, 0.35f, 1f);
+                    GameAudio.Play(Sfx.Arrow, 0.8f, 0.8f, 0f);   // golden piercing arrow
+                    GameAudio.Play(Sfx.Sparkle, 0.35f, 1.2f);
                 }
             }
         }
@@ -192,6 +199,7 @@ public class PlayerShooter : MonoBehaviour
         if (babaylan == null || !babaylan.enabled) return;
         boltCount++;
         if (boltCount % SplitEvery != 0) return;
+        GameAudio.Play(Sfx.Sparkle, 0.45f, 0.9f);   // spirits split off the bolt
 
         Bullet bolt = weapons[currentWeaponIndex].bulletPrefab != null ? weapons[currentWeaponIndex].bulletPrefab.GetComponent<Bullet>() : null;
         float damage = (bolt != null ? bolt.damage : 10) * PlayerStats.AttackMultiplier(this, true) * SpiritDamageShare;

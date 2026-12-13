@@ -154,6 +154,7 @@ public class Bullet : MonoBehaviour
     // Hurts the closest other enemies around the impact.
     private void Explode(Collider2D firstEnemy)
     {
+        GameAudio.Play(Sfx.Explosion, 0.3f, 1.3f, 0.1f);
         Vector3 center = transform.position;
         ExplosionFlash.Spawn(GetComponent<SpriteRenderer>(), explosionRadius);
 

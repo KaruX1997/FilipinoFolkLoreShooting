@@ -78,6 +78,7 @@ public class PlayerShield : MonoBehaviour
         raisedAt = Time.time;
         perfectDone = false;
         HeroHUD.SkillUsed(KeyCode.E);
+        GameAudio.Play(Sfx.ShieldBlock, 0.6f, 1.2f);
         PushEnemiesAway();
 
         // Kalasag element: fire / ice / lightning / poison / earth burst around the hero.
@@ -152,6 +153,8 @@ public class PlayerShield : MonoBehaviour
     private void PerfectBlock()
     {
         if (perfectDone) return;   // once per raise
+        GameAudio.Play(Sfx.SwordClash, 1f, 1.2f);
+        GameAudio.Play(Sfx.Sparkle, 0.8f);
         perfectDone = true;
 
         PlayerHealth health = GetComponent<PlayerHealth>();

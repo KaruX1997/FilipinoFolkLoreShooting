@@ -239,6 +239,10 @@ public class RoomManager : MonoBehaviour
     public Sprite hubRoomSprite;
     [Tooltip("The 9 camp pictures in CampLayout.All order (Forest Hut ... Dragon's Castle). Empty = old tiled camp.")]
     public Sprite[] campSprites;
+    // Props the sprite camps (Room/SpriteCamp, stages 1-4) are built from, looked up by prefab name.
+    public GameObject[] campKit;
+    // Seamless floors + wall panels for the sprite camps (sprite2/environment/CampTiles), looked up by sprite name.
+    public Sprite[] campTiles;
     [Tooltip("One environment picture per stage (stage 1 first) for the magic book's MAPA page.")]
     public Sprite[] stageMapSprites;
     public Sprite storageChestSprite;
@@ -442,6 +446,12 @@ public class RoomManager : MonoBehaviour
     }
 
     // What StageRetry brings back if you die in this stage.
+    // YOU DIED: the retry keeps the gold, gear and potions you have now (StageRetry.KeepLoot).
+    public void KeepLootForRetry()
+    {
+        StageRetry.KeepLoot(GameObject.FindGameObjectWithTag("Player"), PotionSlots);
+    }
+
     private void CaptureRetry()
     {
         CharacterSelectManager select = FindAnyObjectByType<CharacterSelectManager>();
@@ -455,6 +465,7 @@ public class RoomManager : MonoBehaviour
     private void ResetStageState(DungeonConfig stage)
     {
         currentDepth = 0;
+        gearDropsThisTry = 0;
         shopOfferedThisStage = false;
         treasureUsedThisStage = false;
         secretFoundThisStage = false;
@@ -474,6 +485,19 @@ public class RoomManager : MonoBehaviour
     {
         DungeonConfig stage = CurrentStage;
         ResetStageState(stage);
+
+        // The camp built from real sprites (Room/SpriteCamp), where the stage has one.
+        SpriteCamp spriteCamp = campKit != null && campKit.Length > 0 ? SpriteCamp.ForStage(CurrentDungeonNumber) : null;
+        if (spriteCamp != null)
+        {
+            Vector3 campOffset = MoveToNewRoom(spriteCamp.size);
+            BuildSpriteCamp(spriteCamp, campOffset, stage);
+            enemiesRemaining = 0;
+            roomAlreadyCleared = true;
+            OfferPortals();
+            CaptureRetry();
+            return;
+        }
 
         // The camp as one of the user's pictures (Room/CampLayout).
         int campIndex = CampLayout.IndexForStage(CurrentDungeonNumber);
@@ -605,6 +629,192 @@ public class RoomManager : MonoBehaviour
         TeleportPlayer(camp.World(camp.entry, offset));
         hubPortalSpots = new List<Vector3>();
         foreach (Vector2 p in camp.portals) hubPortalSpots.Add(camp.World(p, offset));
+    }
+
+    // ---------------------------------------------------------------- sprite camps (Room/SpriteCamp)
+
+    private Dictionary<string, GameObject> campKitByName;
+    private Sprite wallFaceOverride;                 // read by DressWalls, cleared with every new room
+    private StageTheme.Kind? wallStyleOverride;
+
+    private GameObject CampPrefab(string prefabName)
+    {
+        if (campKitByName == null)
+        {
+            campKitByName = new Dictionary<string, GameObject>();
+            foreach (GameObject g in campKit) if (g != null) campKitByName[g.name] = g;
+        }
+        if (prefabName != null && campKitByName.TryGetValue(prefabName, out GameObject prefab)) return prefab;
+        if (prefabName != null) Debug.LogWarning("[SpriteCamp] campKit has no " + prefabName);
+        return null;
+    }
+
+    private Sprite CampTile(string tileName)
+    {
+        if (tileName == null || campTiles == null) return null;
+        foreach (Sprite s in campTiles) if (s != null && s.name == tileName) return s;
+        Debug.LogWarning("[SpriteCamp] campTiles has no " + tileName);
+        return null;
+    }
+
+    private static Sprite SpriteOf(GameObject prefab)
+    {
+        SpriteRenderer sr = prefab != null ? prefab.GetComponentInChildren<SpriteRenderer>() : null;
+        return sr != null ? sr.sprite : null;
+    }
+
+    // A tiled floor over a rect (any pivot), at the given sorting order.
+    private void CampFloor(Sprite tile, Rect area, int order, Color tint)
+    {
+        if (tile == null) return;
+        GameObject floor = new GameObject("CampFloor");
+        SpriteRenderer sr = floor.AddComponent<SpriteRenderer>();
+        sr.sprite = tile;
+        sr.drawMode = SpriteDrawMode.Tiled;
+        sr.tileMode = SpriteTileMode.Continuous;
+        sr.size = area.size;
+        sr.sortingOrder = order;
+        sr.color = tint;
+        Vector2 pivot = new Vector2(tile.pivot.x / tile.rect.width, tile.pivot.y / tile.rect.height);
+        floor.transform.position = new Vector3(area.xMin + area.width * pivot.x, area.yMin + area.height * pivot.y, 0f);
+        currentRoomObjects.Add(floor);
+    }
+
+    private void BuildSpriteCamp(SpriteCamp camp, Vector3 offset, DungeonConfig stage)
+    {
+        Vector2 half = camp.size / 2f;
+        Rect inside = new Rect(offset.x - half.x, offset.y - half.y, camp.size.x, camp.size.y);
+
+        // Floor: the camp's own tile, else the stage's ground; an optional plaza patch on top.
+        if (ground != null) foreach (SpriteRenderer sr in ground.GetComponentsInChildren<SpriteRenderer>()) sr.enabled = false;
+        Sprite floorTile = camp.floor != null ? CampTile(camp.floor) : stage.groundSprite;
+        CampFloor(floorTile, inside, -7, camp.floor != null ? camp.floorTint : stage.groundTint);
+        if (camp.patch != null)
+            CampFloor(CampTile(camp.patch), new Rect(offset.x + camp.patchRect.x, offset.y + camp.patchRect.y, camp.patchRect.width, camp.patchRect.height), -6, camp.patchTint);
+
+        // Lava channels (volcano camps): painted like the lava rooms, solid so nobody walks in.
+        if (camp.lava.Count > 0)
+        {
+            WaterArt lava = new WaterArt(inside);
+            foreach (SpriteCamp.Channel ch in camp.lava)
+            {
+                List<Vector2> points = new List<Vector2>();
+                foreach (Vector2 p in ch.path) points.Add((Vector2)offset + p);
+                lava.River(points, ch.width);
+                for (int i = 0; i + 1 < points.Count; i++)
+                {
+                    Rect r = Rect.MinMaxRect(Mathf.Min(points[i].x, points[i + 1].x) - ch.width * 0.4f, Mathf.Min(points[i].y, points[i + 1].y) - ch.width * 0.4f,
+                                             Mathf.Max(points[i].x, points[i + 1].x) + ch.width * 0.4f, Mathf.Max(points[i].y, points[i + 1].y) + ch.width * 0.4f);
+                    GameObject block = new GameObject("CampLava_Block");
+                    block.transform.position = r.center;
+                    block.AddComponent<BoxCollider2D>().size = r.size;
+                    RoomArea.AddObstacle(r);
+                    currentRoomObjects.Add(block);
+                }
+            }
+            lava.PaintLava(currentRoomObjects, -6);
+        }
+
+        // Walls: semi-high, in the camp's own texture (DressWalls reads these).
+        wallFaceOverride = CampTile(camp.wallFace);
+        wallStyleOverride = camp.wallStyle;
+        WallDressing.FaceTint = camp.wallTint;
+
+        // Props.
+        Rect? gateBlock = null;
+        for (int i = 0; i < camp.pieces.Count; i++)
+        {
+            SpriteCamp.Piece piece = camp.pieces[i];
+            GameObject prefab = CampPrefab(piece.prefab);
+            if (prefab == null) continue;
+            GameObject prop = Instantiate(prefab);
+            prop.name = piece.prefab;
+            Bounds b0 = DecorBounds(prop);
+            float scale = piece.width / Mathf.Max(0.01f, b0.size.x);
+            prop.transform.localScale = Vector3.Scale(prop.transform.localScale, new Vector3(scale, scale, 1f));
+            bool flat = (piece.flags & SpriteCamp.F.Flat) != 0;
+            foreach (SpriteRenderer sr in prop.GetComponentsInChildren<SpriteRenderer>())
+            {
+                sr.color = piece.tint;
+                if ((piece.flags & SpriteCamp.F.Flip) != 0) sr.flipX = !sr.flipX;
+                if ((piece.flags & SpriteCamp.F.Glow) != 0 && glowMaterial != null) sr.sharedMaterial = glowMaterial;
+                if (flat) sr.sortingOrder = (piece.flags & SpriteCamp.F.Top) != 0 ? -1 : -5;   // Top decals lie over the wall tops
+            }
+            // Feet (bottom of the picture) on the spot; flat decals are centred on it.
+            Bounds b = DecorBounds(prop);
+            Vector3 spot = offset + (Vector3)piece.at;
+            Vector3 shift = flat ? spot - b.center : new Vector3(spot.x - b.center.x, spot.y - b.min.y, 0f);
+            prop.transform.position += new Vector3(shift.x, shift.y, 0f);
+            b = DecorBounds(prop);
+
+            if (flat) { currentRoomObjects.Add(prop); continue; }
+            GameObject holder = DepthSort.WrapProp(prop, b);
+            if ((piece.flags & SpriteCamp.F.Top) != 0)
+            {
+                UnityEngine.Rendering.SortingGroup group = holder.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                if (group != null) group.sortingOrder = 1;   // sits on the table / rock below it
+                FadeWhenBehind fade = holder.GetComponent<FadeWhenBehind>();
+                if (fade != null) Destroy(fade);
+            }
+            if ((piece.flags & SpriteCamp.F.Solid) != 0)
+            {
+                DecorLayout.Solid(holder, b, 0.75f);
+                if (i == camp.gate)
+                {
+                    BoxCollider2D box = holder.GetComponent<BoxCollider2D>();
+                    if (box != null) gateBlock = new Rect((Vector2)holder.transform.TransformPoint(box.offset) - box.size / 2f, box.size);
+                }
+            }
+            currentRoomObjects.Add(holder);
+        }
+
+        // The Stage Gate = the centrepiece: walk up to it from any side.
+        Vector3 gatePos = camp.gate < camp.pieces.Count ? offset + (Vector3)camp.pieces[camp.gate].at : offset;
+        Rect zone = gateBlock ?? new Rect(gatePos.x - 0.6f, gatePos.y - 0.3f, 1.2f, 0.6f);
+        GameObject gate = new GameObject("Camp_StageGate");
+        gate.transform.position = zone.center;
+        BoxCollider2D trigger = gate.AddComponent<BoxCollider2D>();
+        trigger.isTrigger = true;
+        trigger.size = zone.size + new Vector2(0.9f, 0.9f);
+        currentRoomObjects.Add(gate);
+        gate.AddComponent<ShopCounter>().onPlayerArrived = player =>
+            StageGateScreen.Open(this, roomIntro != null ? roomIntro.ribbonSprite : null, roomIntro != null ? roomIntro.paperSprite : null);
+        CreateWorldLabel(new Vector3(gatePos.x, gatePos.y + 2.4f, 0f), "STAGE GATE", new Color(0.75f, 0.85f, 1f, 1f));
+
+        // Storage chest (gear swap).
+        Vector3 chestPos = offset + (Vector3)camp.storage;
+        GameObject chest = CampStation("Storage", chestPos, 0.8f);
+        if (storageChestSprite != null)
+        {
+            SpriteRenderer chestArt = chest.AddComponent<SpriteRenderer>();
+            chestArt.sprite = storageChestSprite;
+            DepthSort.Group(chest);
+        }
+        chest.AddComponent<ShopCounter>().onPlayerArrived = player =>
+        {
+            PlayerGear gear = player.GetComponent<PlayerGear>();
+            if (gear != null) GearScreen.Open(gear);
+        };
+        CreateWorldLabel(chestPos + new Vector3(0f, 0.9f, 0f), "STORAGE", new Color(1f, 0.85f, 0.45f, 1f));
+
+        // Bright, like the pictures were.
+        if (globalLight != null) { globalLight.color = Color.white; globalLight.intensity = 1f; }
+        hubLit = true;
+        SpawnAmbient(stage, offset, camp.size, 0.5f);
+
+        TeleportPlayer(offset + (Vector3)camp.entry);
+        hubPortalSpots = new List<Vector3>();
+        foreach (Vector2 p in camp.portals) hubPortalSpots.Add(offset + (Vector3)p);
+        combatOnStairs = true;
+    }
+
+    private static Bounds DecorBounds(GameObject obj)
+    {
+        SpriteRenderer[] renderers = obj.GetComponentsInChildren<SpriteRenderer>();
+        if (renderers.Length == 0) return new Bounds(obj.transform.position, Vector3.one * 0.5f);
+        Bounds b = renderers[0].bounds;
+        for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
+        return b;
     }
 
     private GameObject CampStation(string name, Vector3 position, float radius)
@@ -744,6 +954,7 @@ public class RoomManager : MonoBehaviour
         {
             buildRoom();
             DressWalls();
+            GameAudio.ForRoom(CurrentRoomType, CurrentDungeonNumber);
             return;
         }
 
@@ -751,6 +962,7 @@ public class RoomManager : MonoBehaviour
         {
             buildRoom();
             DressWalls();
+            GameAudio.ForRoom(CurrentRoomType, CurrentDungeonNumber);
             return DescribeRoom();
         }, startCovered);
     }
@@ -759,7 +971,7 @@ public class RoomManager : MonoBehaviour
     // Semi-high, stage-styled walls over the plain wall colliders (camps / shrine keep their pictures).
     private void DressWalls()
     {
-        try { WallDressing.Dress(wallPieces, currentRoomOffset, currentRoomSize, CurrentDungeonNumber, glowMaterial, currentRoomObjects, portalRoomRect); }
+        try { WallDressing.Dress(wallPieces, currentRoomOffset, currentRoomSize, CurrentDungeonNumber, glowMaterial, currentRoomObjects, portalRoomRect, wallFaceOverride, wallStyleOverride); }
         catch (System.Exception e) { Debug.LogException(e); }
         wallPieces.Clear();
     }
@@ -1093,8 +1305,19 @@ public class RoomManager : MonoBehaviour
         PlayerGear gear = player != null ? player.GetComponent<PlayerGear>() : null;
         if (gear == null) return;
 
-        Element[] prefer = ProElements();
         int stageNumber = CurrentDungeonNumber;
+        // Retrying a stage: the gear drops you already got on an earlier try come as gold now.
+        gearDropsThisTry++;
+        if (gearDropsThisTry <= StageRetry.GearGiven(stageNumber))
+        {
+            DropGoldPile(position);
+            DropGoldPile(position + new Vector3(0.8f, 0f, 0f));
+            DropGoldPile(position + new Vector3(-0.8f, 0f, 0f));
+            return;
+        }
+        StageRetry.SetGearGiven(stageNumber, gearDropsThisTry);
+
+        Element[] prefer = ProElements();
         bool hasPro = OwnsWeaponOf(gear, prefer);
         if (elitePity && !hasPro && StageRetry.ElitePity(stageNumber) >= 2) preferChance = 1f;
 
@@ -1268,6 +1491,20 @@ public class RoomManager : MonoBehaviour
 
         if (hubPortalSpots != null && hubPortalSpots.Count > 0)
         {
+            // Sprite camps: the way to the fight opens on the stairs (spot 1), the others beside them.
+            if (combatOnStairs && hubPortalSpots.Count >= 3)
+            {
+                int fight = types.IndexOf(RoomType.Combat);
+                if (fight < 0) fight = 0;
+                int side = 0;
+                for (int i = 0; i < types.Count; i++)
+                {
+                    int spot = i == fight ? 1 : (side++ == 0 ? 0 : 2);
+                    if (i != fight && side > 2) spot = -1;
+                    activePortals.Add(CreatePortal(types[i], spot >= 0 ? hubPortalSpots[spot] : RoomArea.SafeSpot(hubPortalSpots[1] + Vector3.up * 2.5f)));
+                }
+                return;
+            }
             for (int i = 0; i < types.Count; i++)
                 activePortals.Add(CreatePortal(types[i], i < hubPortalSpots.Count ? hubPortalSpots[i] : RoomArea.SafeSpot(hubPortalSpots[0] + Vector3.up * 2f)));
             return;
@@ -1540,7 +1777,9 @@ public class RoomManager : MonoBehaviour
     //   REST (beds: full HP + energy, once), the CRYSTAL (Stage Gate), the SHOP (potions; STATS tab = permanent
     //   stats for crystals), STORAGE (the chest: swap / drop gear) and ENHANCE (the forge: gear +1..+5 for crystals).
     // Everything works in one visit. Portals open on the big rug by the stairs.
+    private int gearDropsThisTry;   // gear drops on this stage in this try (see StageRetry.GearGiven)
     private List<Vector3> hubPortalSpots;
+    private bool combatOnStairs;   // sprite camps: the Combat portal takes the stairs spot
     private bool hubLit;
 
     private void BuildHubRoom()
@@ -2319,6 +2558,7 @@ public class RoomManager : MonoBehaviour
         Vector3 offset = new Vector3(roomSlot * roomSpacing, 0f, 0f);
         roomSlot++;
         hubPortalSpots = null;
+        combatOnStairs = false;
         if (hubLit) { hubLit = false; ApplyStageLighting(CurrentStage); }
 
         CreateRoomGeometry(size, offset);
@@ -2428,6 +2668,9 @@ public class RoomManager : MonoBehaviour
     {
         wallPieces.Clear();
         portalRoomRect = null;
+        wallFaceOverride = null;
+        wallStyleOverride = null;
+        WallDressing.FaceTint = Color.white;
         wallTop = CloneTemplate(templateWallTop);
         wallBottom = CloneTemplate(templateWallBottom);
         wallLeft = CloneTemplate(templateWallLeft);

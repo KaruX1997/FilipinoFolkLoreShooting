@@ -24,6 +24,7 @@ public class GemPickup : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         GearForge.AddGem(element, tier);
+        GameAudio.Play(Sfx.Sparkle, 0.75f, 1.1f);
         Color color = GearItem.ElementColor(element);
         PlayerHealth health = other.GetComponent<PlayerHealth>();
         if (health != null) DamagePopup.ShowAbove(health, "+ " + GearForge.GemName(element, tier).ToUpper(), color);

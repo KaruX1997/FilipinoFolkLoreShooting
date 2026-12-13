@@ -77,7 +77,7 @@ public class PauseMenu : MonoBehaviour
         Color theme = StageTheme.Glow(stage);
 
         UIKit.Glow(root, new Vector2(0f, 0f), new Vector2(700f, 700f), UIKit.Alpha(theme, 0.25f));
-        UIKit.Panel(root, new Vector2(0f, -10f), new Vector2(440f, 520f));
+        UIKit.Panel(root, new Vector2(0f, -41f), new Vector2(440f, 582f));
         UIKit.GradientBox(root, new Vector2(0f, 245f), new Vector2(330f, 62f), Color.Lerp(theme, Color.white, 0.1f), UIKit.Dim(theme, 0.3f), false, 14f);
         UIKit.Sliced("Rim", root, UIKit.Rim, new Vector2(0f, 245f), new Vector2(338f, 70f), UIKit.Gold);
         TextMeshProUGUI title = UIKit.Text(root, "PAUSED", Color.white, 34f, new Vector2(0f, 247f), new Vector2(300f, 46f));
@@ -91,6 +91,14 @@ public class PauseMenu : MonoBehaviour
         UIKit.Button(root, "RESUME   (ESC)", new Vector2(0f, y), size, UIKit.Good, Resume, 20f); y -= 62f;
         UIKit.Button(root, "MAGIC BOOK   (B)", new Vector2(0f, y), size, UIKit.Purple, () => OpenBook(false), 20f); y -= 62f;
         UIKit.Button(root, "CONTROLS & TIPS", new Vector2(0f, y), size, UIKit.Blue, () => OpenBook(true), 20f); y -= 62f;
+        // Music (+ ambience) and sound effects on / off, saved between runs.
+        Vector2 half = new Vector2(size.x / 2f - 6f, size.y);
+        TextMeshProUGUI musicLabel = null, soundLabel = null;
+        musicLabel = UIKit.Button(root, MusicText(), new Vector2(-size.x / 4f - 3f, y), half, new Color(0.3f, 0.45f, 0.6f, 1f),
+            () => { GameAudio.MusicOn = !GameAudio.MusicOn; GameAudio.ApplySettings(); musicLabel.text = MusicText(); }, 18f);
+        soundLabel = UIKit.Button(root, SoundText(), new Vector2(size.x / 4f + 3f, y), half, new Color(0.3f, 0.45f, 0.6f, 1f),
+            () => { GameAudio.SoundOn = !GameAudio.SoundOn; soundLabel.text = SoundText(); }, 18f);
+        y -= 62f;
         if (StageRetry.HasSnapshot)
         {
             UIKit.Button(root, "RESTART STAGE " + StageRetry.Stage, new Vector2(0f, y), size, new Color(0.75f, 0.5f, 0.15f, 1f), RestartOnKey.Retry, 20f);
@@ -99,7 +107,7 @@ public class PauseMenu : MonoBehaviour
         UIKit.Button(root, "NEW RUN", new Vector2(0f, y), size, UIKit.Red, RestartOnKey.NewRun, 20f); y -= 62f;
         UIKit.Button(root, "QUIT GAME", new Vector2(0f, y), size, UIKit.Stone, Quit, 20f);
 
-        UIKit.Text(root, "Restart Stage keeps the gear, gold and blessings you had at the camp.", UIKit.Muted, 13f, new Vector2(0f, -258f), new Vector2(420f, 20f));
+        UIKit.Text(root, "Restart Stage keeps the gear, gold and blessings you had at the camp.", UIKit.Muted, 13f, new Vector2(0f, -310f), new Vector2(420f, 20f));
     }
 
     private static void Quit()
@@ -110,4 +118,7 @@ public class PauseMenu : MonoBehaviour
         Application.Quit();
 #endif
     }
+
+    private static string MusicText() => "MUSIC: " + (GameAudio.MusicOn ? "ON" : "OFF");
+    private static string SoundText() => "SOUND: " + (GameAudio.SoundOn ? "ON" : "OFF");
 }

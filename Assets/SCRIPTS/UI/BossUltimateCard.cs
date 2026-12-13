@@ -17,6 +17,8 @@ public class BossUltimateCard : MonoBehaviour
                             string hint = null)
     {
         if (current != null) Destroy(current.gameObject);
+        GameAudio.Play(Sfx.MonsterGrowl, 1f, 0.7f, 0.5f);
+        GameAudio.Play(Sfx.Lightning, 0.5f, 0.8f, 0.5f);
         GameObject canvas = RoomIntro.NewScreenCanvas("BossUltimateCard", 55);
         BossUltimateCard c = canvas.AddComponent<BossUltimateCard>();
         current = c;

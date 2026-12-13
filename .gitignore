@@ -115,3 +115,16 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Audio packs: the game only references the OGG files. The WAV / MP3 duplicates (~1.1 GB) stay on disk only.
+/Assets/sound/**/*.wav
+/Assets/sound/**/*.wav.meta
+/Assets/sound/**/*.mp3
+/Assets/sound/**/*.mp3.meta
+/Assets/sound/**/*.WAV
+/Assets/sound/**/*.WAV.meta
+/Assets/sound/**/*.MP3
+/Assets/sound/**/*.MP3.meta
+# Unity's crash-recovery scene backup
+/Assets/_Recovery/
+/Assets/_Recovery.meta

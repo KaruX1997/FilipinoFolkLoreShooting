@@ -43,6 +43,8 @@ public static class GearForge
         if (level >= MaxLevel || !CrystalBank.Spend(LevelPrice(level))) return false;
         PlayerPrefs.SetInt(LevelKey(hero, slot), level + 1);
         PlayerPrefs.Save();
+        GameAudio.Play(Sfx.SwordClash, 0.9f, 1.1f, 0f);   // hammer on the anvil
+        GameAudio.Play(Sfx.Levelup, 0.5f, 1.2f, 0f);
         return true;
     }
 
@@ -73,6 +75,8 @@ public static class GearForge
     {
         if (tier >= MaxTier || Count(element, tier) < 3) return false;
         PlayerPrefs.SetInt(GemKey(element, tier), Count(element, tier) - 3);
+        GameAudio.Play(Sfx.Sparkle, 0.8f, 0.9f, 0f);
+        GameAudio.PlayElement(element, 0.5f);
         AddGem(element, tier + 1);
         return true;
     }
@@ -80,6 +84,7 @@ public static class GearForge
     public static bool Make(Element element)
     {
         if (!CrystalBank.Spend(MakePrice)) return false;
+        GameAudio.Play(Sfx.Sparkle, 0.7f, 1.2f, 0f);
         AddGem(element, 1);
         return true;
     }
@@ -104,6 +109,8 @@ public static class GearForge
         Unsocket(hero, slot, index);
         PlayerPrefs.SetInt(SocketKey(hero, slot, index), (int)element * 10 + tier);
         PlayerPrefs.Save();
+        GameAudio.Play(Sfx.SwordClash, 0.5f, 1.5f, 0f);   // gem clicks into the socket
+        GameAudio.PlayElement(element, 0.5f);
         return true;
     }
 

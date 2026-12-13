@@ -26,6 +26,8 @@ public class PoisonZone : MonoBehaviour
         tickTimer = tickInterval;
 
         // Lambat lands: everything under it is caught for a moment, then stays slowed.
+        GameAudio.Play(Sfx.Hit, 0.7f, 0.6f);
+        GameAudio.Play(Sfx.Poison, 0.45f, 1f);
         Collider2D zone = GetComponent<Collider2D>();
         float radius = zone != null ? Mathf.Max(zone.bounds.extents.x, zone.bounds.extents.y) : 1.5f;
         if (rootSeconds > 0f)

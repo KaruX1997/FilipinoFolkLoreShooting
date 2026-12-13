@@ -53,6 +53,8 @@ public class GearPickup : MonoBehaviour
         }
 
         if (health != null) DamagePopup.ShowAbove(health, "BAGO: " + item.name, item.DisplayColor);
+        GameAudio.Play(Sfx.Pickup, 0.9f);
+        GameAudio.Play(Sfx.Sparkle, 0.6f);
         if (label != null) Destroy(label);
         Destroy(gameObject);
     }

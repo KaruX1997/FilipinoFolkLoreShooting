@@ -41,6 +41,8 @@ public class BabaylanSkill : MonoBehaviour
     {
         readyAt = Time.time + cooldown;
         HeroHUD.SkillUsed(KeyCode.Q);
+        GameAudio.Play(Sfx.Heal, 0.9f, 1f, 0f);
+        GameAudio.Play(Sfx.Sparkle, 0.5f, 0.9f);
         HeroSpriteAnimator hero = GetComponentInChildren<HeroSpriteAnimator>();
         if (hero != null) hero.PlaySkill();
 
@@ -59,6 +61,7 @@ public class BabaylanSkill : MonoBehaviour
                 ailments.ClearMark();
             }
             DamagePopup.ShowAbove(health, "CLEANSED!", new Color(0.6f, 1f, 0.85f, 1f));
+            GameAudio.Play(Sfx.Sparkle, 0.7f, 1.4f, 0f);
         }
 
         SkillEffects fx = WeaponSkill.Effects;

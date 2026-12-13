@@ -22,6 +22,7 @@ public class PotionBar : MonoBehaviour
         public Func<float> timeLeft; // for potions that last a while: seconds left, shown on the slot
 
         public bool showingTimer;
+        public float readyAt;   // PotionTiers.DrinkCooldown between two drinks from this slot
 
         public RectTransform box;
         public Image iconImage;
@@ -135,6 +136,13 @@ public class PotionBar : MonoBehaviour
             DamagePopup.ShowAbove(player, "FULL", Color.white);
             return;
         }
+        if (Time.time < slot.readyAt)
+        {
+            DamagePopup.ShowAbove(player, "WAIT " + Mathf.CeilToInt(slot.readyAt - Time.time) + "s", Color.white);
+            return;
+        }
+        slot.readyAt = Time.time + PotionTiers.DrinkCooldown;
+        GameAudio.Play(Sfx.Potion, 0.9f);
 
         // The biggest one goes first.
         int tier = Biggest(slot);

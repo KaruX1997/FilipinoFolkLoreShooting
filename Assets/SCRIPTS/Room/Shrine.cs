@@ -27,6 +27,7 @@ public class Shrine : MonoBehaviour
         if (health == null) return;
 
         used = true;
+        GameAudio.Play(Sfx.Sparkle, 0.8f);
         health.Heal(health.maxHealth);
 
         PlayerEnergy energy = other.GetComponent<PlayerEnergy>();

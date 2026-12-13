@@ -117,6 +117,7 @@ public class PlayerGear : MonoBehaviour
         {
             equipped[item.slot] = item;
             Recalculate();
+            EquipSound(item, 0.3f);   // auto-equipped from the floor
             return true;
         }
         if (BagFull) return false;
@@ -132,6 +133,17 @@ public class PlayerGear : MonoBehaviour
         if (equipped.TryGetValue(item.slot, out GearItem old)) bag.Add(old);
         equipped[item.slot] = item;
         Recalculate();
+        EquipSound(item);
+    }
+
+    // Putting gear on: weapons ring, shields clank, belts/amulets jingle, plus the item's element.
+    public static void EquipSound(GearItem item, float minGap = 0f)
+    {
+        if (item == null) return;
+        if (item.slot == GearSlot.Weapon) GameAudio.Play(Sfx.SwordClash, 0.7f, 1.25f, minGap);
+        else if (item.slot == GearSlot.Shield) GameAudio.Play(Sfx.ShieldBlock, 0.8f, 1f, minGap);
+        else { GameAudio.Play(Sfx.Pickup, 0.7f, 0.9f, minGap); GameAudio.Play(Sfx.Coin, 0.4f, 1.3f, minGap); }
+        if (item.element != Element.None) GameAudio.PlayElement(item.element, 0.4f);
     }
 
     public bool Unequip(GearSlot slot)
@@ -140,6 +152,7 @@ public class PlayerGear : MonoBehaviour
         equipped.Remove(slot);
         bag.Add(item);
         Recalculate();
+        GameAudio.Play(Sfx.Door, 0.4f, 1.4f, 0f);
         return true;
     }
 

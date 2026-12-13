@@ -59,6 +59,7 @@ public class PoisonThrowSkill : MonoBehaviour
 
     private void ThrowFlask()
     {
+        GameAudio.Play(Sfx.SwordSwing, 0.6f, 1.3f);   // the net flies (lands in PoisonZone)
         if (flaskPrefab == null || shooter == null) return;
 
         if (walkAnimator != null)

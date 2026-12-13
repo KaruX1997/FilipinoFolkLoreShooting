@@ -42,6 +42,7 @@ public class Portal : MonoBehaviour
         if (holdTimer >= holdTime)
         {
             used = true;
+            GameAudio.Play(Sfx.Teleport, 0.9f);
             if (roomManager != null) roomManager.ChoosePortal(this);
         }
     }
